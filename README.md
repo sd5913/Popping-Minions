@@ -6,13 +6,15 @@ SD5913 Creative Programming · Group Project 2026
 
 ## Play The Open Wild
 
-**[Play the four-chapter 3D game on GitHub Pages](https://sd5913.github.io/Popping-Minions/)**
+**[▶ Play The Open Wild — GitHub Pages](https://sd5913.github.io/Popping-Minions/)**
+
+Version 6 will be available at this link after [PR #12](https://github.com/sd5913/Popping-Minions/pull/12) is merged and the GitHub Pages deployment succeeds. It includes the live Chapter 02 countryside, the Chapter 04 Blender backdrop, and performance adjustments for hand controls.
 
 Select **Start game** for keyboard play or **Play with hand controls** to open the camera setup. Grant permission, centre one hand, select **Set hand centre**, then practise the four prompted actions. Select **Start with hand controls** to begin. The camera preview and the last recognised action appear across all four chapters. **Options & chapter replay** contains individual chapter replays and the reduced-shake setting.
 
 | Action | Camera | Keyboard |
 | --- | --- | --- |
-| Change lane | Move your hand left or right, then return it to the centre | A / D or Left / Right |
+| Change lane | Move your hand left, centre, or right to select a lane | A / D or Left / Right |
 | Jump | Open palm | Space |
 | Interact | Closed fist. Hold for bridge repair or boarding | E. Hold when prompted |
 | Duck | Two-finger V sign | S |
