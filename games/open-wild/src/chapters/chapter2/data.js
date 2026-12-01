@@ -7,9 +7,11 @@ export const CHAPTER = {
   series: "NEXT STOP: THE OPEN WILD",
   tagline: "No bells. No rankings. The road stops asking where you are going.",
   length: 52.5,
-  startZ: 11,
+  startZ: 8.8,
+  cameraHeight: 1.91,
+  cameraLookDown: 0.05,
   groundY: 0.06,
-  baseSpeed: 2.05,
+  baseSpeed: 2.7,
   merge: { start: 90, end: 97 },
   lanes: [
     { id: "meadow", name: "Meadow Edge", x: -1.85, speed: 0.9, note: "slower · memory" },

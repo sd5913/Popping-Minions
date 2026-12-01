@@ -61,7 +61,6 @@ export function createMechanics(CHAPTER, progressToDistance) {
     if (announce) {
       runner._showToast("The paper boat takes your weight", "You sit low on the water. The current is already moving.", "#d3b279");
       runner._showSubtitle("Hold a course — or let the river pick one.", 2800);
-      runner._flash();
     }
   }
 
@@ -81,16 +80,20 @@ export function createMechanics(CHAPTER, progressToDistance) {
   }
 
   return {
+    detach() {
+      setPrompt(false);
+      environment = null;
+    },
     attach(runner, sceneEnvironment) {
       environment = sceneEnvironment;
       resetBoat();
       if (state.prompt) return;
       const prompt = document.createElement("button");
-      prompt.id = "chapter-interaction";
+      prompt.id = "chapter-4-interaction";
       prompt.className = "chapter-interaction";
       prompt.type = "button";
       prompt.hidden = true;
-      prompt.innerHTML = '<span class="interaction-label">HOLD E — STEP INTO THE PAPER BOAT</span><i class="interaction-track"><b></b></i>';
+      prompt.innerHTML = '<span class="interaction-label">FIST / HOLD E — STEP INTO THE PAPER BOAT</span><i class="interaction-track"><b></b></i>';
       prompt.addEventListener("pointerdown", (event) => {
         event.preventDefault();
         if (state.boardActive) state.holding = true;
@@ -185,7 +188,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
           state.boardActive = true;
           state.holding = false;
           state.lastPercent = -1;
-          setPrompt(true, "HOLD E — STEP INTO THE PAPER BOAT");
+          setPrompt(true, "FIST / HOLD E — STEP INTO THE PAPER BOAT");
           runner._showSubtitle("The bank ends here. Step into the paper boat.", 2600);
         }
         runner.game.distance = boardDistance;
@@ -199,7 +202,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
         const percent = Math.round(state.boardProgress * 100);
         if (percent !== state.lastPercent) {
           state.lastPercent = percent;
-          if (state.promptText) state.promptText.textContent = `HOLD E — STEP INTO THE PAPER BOAT · ${percent}%`;
+          if (state.promptText) state.promptText.textContent = `FIST / HOLD E — STEP INTO THE PAPER BOAT · ${percent}%`;
           if (state.promptFill) state.promptFill.style.transform = `scaleX(${state.boardProgress})`;
         }
         if (state.boardProgress >= 1) finishBoarding(runner);

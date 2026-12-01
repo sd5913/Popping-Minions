@@ -3,6 +3,7 @@
 
 import { chapters, chapterById, chapterByNumber } from "./chapters/index.js";
 import { createRunner } from "./engine/index.js";
+import { setupJourneyCamera } from "./journey-camera.js";
 import "./style.css";
 
 const playableChapters = chapters.filter((chapter) => Number(chapter.number) >= 1 && Number(chapter.number) <= 4);
@@ -117,6 +118,7 @@ function renderHub() {
     });
     return link;
   }));
+  setupDeparture();
   revealAfterNavigation();
 }
 
@@ -199,7 +201,213 @@ function hydrateScreens(chapter) {
   text("#restart-button span", chapter.copy.finish?.again);
 }
 
+function setupDeparture() {
+  const byId = (id) => document.getElementById(id);
+  const handStart = byId("begin-journey");
+  const keyboardStart = byId("begin-keyboard");
+  const calibrate = byId("calibrate-journey-camera");
+  const cameraButton = byId("enable-journey-camera");
+  const cameraSetup = byId("camera-setup");
+  const preview = byId("hand-preview");
+  const handHud = byId("hand-hud");
+  const position = byId("hand-position");
+  const handAction = byId("hand-action");
+  const actionLabels = { left: "Left", right: "Right", jump: "Jump", interact: "Interact", duck: "Duck" };
+  let actionTimer;
+  const shake = byId("reduce-shake");
+  const retry = byId("retry-assets");
+  const assetStatus = byId("asset-status");
+  const practiceStatus = byId("gesture-practice");
+  const required = new Map([["left", "move left"], ["right", "move right"], ["jump", "open palm"], ["interact", "make a fist"]]);
+  const practised = new Set();
+  const assets = new Map();
+  let sky;
+  let runner;
+  let ready = false;
+  let calibrated = false;
+  let joining = false;
+  let gesturing = false;
+  shake.checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  shake.addEventListener("change", () => { if (runner) runner.reducedMotion = shake.checked; });
+
+  function updateDeparture() {
+    const remaining = [...required].filter(([action]) => !practised.has(action)).map(([, label]) => label);
+    if (calibrated) practiceStatus.textContent = remaining.length ? `Try: ${remaining.join(", ")}.` : "Gesture practice complete.";
+    keyboardStart.disabled = !ready || joining;
+    handStart.hidden = !calibrated || remaining.length > 0;
+    handStart.disabled = !ready || joining || handStart.hidden;
+    keyboardStart.classList.toggle("departure-primary", handStart.hidden);
+    keyboardStart.classList.toggle("departure-secondary", !handStart.hidden);
+    keyboardStart.textContent = camera.active ? "Start with hand controls + keyboard" : "Start game";
+  }
+
+  cameraButton.addEventListener("click", () => {
+    cameraSetup.hidden = false;
+    updateDeparture();
+  });
+  const camera = setupJourneyCamera({
+    video: byId("journey-camera"),
+    button: cameraButton,
+    status: byId("camera-status"),
+    onTracking(x) {
+      calibrate.disabled = x === null || joining;
+      position.hidden = x === null;
+      if (x !== null) position.style.left = `${Math.min(100, Math.max(0, x * 100))}%`;
+    },
+    onLane(lane) {
+      if (gesturing) runner?.steerWithHand(lane);
+    },
+    onAction(action, pressed) {
+      if (pressed) {
+        clearTimeout(actionTimer);
+        handAction.textContent = actionLabels[action];
+        handAction.hidden = false;
+        actionTimer = setTimeout(() => { handAction.hidden = true; }, 850);
+      }
+      if (!runner && calibrated && pressed && required.has(action)) {
+        practised.add(action);
+        updateDeparture();
+      }
+      if (gesturing && action !== "left" && action !== "right") runner?.gesture(action, pressed);
+    },
+    onReset() {
+      runner?.gesture("interact", false);
+      runner?.gesture("duck", false);
+      calibrated = false;
+      practised.clear();
+      practiceStatus.textContent = "";
+      handAction.hidden = true;
+      updateDeparture();
+    },
+  });
+  calibrate.addEventListener("click", () => {
+    if (!camera.calibrate()) {
+      practiceStatus.textContent = "Wait until your hand is detected, then set the centre.";
+      return;
+    }
+    calibrated = true;
+    practised.clear();
+    updateDeparture();
+  });
+  window.addEventListener("pagehide", () => camera.stop());
+
+  async function prepare() {
+    retry.hidden = true;
+    ready = false;
+    try {
+      for (const chapter of playableChapters) {
+        assetStatus.textContent = `Preparing chapters · ${assets.size} / ${playableChapters.length}`;
+        if (assets.has(chapter.id)) continue;
+        const response = await fetch(chapter.scene.backdrop ?? chapter.scene.model);
+        if (!response.ok) throw new Error(`Chapter ${chapter.number}: ${response.status}`);
+        assets.set(chapter.id, URL.createObjectURL(await response.blob()));
+      }
+      if (!sky) {
+        const response = await fetch(`${import.meta.env.BASE_URL}images/chapter3-sky.jpg`);
+        if (!response.ok) throw new Error(`Chapter 03 sky: ${response.status}`);
+        sky = URL.createObjectURL(await response.blob());
+      }
+      assetStatus.textContent = "All four chapters downloaded.";
+      ready = true;
+    } catch (error) {
+      assetStatus.textContent = `Could not download game assets. ${error.message}`;
+      retry.hidden = false;
+    }
+    updateDeparture();
+  }
+
+  function recordCompletion(detail) {
+    const journey = readJourney();
+    if (!journey.completed.includes(detail.chapterId)) journey.completed.push(detail.chapterId);
+    journey.results[detail.chapterId] = { time: detail.elapsed, collisions: detail.collisions };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journey)); } catch { /* storage is optional */ }
+  }
+
+  async function begin(useGestures, first = playableChapters[0]) {
+    if (joining || !ready) return;
+    joining = true;
+    updateDeparture();
+    gesturing = useGestures;
+    if (!gesturing) camera.stop();
+    hydrateScreens(first);
+    document.body.dataset.chapter = first.number;
+    assetStatus.textContent = "Opening the avenue…";
+    const canvas = byId("game-canvas");
+    canvas.hidden = false;
+    try {
+      runner = await createRunner({ chapter: first, asset: assets.get(first.id) });
+    } catch (error) {
+      assetStatus.textContent = `Could not open the avenue. ${error.message}`;
+      canvas.hidden = true;
+      joining = false;
+      updateDeparture();
+      return;
+    }
+    if (gesturing) {
+      runner.handRenderBudget = true;
+      handHud.append(preview);
+      handHud.hidden = false;
+      const video = byId("journey-camera");
+      if (video.srcObject) video.play().catch(() => camera.stop("Camera preview paused. Keyboard controls are available."));
+    }
+    byId("hub-screen").hidden = true;
+    runner.continuous = true;
+    runner.chapterThreeSky = sky;
+    runner.reducedMotion = shake.checked;
+    const crossing = document.createElement("p");
+    crossing.id = "chapter-crossing";
+    crossing.setAttribute("role", "status");
+    document.body.append(crossing);
+    const nextButton = byId("next-chapter-button");
+    nextButton.querySelector("span").textContent = "Return to the journey";
+    nextButton.addEventListener("click", () => navigate(hubHref(), "The Open Wild"));
+    document.querySelectorAll("[data-journey-hub]").forEach((button) => {
+      button.addEventListener("click", () => navigate(hubHref(), "The Open Wild"));
+    });
+
+    window.addEventListener("openwild:chaptercomplete", async ({ detail }) => {
+      recordCompletion(detail);
+      const next = playableChapters[playableChapters.indexOf(runner.chapter) + 1];
+      if (!next) return;
+      const lane = runner.game.lane;
+      runner._setState("transition");
+      crossing.textContent = next.title;
+      document.body.classList.add("is-crossing");
+      await new Promise((resolve) => setTimeout(resolve, runner.reducedMotion ? 0 : 270));
+      try {
+        document.body.dataset.chapter = next.number;
+        hydrateScreens(next);
+        await runner.switchChapter(next, assets.get(next.id));
+        runner.start();
+        runner.setLane(lane);
+        document.body.classList.remove("is-crossing");
+      } catch (error) {
+        crossing.textContent = `Could not open ${next.title}. Return to the journey and try again.`;
+        document.body.classList.remove("is-crossing");
+        nextButton.hidden = false;
+        runner._setState("complete");
+        byId("finish-screen").querySelector(".result-note").textContent = crossing.textContent;
+      }
+    });
+    runner.start();
+  }
+
+  retry.addEventListener("click", prepare);
+  byId("chapter-list").addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-chapter]");
+    if (!link || !camera.active || !ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const chapter = playableChapters.find(({ number }) => number === link.dataset.chapter);
+    if (!chapter) return;
+    event.preventDefault();
+    begin(true, chapter);
+  });
+  handStart.addEventListener("click", () => { if (!handStart.disabled) begin(true); });
+  keyboardStart.addEventListener("click", () => begin(camera.active));
+  prepare();
+}
+
 async function bootChapter(chapter) {
+  document.body.dataset.state = "intro";
   document.body.dataset.chapter = chapter.number;
   document.title = `${chapter.title} · Chapter ${chapter.number}`;
   document.getElementById("hub-screen").hidden = true;

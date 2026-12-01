@@ -59,21 +59,24 @@ export function createMechanics(CHAPTER, progressToDistance) {
     if (announce) {
       runner._showToast("The bridge holds", "You repaired what was in front of you. Keep moving.", "#d5a45e");
       runner._showSubtitle("The last span carries you into the light.", 2600);
-      runner._flash();
     }
   }
 
   return {
+    detach() {
+      setPrompt(false);
+      environment = null;
+    },
     attach(runner, sceneEnvironment) {
       environment = sceneEnvironment;
       resetBridge();
       if (state.prompt) return;
       const prompt = document.createElement("button");
-      prompt.id = "chapter-interaction";
+      prompt.id = "chapter-3-interaction";
       prompt.className = "chapter-interaction";
       prompt.type = "button";
       prompt.hidden = true;
-      prompt.innerHTML = '<span class="interaction-label">HOLD E — REPAIR THE LAST SPAN</span><i class="interaction-track"><b></b></i>';
+      prompt.innerHTML = '<span class="interaction-label">FIST / HOLD E — REPAIR THE LAST SPAN</span><i class="interaction-track"><b></b></i>';
       prompt.addEventListener("pointerdown", (event) => {
         event.preventDefault();
         if (state.repairActive) state.holding = true;
@@ -151,8 +154,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
           runner.game.invulnerable = Math.max(runner.game.invulnerable, 1);
           runner._showToast("The lower road carries you forward", "You fell. Another way appeared below.", "#c88755");
           runner._showSubtitle("You do not need to climb back to where you were.", 2800);
-          runner._flash();
-        }
+            }
         return;
       }
 
@@ -172,8 +174,8 @@ export function createMechanics(CHAPTER, progressToDistance) {
           state.repairActive = true;
           state.holding = false;
           state.lastPercent = -1;
-          setPrompt(true, "HOLD E — REPAIR THE LAST SPAN");
-          runner._showSubtitle("The final span is broken. Hold E to repair it.", 2600);
+          setPrompt(true, "FIST / HOLD E — REPAIR THE LAST SPAN");
+          runner._showSubtitle("The final span is broken. Hold a fist or E to repair it.", 2600);
         }
         runner.game.distance = repairDistance;
         runner.game.prevDistance = repairDistance;
@@ -189,7 +191,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
         const percent = Math.round(state.repairProgress * 100);
         if (percent !== state.lastPercent) {
           state.lastPercent = percent;
-          if (state.promptText) state.promptText.textContent = `HOLD E — REPAIR THE LAST SPAN · ${percent}%`;
+          if (state.promptText) state.promptText.textContent = `FIST / HOLD E — REPAIR THE LAST SPAN · ${percent}%`;
           if (state.promptFill) state.promptFill.style.transform = `scaleX(${state.repairProgress})`;
         }
         if (state.repairProgress >= 1) repairBridge(runner);

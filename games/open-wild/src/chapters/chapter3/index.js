@@ -30,7 +30,11 @@ export default {
       runner.camera.updateProjectionMatrix();
       if (runner.bloom) runner.bloom.strength = runner.reducedMotion ? 0.1 : 0.18;
 
-      new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}images/chapter3-sky.jpg`, (texture) => {
+      new THREE.TextureLoader().load(runner.chapterThreeSky || `${import.meta.env.BASE_URL}images/chapter3-sky.jpg`, (texture) => {
+        if (runner.scene !== scene) {
+          texture.dispose();
+          return;
+        }
         texture.colorSpace = THREE.SRGBColorSpace;
         scene.background = texture;
       });
