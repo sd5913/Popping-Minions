@@ -11,7 +11,7 @@ export const CHAPTER = {
   length: 64.5, // metres of road that actually exist in the Blender scene
   startZ: 3.5,
   groundY: 0.065,
-  baseSpeed: 2.0, // m/s on the standard lane
+  baseSpeed: 2.65, // m/s on the standard lane
   merge: { start: 90, end: 97 }, // progress %, ease back to the portal centre
   lanes: [
     { id: "scenic", name: "Scenic Lane", x: -1.85, speed: 0.9, note: "slower · memory" },

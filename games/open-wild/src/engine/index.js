@@ -74,6 +74,7 @@ const DREAM_GRADE_UNIFORMS = {
   uInk: { value: 0 },
   uLower: { value: 0 },
   uDream: { value: 1 },
+  uAvenue: { value: 0 },
 };
 
 const DREAM_GRADE_SHADER = {
@@ -90,6 +91,7 @@ const DREAM_GRADE_SHADER = {
     uniform float uInk;
     uniform float uLower;
     uniform float uDream;
+    uniform float uAvenue;
     varying vec2 vUv;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -119,6 +121,10 @@ const DREAM_GRADE_SHADER = {
       // vignette
       float vignette = smoothstep(1.28, 0.32, dist * (1.0 + uLower * 0.22));
       col *= mix(0.78, 1.0, vignette);
+
+      // Lift shadows toward lavender and wash the brightest areas with peach.
+      vec3 haze = mix(vec3(0.19, 0.13, 0.26), vec3(1.0, 0.79, 0.71), smoothstep(0.08, 0.82, lightness));
+      col = mix(col, haze, 0.12 * uAvenue);
 
       // lower-passage blue tint
       col = mix(col, col * vec3(0.82, 0.86, 1.12), uLower);
@@ -1555,6 +1561,7 @@ export class Runner {
     const u = this.dreamPass?.uniforms;
     if (u) {
       u.uTime.value = now / 1000;
+      u.uAvenue.value = this.chapter.number === "01" ? 1 : 0;
       u.uStumble.value = 0;
       u.uInk.value = this.game.ink > 0 ? clamp(this.game.ink, 0, 1) : 0;
       u.uLower.value = this.game.lower ? 1 : 0;

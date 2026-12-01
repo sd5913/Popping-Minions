@@ -8,7 +8,7 @@ SD5913 Creative Programming · Group Project 2026
 
 **[Play the four-chapter 3D game on GitHub Pages](https://sd5913.github.io/Popping-Minions/)**
 
-On the departure screen, wait for the four chapters to download. Select **Enable camera**, grant permission, and centre one hand in the preview. Select **Set hand centre** and practise moving left and right, opening your palm, and making a fist. Select **Begin with gestures** to play the four chapters in one session. The chapter directory also supports individual replays.
+Select **Start game** for keyboard play or **Play with hand controls** to open the camera setup. Grant permission, centre one hand, select **Set hand centre**, then practise the four prompted actions. Select **Start with hand controls** to begin. The camera preview and the last recognised action appear across all four chapters. **Options & chapter replay** contains individual chapter replays and the reduced-shake setting.
 
 | Action | Camera | Keyboard |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ On the departure screen, wait for the four chapters to download. Select **Enable
 | Duck | Two-finger V sign | S |
 | Pause | Use the on-screen pause button | Esc |
 
-Choose **Play with keyboard** if you cannot use a camera. Select **Reduce screen shake** on the departure screen for a steadier view. An obstacle hit briefly slows the runner, adds a red edge effect and grants two seconds of protection. Your progress carries on.
+Choose **Start with keyboard** from the camera setup if you cannot use a camera. Select **Reduce screen shake** on the departure screen for a steadier view. An obstacle hit briefly slows the runner, adds a red edge effect and grants two seconds of protection. Your progress carries on.
 
 **[Play Missed This Stop](https://popping-minions.pages.dev/)**, the earlier 2D Canvas runner with keyboard, pointer and optional webcam input.
 

@@ -1,6 +1,6 @@
 import HandWorker from "./hand-worker.js?worker";
 
-export function setupJourneyCamera({ video, button, status, onAction, onReset }) {
+export function setupJourneyCamera({ video, button, status, onAction, onTracking, onReset }) {
   let worker;
   let stream;
   let timer;
@@ -24,7 +24,7 @@ export function setupJourneyCamera({ video, button, status, onAction, onReset })
     video.srcObject = null;
     video.hidden = true;
     button.disabled = false;
-    button.textContent = "Enable camera";
+    button.textContent = "Play with hand controls";
     status.textContent = message;
     busy = false;
     lastFrame = -1;
@@ -32,6 +32,7 @@ export function setupJourneyCamera({ video, button, status, onAction, onReset })
     zone = 0;
     pose = candidate = "None";
     stable = 0;
+    onTracking(null);
     onReset();
   }
 
@@ -68,21 +69,22 @@ export function setupJourneyCamera({ video, button, status, onAction, onReset })
         if (data.ready) {
           button.disabled = false;
           button.textContent = "Turn camera off";
-          status.textContent = "Show one hand in the frame";
+          if (status.textContent !== "Show one hand in the frame") status.textContent = "Show one hand in the frame";
           timer = setInterval(sample, 75);
           return;
         }
         x = data.x;
+        onTracking(x);
         if (x === null) {
           zone = 0;
           if (pose === "Closed_Fist") onAction("interact", false);
           if (pose === "Victory") onAction("duck", false);
           pose = candidate = "None";
           stable = 0;
-          status.textContent = "Show one hand in the frame";
+          if (status.textContent !== "Show one hand in the frame") status.textContent = "Show one hand in the frame";
           return;
         }
-        status.textContent = "Hand detected";
+        if (status.textContent !== "Hand detected") status.textContent = "Hand detected";
         const offset = x - center;
         const nextZone = offset < -0.13 ? -1 : offset > 0.13 ? 1 : Math.abs(offset) < 0.065 ? 0 : zone;
         if (nextZone !== zone && nextZone !== 0) onAction(nextZone < 0 ? "left" : "right", true);

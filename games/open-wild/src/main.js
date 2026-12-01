@@ -207,11 +207,18 @@ function setupDeparture() {
   const keyboardStart = byId("begin-keyboard");
   const calibrate = byId("calibrate-journey-camera");
   const cameraButton = byId("enable-journey-camera");
+  const cameraSetup = byId("camera-setup");
+  const preview = byId("hand-preview");
+  const handHud = byId("hand-hud");
+  const position = byId("hand-position");
+  const handAction = byId("hand-action");
+  const actionLabels = { left: "Left", right: "Right", jump: "Jump", interact: "Interact", duck: "Duck" };
+  let actionTimer;
   const shake = byId("reduce-shake");
   const retry = byId("retry-assets");
   const assetStatus = byId("asset-status");
   const practiceStatus = byId("gesture-practice");
-  const required = new Map([["left", "left"], ["right", "right"], ["jump", "open palm"], ["interact", "fist"]]);
+  const required = new Map([["left", "move left"], ["right", "move right"], ["jump", "open palm"], ["interact", "make a fist"]]);
   const practised = new Set();
   const assets = new Map();
   let sky;
@@ -227,14 +234,33 @@ function setupDeparture() {
     const remaining = [...required].filter(([action]) => !practised.has(action)).map(([, label]) => label);
     if (calibrated) practiceStatus.textContent = remaining.length ? `Try: ${remaining.join(", ")}.` : "Gesture practice complete.";
     keyboardStart.disabled = !ready || joining;
-    handStart.disabled = !ready || joining || !calibrated || remaining.length > 0;
+    handStart.hidden = !calibrated || remaining.length > 0;
+    handStart.disabled = !ready || joining || handStart.hidden;
+    keyboardStart.classList.toggle("departure-primary", handStart.hidden);
+    keyboardStart.classList.toggle("departure-secondary", !handStart.hidden);
+    keyboardStart.textContent = cameraSetup.hidden ? "Start game" : "Start with keyboard";
   }
 
+  cameraButton.addEventListener("click", () => {
+    cameraSetup.hidden = false;
+    updateDeparture();
+  });
   const camera = setupJourneyCamera({
     video: byId("journey-camera"),
     button: cameraButton,
     status: byId("camera-status"),
+    onTracking(x) {
+      calibrate.disabled = x === null || joining;
+      position.hidden = x === null;
+      if (x !== null) position.style.left = `${Math.min(100, Math.max(0, x * 100))}%`;
+    },
     onAction(action, pressed) {
+      if (pressed) {
+        clearTimeout(actionTimer);
+        handAction.textContent = actionLabels[action];
+        handAction.hidden = false;
+        actionTimer = setTimeout(() => { handAction.hidden = true; }, 850);
+      }
       if (!runner && calibrated && pressed && required.has(action)) {
         practised.add(action);
         updateDeparture();
@@ -246,7 +272,8 @@ function setupDeparture() {
       runner?.gesture("duck", false);
       calibrated = false;
       practised.clear();
-      practiceStatus.textContent = "Centre your hand, then practise left, right, open palm and fist.";
+      practiceStatus.textContent = "";
+      handAction.hidden = true;
       updateDeparture();
     },
   });
@@ -313,6 +340,10 @@ function setupDeparture() {
       joining = false;
       updateDeparture();
       return;
+    }
+    if (gesturing) {
+      handHud.append(preview);
+      handHud.hidden = false;
     }
     byId("hub-screen").hidden = true;
     runner.continuous = true;

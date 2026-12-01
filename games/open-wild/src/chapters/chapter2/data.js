@@ -9,7 +9,7 @@ export const CHAPTER = {
   length: 52.5,
   startZ: 11,
   groundY: 0.06,
-  baseSpeed: 2.05,
+  baseSpeed: 2.7,
   merge: { start: 90, end: 97 },
   lanes: [
     { id: "meadow", name: "Meadow Edge", x: -1.85, speed: 0.9, note: "slower · memory" },
