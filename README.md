@@ -36,7 +36,7 @@ npm run build -- --base ./
 npm run preview
 ```
 
-Open the localhost URL printed by Vite. Camera access requires HTTPS or localhost. For the earlier 2D build, run `npm ci` and `npm run dev` inside `missed-this-stop/`.
+Open the localhost URL printed by Vite. For a downloaded preview ZIP, extract the whole archive and run the included launcher. The launcher requires Python 3. Use the localhost URL it opens instead of double-clicking the game HTML. Camera access requires HTTPS or localhost. For the earlier 2D build, run `npm ci` and `npm run dev` inside `missed-this-stop/`.
 
 ## Repository guide
 

@@ -394,6 +394,7 @@ function setupDeparture() {
 }
 
 async function bootChapter(chapter) {
+  document.body.dataset.state = "intro";
   document.body.dataset.chapter = chapter.number;
   document.title = `${chapter.title} · Chapter ${chapter.number}`;
   document.getElementById("hub-screen").hidden = true;

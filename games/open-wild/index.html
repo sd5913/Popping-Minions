@@ -8,13 +8,39 @@
       name="description"
       content="Chapter 01 of Next Stop: The Open Wild — a first-person parkour study along the Standard Answer Avenue."
     />
-    <title>Standard Answer Avenue · Chapter 01</title>
+    <title>Next Stop: The Open Wild</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b3c36'/%3E%3Cpath d='M18 14h23l7 8v28H18z' fill='%23f4ecdc'/%3E%3Cpath d='M25 27h16M25 35h16M25 43h10' stroke='%23dc7156' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
     />
+    <style>
+      body[data-state="loading"] > :not(#startup-message) { display: none !important; }
+      #startup-message { display: none; color: #fff7df; background: #251c33; padding: 1.5rem; border-radius: .75rem; max-width: 34rem; margin: 12vh auto; font: 1rem/1.55 system-ui, sans-serif; }
+      body[data-state="loading"] > #startup-message { display: block; }
+    </style>
   </head>
   <body data-state="loading">
+    <section id="startup-message" role="status">
+      <strong>Next Stop: The Open Wild</strong>
+      <p id="startup-status">Loading game…</p>
+      <noscript><p>Enable JavaScript to play.</p></noscript>
+    </section>
+    <script>
+      const startupStatus = document.getElementById("startup-status");
+      if (location.protocol === "file:") {
+        startupStatus.textContent = "Open the game through a local web server. Extract the full preview ZIP, then open Start Game.command on macOS or Start Game.bat on Windows.";
+      } else {
+        const reportStartupError = () => {
+          if (document.body.dataset.state === "loading") {
+            startupStatus.textContent = "The game could not load. Open the published game URL or serve the complete build folder, then reload.";
+          }
+        };
+        window.addEventListener("error", (event) => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === "module") reportStartupError();
+        }, true);
+        setTimeout(reportStartupError, 15000);
+      }
+    </script>
     <canvas id="game-canvas" aria-label="First-person Chapter 01 avenue"></canvas>
     <div id="collision-flash" aria-hidden="true"></div>
     <div id="lower-veil" aria-hidden="true"></div>
