@@ -9,6 +9,8 @@ export const CHAPTER = {
   length: 96,
   startZ: 6,
   groundY: 0.02,
+  cameraHeight: 3.38,
+  cameraLookDown: 0.336,
   baseSpeed: 3.8,
   merge: { start: 96, end: 99 },
   lanes: [

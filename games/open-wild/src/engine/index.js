@@ -124,7 +124,7 @@ const DREAM_GRADE_SHADER = {
 
       // Lift shadows toward lavender and wash the brightest areas with peach.
       vec3 haze = mix(vec3(0.19, 0.13, 0.26), vec3(1.0, 0.79, 0.71), smoothstep(0.08, 0.82, lightness));
-      col = mix(col, haze, 0.12 * uAvenue);
+      col = mix(col, haze, 0.035 * uAvenue);
 
       // lower-passage blue tint
       col = mix(col, col * vec3(0.82, 0.86, 1.12), uLower);
@@ -222,6 +222,7 @@ export class Runner {
     this.effects = [];
     this.stranger = this.gateGroup = this.dustPoints = this.portalGlow = null;
     this.MAT = null;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
     this.bloom.strength = this.reducedMotion ? 0.12 : 0.22;
     this._setupScene();
@@ -245,6 +246,14 @@ export class Runner {
     this._buildSceneObjects();
     this._hydrateHudCopy();
     this._setReady();
+  }
+
+  steerWithHand(lane) {
+    if (this.game.state !== "running" || this.game.dialogueActive || this.game.laneCooldown > 0) return;
+    if (this.game.lane === lane) return;
+    this.game.lane = clamp(lane, 0, this.CHAPTER.lanes.length - 1);
+    this.game.routes.add(this._laneSpec().id);
+    this.game.laneCooldown = this.CHAPTER.cooldowns.lane;
   }
 
   gesture(action, pressed = true) {
@@ -565,8 +574,10 @@ export class Runner {
 
   _setupCamera() {
     this.camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.08, 200);
-    this.camera.position.set(0, 1.62, this.CHAPTER.startZ + 1.8);
-    this.camera.lookAt(0, 1.62, this.CHAPTER.startZ - 1);
+    const height = this.CHAPTER.cameraHeight ?? 1.62;
+    const z = this.CHAPTER.startZ + 1.8;
+    this.camera.position.set(0, height, z);
+    this.camera.lookAt(0, height - (this.CHAPTER.cameraLookDown ?? 0), z - 12);
   }
 
   _setupPost() {
@@ -606,6 +617,11 @@ export class Runner {
   // ---------- private: model loading ------------------------------------
 
   async _loadModel(asset) {
+    if (this.chapter.scene?.backdrop) {
+      const texture = await new THREE.TextureLoader().loadAsync(asset || this.chapter.scene.backdrop);
+      this.chapter.scene.beforeMount(this, this.scene, texture);
+      return;
+    }
     const modelPath = asset || this.chapter.scene?.model;
     if (!modelPath) return; // prologue / no-model chapter
 
@@ -1519,8 +1535,8 @@ export class Runner {
   // ---------- private: camera -------------------------------------------
 
   _updateCamera(dt) {
-    const baseY = 1.62 - this.game.cameraOffsetY;
-    const lowerY = 1.34 - this.game.cameraOffsetY;
+    const baseY = (this.CHAPTER.cameraHeight ?? 1.62) - this.game.cameraOffsetY;
+    const lowerY = baseY - 0.28;
     const targetY = baseY - this.game.lower * (baseY - lowerY) - this.game.duckAmount * 0.44;
     const bob = this.game.state === "running" ? Math.sin(this.game.runPhase) * 0.035 * (1 - this.game.lower * 0.7) : 0;
     const sway = this.game.state === "running" ? Math.sin(this.game.runPhase * 0.5 + 1.3) * 0.018 * (1 - this.game.lower * 0.7) : 0;
@@ -1538,7 +1554,7 @@ export class Runner {
     this.camera.rotation.z = damp(this.camera.rotation.z, rollTarget, 4, dt);
 
     const lookX = this.game.playerX * 0.42;
-    const lookY = targetY + jumpLift * 0.6;
+    const lookY = targetY + jumpLift * 0.6 - (this.CHAPTER.cameraLookDown ?? 0);
     const lookZ = z - 12;
     this.camera.lookAt(lookX, lookY, lookZ);
 
@@ -1555,7 +1571,8 @@ export class Runner {
   // ---------- private: main loop ---------------------------------------
 
   _loop(now) {
-    const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+    const frameMs = this.lastFrame ? now - this.lastFrame : 16.7;
+    const dt = Math.min(0.12, frameMs / 1000);
     this.lastFrame = now;
 
     const u = this.dreamPass?.uniforms;
@@ -1577,14 +1594,18 @@ export class Runner {
         this._updateEffects(dt);
         this._updateCamera(0);
       } else {
-        this._updateSpeed(dt);
-        this._updateTimers(dt);
-        this._checkObstacles();
-        this._checkPickups();
-        if (this.CHAPTER.gate && this._progress() >= this.CHAPTER.gate.p - 0.5 && !this.game.gateTriggered) this._triggerGate();
-        this._updateStory(dt);
-        this._updateEffects(dt);
-        this._updateCamera(dt);
+        const steps = Math.max(1, Math.ceil(dt / 0.025));
+        const step = dt / steps;
+        for (let i = 0; i < steps && this.game.state === "running" && !this.game.dialogueActive; i += 1) {
+          this._updateSpeed(step);
+          this._updateTimers(step);
+          this._checkObstacles();
+          this._checkPickups();
+          if (this.CHAPTER.gate && this._progress() >= this.CHAPTER.gate.p - 0.5 && !this.game.gateTriggered) this._triggerGate();
+          this._updateStory(step);
+          this._updateEffects(step);
+          this._updateCamera(step);
+        }
       }
       this._refreshHud();
 
@@ -1614,7 +1635,47 @@ export class Runner {
     const y = Math.cos(now * 0.17) * shake;
     this.camera.position.x += x;
     this.camera.position.y += y;
-    this.composer?.render();
+    if (this.handRenderBudget && !document.hidden) {
+      if (frameMs < 250) this.handFrameMs = (this.handFrameMs ?? 16.7) * 0.965 + frameMs * 0.035;
+      const ratio = Math.min(window.devicePixelRatio, this.handFrameMs > 30 ? 0.75 : 1);
+      this.bloom.enabled = !this.reducedMotion && this.handFrameMs < 25;
+      if (this.renderer.getPixelRatio() !== ratio) {
+        this.renderer.setPixelRatio(ratio);
+        this.composer.setPixelRatio(ratio);
+        this.dreamPass.uniforms.uResolution.value.set(window.innerWidth * ratio, window.innerHeight * ratio);
+      }
+    }
+    if (this.chapter.scene?.backdrop) {
+      const { image } = this.scene.background;
+      const aspect = image.width / image.height;
+      const width = Math.min(window.innerWidth, window.innerHeight * aspect);
+      const height = width / aspect;
+      if (this.camera.aspect !== aspect) {
+        this.camera.aspect = aspect;
+        this.camera.updateProjectionMatrix();
+      }
+
+      const nearby = (distance) => distance >= this.game.distance - 2 && distance <= this.game.distance + 15;
+      for (const obstacle of this.obstacles) {
+        obstacle.group.visible = !obstacle.disabled && nearby(obstacle.d);
+      }
+      for (const pickup of this.pickups) {
+        pickup.group.visible = !pickup.taken && nearby(pickup.d);
+      }
+      if (this.gateGroup) {
+        const distance = this.camera.position.z - this.gateGroup.position.z;
+        this.gateGroup.visible = distance > -2 && distance < 15 && this.gateGroup.position.y <= 3.2;
+      }
+
+      this.renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+      this.renderer.setClearColor(0x171719, 1);
+      this.renderer.clear();
+      this.renderer.setViewport((window.innerWidth - width) / 2, (window.innerHeight - height) / 2, width, height);
+      this.renderer.render(this.scene, this.camera);
+      this.renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+    } else {
+      this.composer?.render();
+    }
     this.camera.position.x -= x;
     this.camera.position.y -= y;
     window.requestAnimationFrame(this._loop);

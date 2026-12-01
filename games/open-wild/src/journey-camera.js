@@ -1,9 +1,10 @@
 import HandWorker from "./hand-worker.js?worker";
 
-export function setupJourneyCamera({ video, button, status, onAction, onTracking, onReset }) {
+export function setupJourneyCamera({ video, button, status, onAction, onTracking, onLane, onReset }) {
   let worker;
   let stream;
   let timer;
+  let videoFrame;
   let busy = false;
   let lastFrame = -1;
   let center = 0.5;
@@ -13,10 +14,14 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
   let candidate = "None";
   let stable = 0;
   let token = 0;
+  let nextSample = 0;
+  let sampleStarted = 0;
+  let averageLatency = 0;
 
   function stop(message = "Camera off") {
     token += 1;
-    clearInterval(timer);
+    clearTimeout(timer);
+    if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(videoFrame);
     worker?.terminate();
     worker = null;
     stream?.getTracks().forEach((track) => track.stop());
@@ -28,6 +33,8 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
     status.textContent = message;
     busy = false;
     lastFrame = -1;
+    nextSample = 0;
+    averageLatency = 0;
     x = null;
     zone = 0;
     pose = candidate = "None";
@@ -70,9 +77,13 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
           button.disabled = false;
           button.textContent = "Turn camera off";
           if (status.textContent !== "Show one hand in the frame") status.textContent = "Show one hand in the frame";
-          timer = setInterval(sample, 75);
+          scheduleSample();
           return;
         }
+        const latency = performance.now() - sampleStarted;
+        averageLatency = averageLatency ? averageLatency * 0.8 + latency * 0.2 : latency;
+        nextSample = Math.max(nextSample, performance.now() + Math.min(120, averageLatency * 0.6));
+        scheduleSample();
         x = data.x;
         onTracking(x);
         if (x === null) {
@@ -86,9 +97,10 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
         }
         if (status.textContent !== "Hand detected") status.textContent = "Hand detected";
         const offset = x - center;
-        const nextZone = offset < -0.13 ? -1 : offset > 0.13 ? 1 : Math.abs(offset) < 0.065 ? 0 : zone;
+        const nextZone = offset < -0.09 ? -1 : offset > 0.09 ? 1 : Math.abs(offset) < 0.045 ? 0 : zone;
         if (nextZone !== zone && nextZone !== 0) onAction(nextZone < 0 ? "left" : "right", true);
         zone = nextZone;
+        onLane(zone + 1);
 
         stable = data.pose === candidate ? stable + 1 : 1;
         candidate = data.pose;
@@ -106,14 +118,38 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
     }
   }
 
-  async function sample() {
-    if (busy || document.hidden || video.readyState < 2 || video.currentTime === lastFrame) return;
+  function scheduleSample() {
+    const remaining = nextSample - performance.now();
+    if (remaining > 2) {
+      timer = setTimeout(scheduleSample, remaining);
+      return;
+    }
+    if (video.requestVideoFrameCallback) {
+      videoFrame = video.requestVideoFrameCallback(() => {
+        if (!sample()) scheduleSample();
+      });
+    } else {
+      timer = setTimeout(() => {
+        if (!sample()) scheduleSample();
+      }, 50);
+    }
+  }
+
+  function sample() {
+    if (busy || document.hidden || video.readyState < 2 || video.currentTime === lastFrame) return false;
+    const time = performance.now();
+    if (time < nextSample) return false;
+    nextSample = time + 90;
+    sampleStarted = time;
     lastFrame = video.currentTime;
     busy = true;
-    const current = token;
-    const time = performance.now();
+    void transferFrame(token, time);
+    return true;
+  }
+
+  async function transferFrame(current, time) {
     try {
-      const frame = await createImageBitmap(video, { resizeWidth: 320, resizeHeight: 240 });
+      const frame = await createImageBitmap(video, { resizeWidth: 256, resizeHeight: 192 });
       if (current !== token) {
         frame.close();
         return;
@@ -126,6 +162,7 @@ export function setupJourneyCamera({ video, button, status, onAction, onTracking
 
   button.addEventListener("click", () => worker || stream ? stop() : start());
   return {
+    get active() { return Boolean(stream); },
     calibrate() {
       if (x === null) return false;
       center = Math.min(0.72, Math.max(0.28, x));

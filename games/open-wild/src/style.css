@@ -615,6 +615,16 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
   backdrop-filter: blur(10px);
   touch-action: none;
 }
+#chapter-4-interaction {
+  left: auto;
+  right: 3vw;
+  bottom: 8%;
+  width: min(250px, 42vw);
+  padding: 8px 10px;
+  gap: 5px;
+  transform: none;
+  box-shadow: none;
+}
 .interaction-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-align: left; }
 .interaction-track { display: block; height: 2px; overflow: hidden; background: rgba(243, 228, 203, 0.2); }
 .interaction-track b { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #f0c579; }

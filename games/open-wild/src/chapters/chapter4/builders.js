@@ -50,26 +50,11 @@ function buildSkyTexture() {
   canvas.height = 512;
   const ctx = canvas.getContext("2d");
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  sky.addColorStop(0, "#213642");
-  sky.addColorStop(0.34, "#354d55");
-  sky.addColorStop(0.58, "#596763");
-  sky.addColorStop(0.72, "#95806a");
-  sky.addColorStop(0.84, "#c08a5f");
-  sky.addColorStop(1, "#e3b383");
+  sky.addColorStop(0, "#18191c");
+  sky.addColorStop(0.55, "#24252a");
+  sky.addColorStop(1, "#514b41");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // A low moon and a thin band of leftover sunset.
-  const moon = ctx.createRadialGradient(760, 132, 2, 760, 132, 90);
-  moon.addColorStop(0, "rgba(255, 246, 224, 0.95)");
-  moon.addColorStop(0.25, "rgba(255, 238, 206, 0.35)");
-  moon.addColorStop(1, "rgba(255, 232, 196, 0)");
-  ctx.fillStyle = moon;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.beginPath();
-  ctx.arc(760, 132, 14, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(255, 248, 230, 0.92)";
-  ctx.fill();
 
   const horizon = ctx.createLinearGradient(0, 330, 0, 430);
   horizon.addColorStop(0, "rgba(255, 196, 132, 0)");
@@ -299,7 +284,7 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   // Water sits just below the model's own river surface.
   const water = mesh(
     new THREE.PlaneGeometry(34, CHAPTER.length + 80),
-    new THREE.MeshStandardMaterial({ color: 0x29444b, roughness: 0.82, metalness: 0, transparent: false, envMapIntensity: 0.12 }),
+    new THREE.MeshStandardMaterial({ color: 0xe9d5a9, emissive: 0x99805b, emissiveIntensity: 0.35, roughness: 0.68, metalness: 0, envMapIntensity: 0.12 }),
     { position: [0, WATER_Y + 0.008, CHAPTER.startZ - CHAPTER.length / 2], rotation: [-Math.PI / 2, 0, 0], castShadow: false, receiveShadow: false },
   );
   group.add(water);

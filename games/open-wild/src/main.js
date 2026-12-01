@@ -238,7 +238,7 @@ function setupDeparture() {
     handStart.disabled = !ready || joining || handStart.hidden;
     keyboardStart.classList.toggle("departure-primary", handStart.hidden);
     keyboardStart.classList.toggle("departure-secondary", !handStart.hidden);
-    keyboardStart.textContent = cameraSetup.hidden ? "Start game" : "Start with keyboard";
+    keyboardStart.textContent = camera.active ? "Start with hand controls + keyboard" : "Start game";
   }
 
   cameraButton.addEventListener("click", () => {
@@ -254,6 +254,9 @@ function setupDeparture() {
       position.hidden = x === null;
       if (x !== null) position.style.left = `${Math.min(100, Math.max(0, x * 100))}%`;
     },
+    onLane(lane) {
+      if (gesturing) runner?.steerWithHand(lane);
+    },
     onAction(action, pressed) {
       if (pressed) {
         clearTimeout(actionTimer);
@@ -265,7 +268,7 @@ function setupDeparture() {
         practised.add(action);
         updateDeparture();
       }
-      if (gesturing) runner?.gesture(action, pressed);
+      if (gesturing && action !== "left" && action !== "right") runner?.gesture(action, pressed);
     },
     onReset() {
       runner?.gesture("interact", false);
@@ -295,7 +298,7 @@ function setupDeparture() {
       for (const chapter of playableChapters) {
         assetStatus.textContent = `Preparing chapters · ${assets.size} / ${playableChapters.length}`;
         if (assets.has(chapter.id)) continue;
-        const response = await fetch(chapter.scene.model);
+        const response = await fetch(chapter.scene.backdrop ?? chapter.scene.model);
         if (!response.ok) throw new Error(`Chapter ${chapter.number}: ${response.status}`);
         assets.set(chapter.id, URL.createObjectURL(await response.blob()));
       }
@@ -320,13 +323,12 @@ function setupDeparture() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journey)); } catch { /* storage is optional */ }
   }
 
-  async function begin(useGestures) {
+  async function begin(useGestures, first = playableChapters[0]) {
     if (joining || !ready) return;
     joining = true;
     updateDeparture();
     gesturing = useGestures;
     if (!gesturing) camera.stop();
-    const first = playableChapters[0];
     hydrateScreens(first);
     document.body.dataset.chapter = first.number;
     assetStatus.textContent = "Opening the avenue…";
@@ -342,8 +344,11 @@ function setupDeparture() {
       return;
     }
     if (gesturing) {
+      runner.handRenderBudget = true;
       handHud.append(preview);
       handHud.hidden = false;
+      const video = byId("journey-camera");
+      if (video.srcObject) video.play().catch(() => camera.stop("Camera preview paused. Keyboard controls are available."));
     }
     byId("hub-screen").hidden = true;
     runner.continuous = true;
@@ -388,8 +393,16 @@ function setupDeparture() {
   }
 
   retry.addEventListener("click", prepare);
+  byId("chapter-list").addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-chapter]");
+    if (!link || !camera.active || !ready || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const chapter = playableChapters.find(({ number }) => number === link.dataset.chapter);
+    if (!chapter) return;
+    event.preventDefault();
+    begin(true, chapter);
+  });
   handStart.addEventListener("click", () => { if (!handStart.disabled) begin(true); });
-  keyboardStart.addEventListener("click", () => begin(false));
+  keyboardStart.addEventListener("click", () => begin(camera.active));
   prepare();
 }
 
