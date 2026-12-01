@@ -76,10 +76,10 @@ kbd {
   z-index: 6;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 50% 46%, rgba(255, 250, 238, 0.92), rgba(255, 236, 210, 0.28) 55%, transparent 78%);
-  transition: opacity 420ms ease;
+  background: radial-gradient(ellipse at center, transparent 25%, rgba(20, 0, 0, 0.12) 55%, rgba(105, 0, 12, 0.74) 100%);
+  transition: opacity 800ms ease-out;
 }
-#collision-flash.is-active { opacity: 1; transition-duration: 40ms; }
+#collision-flash.is-active { opacity: 1; transition-duration: 100ms; }
 
 #lower-veil {
   position: fixed;
@@ -695,3 +695,15 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+#journey-setup { display: grid; gap: 0.65rem; margin: 1rem 0; }
+#journey-setup p { margin: 0; }
+#journey-setup button { font: inherit; cursor: pointer; padding: 0.35rem 0.65rem; }
+#journey-setup button:disabled { cursor: default; opacity: 0.6; }
+#journey-camera { width: min(170px, 100%); aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); outline: 1px solid currentColor; }
+.departure-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+body[data-state="hub"] .hub-screen { overflow-y: auto; }
+body.is-crossing #game-canvas { filter: brightness(0.16); transition: filter 260ms ease; }
+#game-canvas { transition: filter 320ms ease; }
+body[data-state="transition"] #chapter-crossing { opacity: 1; }
+#chapter-crossing { position: fixed; left: 50%; bottom: 10%; transform: translateX(-50%); z-index: 8; color: white; pointer-events: none; opacity: 0; transition: opacity 250ms ease; }

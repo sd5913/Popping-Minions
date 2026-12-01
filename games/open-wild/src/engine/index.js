@@ -183,18 +183,76 @@ export class Runner {
 
   // ---------- public API -----------------------------------------------
 
-  async init() {
+  async init(asset) {
     this._setupRenderer();
     this._setupScene();
     this._setupCamera();
     this._setupPost();
     this._bindUI();
     this._setupInput();
-    await this._loadModel();
+    await this._loadModel(asset);
     this._buildSceneObjects();
     this._setReady();
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
+  }
+
+  async switchChapter(chapter, asset) {
+    this._setState("transition");
+    const previous = this.scene;
+    this.chapter.hooks?.detach?.();
+    this.chapter = chapter;
+    this.CHAPTER = chapter.data;
+    this.COPY = chapter.copy;
+    this.FEEDBACK = chapter.feedback;
+    this.NARRATION = chapter.narration;
+    this.DIALOGUE = chapter.dialogue;
+    this.progressToDistance = chapter.progressToDistance;
+    this.game = this._initState();
+    this.game.state = "transition";
+    this.hudCache = Object.create(null);
+    this.obstacles = [];
+    this.pickups = [];
+    this.effects = [];
+    this.stranger = this.gateGroup = this.dustPoints = this.portalGlow = null;
+    this.MAT = null;
+    this.renderer.toneMappingExposure = 1.05;
+    this.bloom.strength = this.reducedMotion ? 0.12 : 0.22;
+    this._setupScene();
+    this._setupCamera();
+    this.composer.passes[0].scene = this.scene;
+    this.composer.passes[0].camera = this.camera;
+    const resources = new Set([previous.userData.environmentTarget, previous.background]);
+    previous.traverse((node) => {
+      resources.add(node.geometry);
+      resources.add(node.shadow);
+      for (const material of [node.material].flat()) {
+        if (!material) continue;
+        resources.add(material);
+        for (const value of Object.values(material)) {
+          if (value?.isTexture) resources.add(value);
+        }
+      }
+    });
+    resources.forEach((resource) => resource?.dispose?.());
+    await this._loadModel(asset);
+    this._buildSceneObjects();
+    this._hydrateHudCopy();
+    this._setReady();
+  }
+
+  gesture(action, pressed = true) {
+    if (this.game.state !== "running") return;
+    if (pressed && (action === "left" || action === "right")) {
+      this._onKeyDown({ code: action === "left" ? "KeyA" : "KeyD", preventDefault() {} });
+    }
+    if (action === "jump" && pressed) this._jump();
+    if (action === "duck") this._duck(pressed);
+    if (action === "interact") {
+      const event = { code: "KeyE", preventDefault() {} };
+      if (pressed) this._onKeyDown(event);
+      else this._onKeyUp(event);
+    }
   }
 
   start() {
@@ -205,6 +263,10 @@ export class Runner {
     this.game.prevDistance = 0;
     this.game.elapsed = 0;
     this.game.collisions = 0;
+    this.game.invulnerable = 0;
+    this.game.stumble = 0;
+    this.damageAt = null;
+    this.ui.flash?.classList.remove("is-active");
     this.game.safeRoute = false;
     this.game.finished = false;
     this.game.lane = 1;
@@ -466,7 +528,12 @@ export class Runner {
     this.scene.fog = new THREE.Fog(0xece4d0, 30, 90);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const room = new RoomEnvironment();
+    const environment = pmrem.fromScene(room, 0.04);
+    room.dispose();
+    pmrem.dispose();
+    this.scene.userData.environmentTarget = environment;
+    this.scene.environment = environment.texture;
     this.scene.environmentIntensity = 0.5;
 
     const hemi = new THREE.HemisphereLight(0xfff1d0, 0xc8bda1, 0.55);
@@ -532,16 +599,16 @@ export class Runner {
 
   // ---------- private: model loading ------------------------------------
 
-  async _loadModel() {
-    const modelPath = this.chapter.scene?.model;
+  async _loadModel(asset) {
+    const modelPath = asset || this.chapter.scene?.model;
     if (!modelPath) return; // prologue / no-model chapter
 
-    const draco = new DRACOLoader();
-    draco.setDecoderPath("./draco/");
+    this.draco ??= new DRACOLoader().setDecoderPath(`${import.meta.env.BASE_URL}draco/`).setWorkerLimit(2);
+    const draco = this.draco;
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       loader.load(
         modelPath,
         (gltf) => {
@@ -571,7 +638,6 @@ export class Runner {
           if (typeof this.chapter.scene?.beforeMount === "function") {
             this.chapter.scene.beforeMount(this, this.scene, obj);
           }
-          draco.dispose();
           resolve();
         },
         (ev) => {
@@ -582,8 +648,11 @@ export class Runner {
           }
         },
         (error) => {
-          console.error("GLB load failed", error);
-          resolve(); // don't block startup
+          if (asset) reject(error);
+          else {
+            console.error("GLB load failed", error);
+            resolve(); // preserve direct chapter fallback
+          }
         },
       );
     });
@@ -731,6 +800,9 @@ export class Runner {
   }
 
   _setState(next) {
+    if (this.game.state === "running" && next !== "running") {
+      this._onKeyUp({ code: "KeyE" });
+    }
     this.game.state = next;
     document.body.dataset.state = next;
     const screens = ["intro", "pause", "recovery", "finish"].map((n) => document.getElementById(`${n}-screen`)).filter(Boolean);
@@ -835,7 +907,7 @@ export class Runner {
   _flash() {
     if (!this.ui.flash) return;
     this.ui.flash.classList.add("is-active");
-    window.setTimeout(() => this.ui.flash.classList.remove("is-active"), 90);
+    setTimeout(() => this.ui.flash.classList.remove("is-active"), 100);
   }
 
   // ---------- private: input -------------------------------------------
@@ -1004,8 +1076,8 @@ export class Runner {
     if (this.game.safeRoute) speed *= this.CHAPTER.collisions.safeSpeed;
     if (this.CHAPTER.npc && p >= this.CHAPTER.npc.start && p <= this.CHAPTER.npc.end) speed *= this.CHAPTER.npc.speed;
     if (this.game.stumble > 0) {
-      const weight = this.game.stumble / this.CHAPTER.collisions.stumbleTime;
-      speed *= THREE.MathUtils.lerp(1, this.CHAPTER.collisions.stumbleSlow, weight);
+      const weight = this.game.stumble / 0.8;
+      speed *= THREE.MathUtils.lerp(1, 0.7, weight);
     }
     this.game.lastSpeed = speed;
 
@@ -1072,7 +1144,6 @@ export class Runner {
   // ---------- private: obstacles / gate / pickups -----------------------
 
   _checkObstacles() {
-    if (this.game.invulnerable > 0) return;
     const p = this._progress();
     const d = this.progressToDistance(p);
 
@@ -1089,6 +1160,10 @@ export class Runner {
 
       if (this.game.jumpY >= obstacle.spec.jump) { obstacle.passed = true; continue; }
 
+      if (this.game.invulnerable > 0) {
+        obstacle.passed = true;
+        continue;
+      }
       this._resolveObstacle(obstacle);
     }
   }
@@ -1108,27 +1183,27 @@ export class Runner {
     }
 
     this.game.collisions += 1;
-    this.game.invulnerable = this.CHAPTER.collisions.invulnerable;
-    this.game.stumble = this.CHAPTER.collisions.stumbleTime;
+    this.game.invulnerable = 2;
+    this.game.stumble = 0.8;
     this.game.knock = obstacle.spec.type === "card" ? 0.6 : obstacle.spec.type === "ink" ? -0.6 : 0.3;
 
     const fb = this.FEEDBACK[obstacle.spec.type] ?? this.FEEDBACK.pencil;
     obstacle.react = 1;
     obstacle.reactDir = Math.random() > 0.5 ? 1 : -1;
-    this.game.shake = fb.shake ?? 0.15;
 
     if (obstacle.spec.type === "ink") this.game.ink = 0.9;
 
     this._showToast(fb.title, fb.copy, fb.color);
+    this.damageAt = performance.now();
     this._flash();
     this.sound.stumble(obstacle.spec.type);
-    this._knockCamera(fb.shake ?? 0.15);
+
     this._refreshHud();
 
     // burst
     this._burst(obstacle.group.position, obstacle.spec.type);
 
-    if (this.game.collisions >= this.CHAPTER.collisions.limit) {
+    if (!this.continuous && this.game.collisions >= this.CHAPTER.collisions.limit) {
       this._openRecovery();
     }
   }
@@ -1445,22 +1520,15 @@ export class Runner {
     const sway = this.game.state === "running" ? Math.sin(this.game.runPhase * 0.5 + 1.3) * 0.018 * (1 - this.game.lower * 0.7) : 0;
     const jumpLift = this.game.jumpY * 0.92;
 
-    let shakeX = 0, shakeY = 0, shakeRoll = 0;
-    if (this.game.shake > 0) {
-      shakeX = (Math.random() - 0.5) * this.game.shake * 0.35;
-      shakeY = (Math.random() - 0.5) * this.game.shake * 0.35;
-      shakeRoll = (Math.random() - 0.5) * this.game.shake * 0.6;
-    }
-
     const z = this.CHAPTER.startZ - this.game.distance + 1.8;
     const dampY = damp(this.camera.position.y, targetY + bob + jumpLift, 6, dt);
-    const dampX = damp(this.camera.position.x, this.game.playerX + sway + shakeX, 10, dt);
+    const dampX = damp(this.camera.position.x, this.game.playerX + sway, 10, dt);
 
     this.camera.position.x = dampX;
-    this.camera.position.y = dampY + shakeY;
+    this.camera.position.y = dampY;
     this.camera.position.z = z;
 
-    const rollTarget = shakeRoll + (this.game.lower ? -0.04 : 0);
+    const rollTarget = this.game.lower ? -0.04 : 0;
     this.camera.rotation.z = damp(this.camera.rotation.z, rollTarget, 4, dt);
 
     const lookX = this.game.playerX * 0.42;
@@ -1487,7 +1555,7 @@ export class Runner {
     const u = this.dreamPass?.uniforms;
     if (u) {
       u.uTime.value = now / 1000;
-      u.uStumble.value = this.game.stumble > 0 ? clamp(this.game.stumble / this.CHAPTER.collisions.stumbleTime, 0, 1) : 0;
+      u.uStumble.value = 0;
       u.uInk.value = this.game.ink > 0 ? clamp(this.game.ink, 0, 1) : 0;
       u.uLower.value = this.game.lower ? 1 : 0;
     }
@@ -1533,15 +1601,23 @@ export class Runner {
     }
 
     this.chapter.hooks?.onUpdate?.(this, dt);
+    const age = this.damageAt == null ? Infinity : now - this.damageAt;
+    const shake = this.reducedMotion || age >= 200 ? 0 : Math.max(0, 1 - age / 200) * 0.035;
+    const x = Math.sin(now * 0.14) * shake;
+    const y = Math.cos(now * 0.17) * shake;
+    this.camera.position.x += x;
+    this.camera.position.y += y;
     this.composer?.render();
+    this.camera.position.x -= x;
+    this.camera.position.y -= y;
     window.requestAnimationFrame(this._loop);
   }
 }
 
 // Convenience factory — most projects only need one chapter at a time.
-export async function createRunner({ chapter }) {
+export async function createRunner({ chapter, asset }) {
   const runner = new Runner({ chapter });
-  await runner.init();
+  await runner.init(asset);
   // Expose debug API on window so the QA harness can drive it.
   window.__CHAPTER1__ = {
     snapshot: () => runner.snapshot(),

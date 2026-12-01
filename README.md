@@ -4,31 +4,39 @@ SD5913 Creative Programming · Group Project 2026
 
 *The Next Stop* is a first-person narrative runner about a student who misses an important exam. Players change lanes, jump over obstacles and discover how a setback can open a different route. It is designed for students and young adults navigating academic pressure and uncertainty.
 
-## Play the game
+## Play The Open Wild
 
-| Build | Public link | What to try |
+**[Play the four-chapter 3D game on GitHub Pages](https://sd5913.github.io/Popping-Minions/)**
+
+On the departure screen, wait for the four chapters to download. Select **Enable camera**, grant permission, and centre one hand in the preview. Select **Set hand centre** and practise moving left and right, opening your palm, and making a fist. Select **Begin with gestures** to play the four chapters in one session. The chapter directory also supports individual replays.
+
+| Action | Camera | Keyboard |
 | --- | --- | --- |
-| **The Open Wild** | **[Play the four-chapter 3D build](https://sd5913.github.io/Popping-Minions/)** | Start from the chapter directory, try the four environments and replay chapters independently. |
-| **Missed This Stop** | [Play the Cloudflare hand-tracking build](https://popping-minions.pages.dev/) | Try the 2D narrative runner with keyboard, pointer or optional webcam gestures. |
+| Change lane | Move your hand left or right, then return it to the centre | A / D or Left / Right |
+| Jump | Open palm | Space |
+| Interact | Closed fist. Hold for bridge repair or boarding | E. Hold when prompted |
+| Duck | Two-finger V sign | S |
+| Pause | Use the on-screen pause button | Esc |
 
-**Open Wild controls:** A/D or arrow keys to change lanes, Space to jump, S to duck and Esc to pause. Follow the on-screen prompts for chapter-specific actions.
+Choose **Play with keyboard** if you cannot use a camera. Select **Reduce screen shake** on the departure screen for a steadier view. An obstacle hit briefly slows the runner, adds a red edge effect and grants two seconds of protection. Your progress carries on.
 
-**Missed This Stop controls:** A/D or arrow keys to change lanes, Space or Up to jump, Enter to interact and Esc to pause. To use gestures, select **Enable camera** and grant browser permission. Hand position changes lanes, an open palm jumps and a closed fist interacts.
+**[Play Missed This Stop](https://popping-minions.pages.dev/)**, the earlier 2D Canvas runner with keyboard, pointer and optional webcam input.
 
-The team still needs to confirm which link to list as the final submission build. The course deadline is **6 December 2026, 23:59 Hong Kong time**. Follow the Canvas instructions and submit the team repository URL. [Course brief](https://github.com/sd5913/pfad/blob/2026/assignments/group-project.md).
+The course deadline is **6 December 2026, 23:59 Hong Kong time**. Follow the Canvas instructions and submit the team repository URL. [Course brief](https://github.com/sd5913/pfad/blob/2026/assignments/group-project.md).
 
 ## Run locally
 
-Install Git and Node.js 22.12 or later in the Node 22 series. Node includes npm.
+Install Git and Node.js 22.12 or later in the Node 22 series. To test the same build mode as GitHub Pages:
 
 ```bash
 git clone https://github.com/sd5913/Popping-Minions.git
 cd Popping-Minions/games/open-wild
 npm ci
-npm run dev
+npm run build -- --base ./
+npm run preview
 ```
 
-Open the localhost URL printed by Vite. For the Cloudflare hand-tracking build, start in `Popping-Minions/missed-this-stop` and run the same npm commands. In either app, use `npm run build` to build into `dist/` and `npm run preview` to serve that build locally. For a GitHub Pages-style Open Wild build, use `npm run build -- --base ./`.
+Open the localhost URL printed by Vite. Camera access requires HTTPS or localhost. For the earlier 2D build, run `npm ci` and `npm run dev` inside `missed-this-stop/`.
 
 ## Repository guide
 
@@ -46,10 +54,10 @@ Open the localhost URL printed by Vite. For the Cloudflare hand-tracking build, 
 
 Yichen Huang (Vivien) coordinated the project and contributed programming and visual development. Xie Yilin (Shally) led narrative and level design. Yan Yan (Amy) contributed to visual development, the Vite runner and MediaPipe input. Duan Xiaoying (Ember) contributed visual development and Chapter 01 environment art. See [contributions and Scrum roles](scrum/roles.md) and [full credits](docs/CREDITS.md).
 
-Both apps use JavaScript, CSS and [Vite](https://vite.dev/). Open Wild uses [Three.js](https://threejs.org/) and Draco decoding for 3D assets. Missed This Stop uses Canvas and [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js) with a public model and WASM dependencies. Environment source files use Blender. The project documents ChatGPT/Codex, Jimeng AI and Doubao in its [AI and asset credits](docs/CREDITS.md).
+Both apps use JavaScript, CSS and [Vite](https://vite.dev/). Open Wild uses [Three.js](https://threejs.org/) and Draco decoding for 3D assets. Missed This Stop uses Canvas. Both games use [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js) for gesture recognition. Open Wild runs inference in a Web Worker and serves the model and WASM alongside the game. Environment source files use Blender. The project documents ChatGPT/Codex, Jimeng AI and Doubao in its [AI and asset credits](docs/CREDITS.md).
 
 ## Known limitations
 
-- Webcam controls are available in the Cloudflare build. They require HTTPS or localhost, browser permission, and access to the MediaPipe model and WASM. The keyboard is available as a fallback.
-- Cross-browser camera testing and a complete four-chapter playthrough are still tracked in the [backlog](scrum/product-backlog.md). Face and full-body controls are outside the active game input.
+- Open Wild's first visit downloads all four chapter models. Camera mode also loads its gesture model and WASM during departure setup.
+- A browser smoke test verified same-page chapter switching and camera-worker initialization with a simulated camera. Real-hand accuracy, Chapter 03 performance on the demo device, and an uninterrupted manual playthrough remain to be verified.
 - The Blender handoffs and playable GLB files are tracked separately. Check each scene's notes for texture portability and integration status.

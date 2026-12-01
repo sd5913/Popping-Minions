@@ -24,6 +24,20 @@
         <p class="eyebrow">A four-part first-person journey</p>
         <h1 id="hub-title">Next stop:<br /><em>the open wild</em></h1>
         <p class="hub-description">Leave the standard answer. Cross the open field, repair what lies ahead, and follow the river toward a road of your own.</p>
+        <section id="journey-setup" aria-label="Departure setup">
+          <p id="asset-status" role="status">Preparing the four chapters…</p>
+          <video id="journey-camera" muted playsinline hidden></video>
+          <p id="camera-status" role="status">Camera off</p>
+          <button id="enable-journey-camera" type="button">Enable camera</button>
+          <button id="calibrate-journey-camera" type="button">Set hand centre</button>
+          <p id="gesture-practice">Centre your hand, then practise left, right, open palm and fist.</p>
+          <label><input id="reduce-shake" type="checkbox"> Reduce screen shake</label>
+          <div class="departure-actions">
+            <button id="begin-journey" type="button" disabled>Begin with gestures</button>
+            <button id="begin-keyboard" type="button" disabled>Play with keyboard</button>
+            <button id="retry-assets" type="button" hidden>Retry downloads</button>
+          </div>
+        </section>
         <div class="journey-progress" aria-label="Journey completion">
           <div><span>Your journey</span><b id="journey-progress-label">0 / 4 chapters complete</b></div>
           <span class="journey-progress-track"><i id="journey-progress-fill"></i></span>
