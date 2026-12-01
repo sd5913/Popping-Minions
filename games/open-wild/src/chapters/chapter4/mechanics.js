@@ -27,6 +27,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
   };
 
   const boardDistance = progressToDistance(CHAPTER.signature.boarding.start);
+  const boardVisualDistance = boardDistance * (CHAPTER.visualDistanceScale ?? 1);
   const baseSpeed = CHAPTER.baseSpeed;
 
   function setPrompt(visible, text = "") {
@@ -39,10 +40,13 @@ export function createMechanics(CHAPTER, progressToDistance) {
     const env = environment;
     if (!env) return;
     env.boarded = false;
-    env.boat.visible = true;
-    env.boat.position.set(0, CHAPTER.groundY, CHAPTER.startZ - boardDistance);
+    // Before boarding, the exact boat from the Blender scene is already at
+    // the bank. Reveal the lightweight moving boat only after control begins.
+    env.boat.visible = !env.useModelBoat;
+    env.boat.position.set(0, CHAPTER.groundY, CHAPTER.startZ - boardVisualDistance);
     env.boat.rotation.set(0, Math.PI, 0);
     env.wake.visible = false;
+    env.sourceBoatNodes?.forEach((node) => { node.visible = true; });
   }
 
   function finishBoarding(runner, announce = true) {
@@ -54,6 +58,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
     state.idle = 0;
     state.lastLane = runner.game.lane;
     if (environment) environment.boarded = true;
+    environment?.sourceBoatNodes?.forEach((node) => { node.visible = false; });
     setPrompt(true, "THE CURRENT TAKES IT FROM HERE");
     state.prompt?.classList.add("is-complete");
     if (state.promptFill) state.promptFill.style.transform = "scaleX(1)";
@@ -61,7 +66,6 @@ export function createMechanics(CHAPTER, progressToDistance) {
     if (announce) {
       runner._showToast("The paper boat takes your weight", "You sit low on the water. The current is already moving.", "#d3b279");
       runner._showSubtitle("Hold a course — or let the river pick one.", 2800);
-      runner._flash();
     }
   }
 
@@ -81,16 +85,20 @@ export function createMechanics(CHAPTER, progressToDistance) {
   }
 
   return {
+    detach() {
+      setPrompt(false);
+      environment = null;
+    },
     attach(runner, sceneEnvironment) {
       environment = sceneEnvironment;
       resetBoat();
       if (state.prompt) return;
       const prompt = document.createElement("button");
-      prompt.id = "chapter-interaction";
+      prompt.id = "chapter-4-interaction";
       prompt.className = "chapter-interaction";
       prompt.type = "button";
       prompt.hidden = true;
-      prompt.innerHTML = '<span class="interaction-label">HOLD E — STEP INTO THE PAPER BOAT</span><i class="interaction-track"><b></b></i>';
+      prompt.innerHTML = '<span class="interaction-label">FIST / HOLD E — STEP INTO THE PAPER BOAT</span><i class="interaction-track"><b></b></i>';
       prompt.addEventListener("pointerdown", (event) => {
         event.preventDefault();
         if (state.boardActive) state.holding = true;
@@ -176,7 +184,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
       if (!state.boarded) {
         runner.game.cameraOffsetY = 0;
         if (p < CHAPTER.signature.boarding.start) {
-          env.boat.position.set(0, env.boat.position.y, CHAPTER.startZ - boardDistance);
+          env.boat.position.set(0, env.boat.position.y, CHAPTER.startZ - boardVisualDistance);
           env.boat.rotation.y = Math.PI;
           runner.game.motionLabel = "Walking the bank";
           return;
@@ -185,7 +193,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
           state.boardActive = true;
           state.holding = false;
           state.lastPercent = -1;
-          setPrompt(true, "HOLD E — STEP INTO THE PAPER BOAT");
+          setPrompt(true, "FIST / HOLD E — STEP INTO THE PAPER BOAT");
           runner._showSubtitle("The bank ends here. Step into the paper boat.", 2600);
         }
         runner.game.distance = boardDistance;
@@ -193,13 +201,13 @@ export function createMechanics(CHAPTER, progressToDistance) {
         runner.game.lastSpeed = 0;
         runner.game.jumpY = 0;
         runner.game.jumpV = 0;
-        env.boat.position.set(0, env.boat.position.y, runner.camera.position.z - 4.2);
+        env.boat.position.set(0, env.boat.position.y, runner.camera.position.z - CHAPTER.signature.boatFollowDistance);
         env.boat.rotation.y = Math.PI;
         if (state.holding) state.boardProgress = Math.min(1, state.boardProgress + dt / CHAPTER.signature.boarding.hold);
         const percent = Math.round(state.boardProgress * 100);
         if (percent !== state.lastPercent) {
           state.lastPercent = percent;
-          if (state.promptText) state.promptText.textContent = `HOLD E — STEP INTO THE PAPER BOAT · ${percent}%`;
+          if (state.promptText) state.promptText.textContent = `FIST / HOLD E — STEP INTO THE PAPER BOAT · ${percent}%`;
           if (state.promptFill) state.promptFill.style.transform = `scaleX(${state.boardProgress})`;
         }
         if (state.boardProgress >= 1) finishBoarding(runner);
@@ -210,7 +218,7 @@ export function createMechanics(CHAPTER, progressToDistance) {
       runner.game.cameraOffsetY = 0.45;
       const camera = runner.camera;
       const boatX = runner.game.playerX;
-      const boatZ = camera.position.z - 4;
+      const boatZ = camera.position.z - CHAPTER.signature.boatFollowDistance;
       env.boat.visible = true;
       env.boat.position.set(boatX, CHAPTER.groundY + Math.sin(state.time * 2.1) * 0.045, boatZ);
       env.boat.rotation.y = Math.PI;

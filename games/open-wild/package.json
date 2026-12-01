@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
     "three": "^0.181.0"
   },
   "devDependencies": {

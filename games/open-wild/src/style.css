@@ -76,10 +76,10 @@ kbd {
   z-index: 6;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 50% 46%, rgba(255, 250, 238, 0.92), rgba(255, 236, 210, 0.28) 55%, transparent 78%);
-  transition: opacity 420ms ease;
+  background: radial-gradient(ellipse at center, transparent 25%, rgba(20, 0, 0, 0.12) 55%, rgba(105, 0, 12, 0.74) 100%);
+  transition: opacity 800ms ease-out;
 }
-#collision-flash.is-active { opacity: 1; transition-duration: 40ms; }
+#collision-flash.is-active { opacity: 1; transition-duration: 100ms; }
 
 #lower-veil {
   position: fixed;
@@ -615,6 +615,16 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
   backdrop-filter: blur(10px);
   touch-action: none;
 }
+#chapter-4-interaction {
+  left: auto;
+  right: 3vw;
+  bottom: 8%;
+  width: min(250px, 42vw);
+  padding: 8px 10px;
+  gap: 5px;
+  transform: none;
+  box-shadow: none;
+}
 .interaction-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-align: left; }
 .interaction-track { display: block; height: 2px; overflow: hidden; background: rgba(243, 228, 203, 0.2); }
 .interaction-track b { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #f0c579; }
@@ -694,4 +704,70 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+#journey-setup { display: grid; gap: 0.65rem; margin: 1rem 0; }
+#journey-setup p { margin: 0; }
+#journey-setup button { font: inherit; cursor: pointer; padding: 0.35rem 0.65rem; }
+#journey-setup button:disabled { cursor: default; opacity: 0.6; }
+#journey-camera { width: min(170px, 100%); aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); outline: 1px solid currentColor; }
+.departure-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+body[data-state="hub"] .hub-screen { overflow-y: auto; }
+body.is-crossing #game-canvas { filter: brightness(0.16); transition: filter 260ms ease; }
+#game-canvas { transition: filter 320ms ease; }
+body[data-state="transition"] #chapter-crossing { opacity: 1; }
+#chapter-crossing { position: fixed; left: 50%; bottom: 10%; transform: translateX(-50%); z-index: 8; color: white; pointer-events: none; opacity: 0; transition: opacity 250ms ease; }
+
+/* The title screen uses the team's Chapter 01 environment render. */
+#hub-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: start;
+  align-content: center;
+  padding: clamp(24px, 7vw, 120px);
+  color: #fff7df;
+  background:
+    linear-gradient(90deg, rgba(25, 16, 31, .94), rgba(36, 22, 40, .69) 43%, rgba(42, 27, 47, .19) 80%),
+    url("./departure-avenue.jpg") center / cover no-repeat,
+    #38263c;
+}
+#hub-screen[hidden] { display: none; }
+#hub-screen:has(details[open]) { align-content: start; }
+#hub-screen::after { display: none; }
+#hub-screen .hub-intro { width: min(100%, 650px); max-width: none; }
+#hub-screen h1 { margin: 0 0 26px; font-size: clamp(55px, 9.2vw, 136px); text-shadow: 0 3px 30px #28172c; }
+#hub-screen h1 em { color: #ffd59e; }
+#journey-setup { gap: .85rem; }
+#journey-setup button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-size: .94rem;
+  font-weight: 700;
+}
+#journey-setup .departure-primary { background: #ffd292; color: #30212e; }
+#journey-setup .departure-secondary { background: #2c233b; border-color: #cfb7e4; color: #fff7e9; }
+#journey-setup button:focus-visible, .departure-options summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#journey-setup [role="status"], #gesture-practice { font-size: .9rem; }
+#camera-setup:not([hidden]) { display: grid; gap: .65rem; width: min(100%, 275px); }
+.departure-options { margin-top: .5rem; }
+.departure-options summary { cursor: pointer; width: fit-content; }
+.departure-options label { display: block; margin-top: .8rem; }
+.departure-options .journey-progress { margin: .9rem 0; }
+.departure-options #journey-progress-label { color: #fff7df; }
+.departure-options .chapter-list { max-width: 550px; color: var(--ink); }
+.hand-preview { width: min(100%, 184px); overflow: hidden; border-radius: 9px; background: #251c33; border: 1px solid #c8a7db; color: #fff7e9; }
+.hand-view { position: relative; }
+#journey-camera { display: block; width: 100%; max-height: 136px; object-fit: contain; outline: none; }
+#journey-camera[hidden] { display: none; }
+#hand-position { position: absolute; top: 50%; width: 11px; height: 11px; border: 2px solid #261e2c; border-radius: 50%; background: #ffd292; transform: translate(-50%, -50%); }
+.hand-caption { min-height: 36px; display: flex; align-items: center; gap: 5px; padding: 6px 8px; font-size: 11px; }
+#hand-action { margin-left: auto; background: #ffd292; color: #261e2c; border-radius: 4px; padding: 2px 5px; }
+.hand-hud { position: fixed; z-index: 13; right: clamp(12px, 2.5vw, 36px); bottom: max(72px, 11vh); width: clamp(113px, 16vw, 184px); pointer-events: none; }
+@media (max-width: 650px) {
+  #hub-screen { align-content: start; padding-top: max(7vh, 22px); }
+  #hub-screen h1 { font-size: clamp(48px, 12vw, 72px); }
+  .hand-hud { bottom: 140px; }
+  .hand-hud #journey-camera { max-height: 80px; }
 }
