@@ -19,10 +19,12 @@
 - Detailed writing of game chapters, character interactions, and narrative events.
 - Development of level-specific story content and narrative progression.
 
-### Yan Yan (Amy) — Visual Concept Development
+### Yan Yan (Amy) — Visual Concept Development, Runner and Hand Controls
 
 - AI-assisted visual exploration and environment concept creation.
 - Development of visual directions based on the established storyline and level descriptions.
+- Vite runner and MediaPipe input work, including V6.1 hand-control playtesting, camera/Worker fixes and the Chapter 04 compatibility integration documented in this repository.
+- Real-camera observations and feedback that informed the hand-control fixes; final integrated-build camera validation remains pending.
 
 ### Duan Xiaoying (Ember) — Visual Concept Development
 
@@ -52,14 +54,21 @@ AI assistance supports the team's creative and technical process. Team members r
 
 **Current development technologies:**
 - HTML5 Canvas
+- Vite
+- Three.js
+- MediaPipe Tasks Vision
 - JavaScript
 - CSS
 - GitHub and GitHub Actions
 
 Visual concept artwork is currently under development.
 
-Credits for specific visual assets, sound effects, music, external libraries, and their applicable usage rights will be added as these materials are integrated into the game.
+Credits for specific visual assets, sound effects, music, external libraries, and their applicable usage rights are tracked with the corresponding asset and deployment documentation.
 
-## 4. Documentation Updates
+## 4. AI-Assisted Technical Work
+
+AI assistance (Copilot/ChatGPT) was used to support debugging, code changes, compatibility reconstruction from the supplied compiled Chapter 04 runtime, test planning and documentation. No original Chapter 04 source was available in that package; the integration record distinguishes observed runtime behavior from newly reconstructed source. Team members remain responsible for review and validation. See the [V6.1 process record](PROCESS_AMY_V6_1.md) for scope and pending tests.
+
+## 5. Documentation Updates
 
 This document will be updated as responsibilities evolve and additional team contributions, tools, and assets are introduced.
