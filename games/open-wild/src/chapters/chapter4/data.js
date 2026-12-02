@@ -6,17 +6,15 @@ export const CHAPTER = {
   title: "The River Without a Channel",
   series: "NEXT STOP: THE OPEN WILD",
   tagline: "The current already knows a way you cannot see.",
-  // The active Blender render camera is at z=24.85. The shared runner adds
-  // 1.8 m to startZ, and the authored river reaches z=-52.
   length: 76.5,
-  startZ: 23.05,
-  // The Blender artwork is a layered ink-wash stage, not a 76 m tunnel.
-  // Compress only the rendered rail; simulation and collisions stay full-size.
-  visualDistanceScale: 0.18,
+  startZ: 20.65,
+  visualDistanceScale: 0.36,
   groundY: 0.02,
-  // The model root is lifted 3.48 m, reproducing the source camera's y=-0.1.
-  cameraHeight: 3.38,
-  cameraLookDown: 0.336,
+  cameraHeight: 3.2,
+  cameraLookDown: 1.75,
+  cameraTrailZ: 4.2,
+  cameraFov: 46,
+  worldInteraction: { hullLength: 1.7, pickupReach: 0.82, visibleAhead: 20 },
   cameraX: -0.107,
   cameraLookX: 0,
   baseSpeed: 3.05,
@@ -47,17 +45,16 @@ export const CHAPTER = {
     { type: "wreck", p: 76, lane: 0, width: 1.22, depth: 0.96, jump: 0.68, safe: false },
     { type: "shallows", p: 86, lane: 2, width: 1.24, depth: 0.9, jump: 0.5, safe: false },
   ],
-  gate: { p: 68, lane: 1, width: 6.6, depth: 0.55 },
+  gate: { p: 68, lane: 1, width: 6.6, depth: 0.55, fixed: true, lowerUntil: 73 },
   pickups: [
     { id: "memory04", kind: "memory", p: 15, lane: 0, title: "Journey Memory 04", name: "The Water Keeps Its Own Time", copy: "You stopped rowing for a moment. The river kept going anyway." },
     { id: "token04", kind: "token", p: 46, lane: 2, title: "Protection Token", name: "A brass river charm", copy: "Someone tied this to a bridge once. It absorbs one stumble." },
     { id: "tape04", kind: "tape", p: 82, lane: 1, title: "Repair Tape", name: "Wrapped against the damp", copy: "A paper boat is only paper until someone mends it." },
   ],
   signature: {
-    boarding: { start: 10, hold: 1.1 },
+    boarding: { start: 10, autoAfter: 6 },
     drift: { idle: 1.5 },
     fork: { p: 85 },
-    boatFollowDistance: 7.2,
   },
 };
 
@@ -105,7 +102,7 @@ export const COPY = {
     start: "Begin Chapter 04",
     loading: "Lowering the paper boat",
     ready: "The river is open",
-    controls: "A / D or ← / → steer · Space ride the swell · S crouch · Hold E board the boat · Esc pause",
+    controls: "A / D or ← / → steer · Space ride the swell · S crouch · Press E or click to board · Esc pause",
     routesTitle: "Route key",
     routes: [
       { id: "still", label: "Still · 0.92×", detail: "Journey Memory 04", color: "#8fa39c" },

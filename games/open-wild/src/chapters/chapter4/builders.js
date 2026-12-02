@@ -281,24 +281,76 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   const group = new THREE.Group();
   scene.add(group);
 
-  // Water sits just below the model's own river surface.
+  const startZ = CHAPTER.startZ + 7;
+  const endZ = CHAPTER.startZ - progressToDistance(100) - 10;
+  const waterLength = startZ - endZ;
+  const surfaceTime = { value: 0 };
   const water = mesh(
-    new THREE.PlaneGeometry(34, CHAPTER.length + 80),
-    new THREE.MeshStandardMaterial({ color: 0xe9d5a9, emissive: 0x99805b, emissiveIntensity: 0.35, roughness: 0.68, metalness: 0, envMapIntensity: 0.12 }),
-    { position: [0, WATER_Y + 0.008, CHAPTER.startZ - CHAPTER.length / 2], rotation: [-Math.PI / 2, 0, 0], castShadow: false, receiveShadow: false },
+    new THREE.PlaneGeometry(9.7, waterLength),
+    new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: surfaceTime,
+        uLength: { value: waterLength },
+        uDeep: { value: new THREE.Color(0x384a58) },
+        uShallow: { value: new THREE.Color(0x777d79) },
+        uReflection: { value: new THREE.Color(0xc29c76) },
+      },
+      vertexShader: `
+        varying vec2 vRiverUv;
+        void main() {
+          vRiverUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uLength;
+        uniform vec3 uDeep;
+        uniform vec3 uShallow;
+        uniform vec3 uReflection;
+        varying vec2 vRiverUv;
+        void main() {
+          float crossRiver = vRiverUv.x;
+          float along = vRiverUv.y * uLength - uTime * 0.38;
+          float bend = sin(along * 0.31) * 0.11;
+          float reflection = exp(-9.0 * pow(crossRiver - 0.53 + bend, 2.0));
+          float wave = sin(along * 13.4 + sin(crossRiver * 27.0 + along * 1.5) * 1.9);
+          float pulse = sin(along * 2.12 + crossRiver * 21.0);
+          float ripple = pow(max(0.0, wave), 9.0) * (0.35 + 0.65 * pulse * pulse);
+          vec3 base = mix(uDeep, uShallow, reflection * 0.72);
+          vec3 color = mix(base, uReflection, reflection * (0.18 + ripple * 0.34));
+          float sideFade = smoothstep(0.0, 0.18, min(crossRiver, 1.0 - crossRiver));
+          float endFade = smoothstep(0.0, 0.17, min(vRiverUv.y, 1.0 - vRiverUv.y));
+          gl_FragColor = vec4(color, sideFade * endFade * 0.94);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }),
+    { position: [0, 0.108, (startZ + endZ) / 2], rotation: [-Math.PI / 2, 0, 0], castShadow: false, receiveShadow: false },
   );
+  water.renderOrder = -3;
   group.add(water);
 
-  // Thin current streaks that slide toward the camera.
+  // Soft current ripples follow the playable river corridor.
   const streaks = [];
-  const streakMaterial = new THREE.MeshBasicMaterial({ color: 0xcfd9cf, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const streakGeometry = new THREE.PlaneGeometry(0.06, 2.4);
-  for (let i = 0; i < 46; i += 1) {
-    const streak = new THREE.Mesh(streakGeometry, streakMaterial);
+  const rippleTexture = radialTexture("rgba(248,221,186,1)", "rgba(248,221,186,0)");
+  const rippleMaterial = new THREE.MeshBasicMaterial({
+    map: rippleTexture, color: 0xf0c995, transparent: true, opacity: 0.46,
+    depthWrite: false, side: THREE.DoubleSide,
+  });
+  const streakGeometry = new THREE.PlaneGeometry(0.78, 0.085);
+  for (let i = 0; i < 36; i += 1) {
+    const streak = new THREE.Mesh(streakGeometry, rippleMaterial);
     streak.rotation.x = -Math.PI / 2;
-    streak.rotation.z = THREE.MathUtils.randFloatSpread(0.12);
-    streak.position.set(THREE.MathUtils.randFloatSpread(11), WATER_Y + 0.012, CHAPTER.startZ - Math.random() * CHAPTER.length);
-    streak.userData.speed = THREE.MathUtils.randFloat(1.6, 3.4);
+    streak.rotation.z = Math.sin(i * 2.39) * 0.17;
+    streak.position.set(Math.sin(i * 5.19) * 3.82, 0.125, endZ + waterLength * (i + 0.5) / 36);
+    streak.scale.x = 0.6 + (i % 7) * 0.15;
+    streak.userData.speed = 0.16 + (i % 5) * 0.05;
+    streak.renderOrder = -2;
     group.add(streak);
     streaks.push(streak);
   }
@@ -306,6 +358,7 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   // Lantern posts along both banks give the channel a readable edge.
   const postMaterial = MAT.wood;
   const bankLights = [];
+  const bankPosts = [];
   for (let i = 0; i < 9; i += 1) {
     const p = 6 + i * 10.5;
     const z = zAt(p);
@@ -320,6 +373,7 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
       post.position.set(x, WATER_Y - 0.1, z);
       group.add(post);
       bankLights.push(lamp);
+      bankPosts.push(post);
     });
   }
 
@@ -340,10 +394,12 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   group.add(pier);
 
   // The player's boat — parked at the bank until boarding.
-  const boat = buildPaperBoat(0xe6d8bd, 1.2);
+  const fallbackHull = buildPaperBoat(0xe6d8bd, 1.2);
+  const boat = new THREE.Group();
+  boat.add(fallbackHull);
   const boatLantern = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), MAT.lantern);
   boatLantern.position.set(0, 0.62, -0.72);
-  boat.add(boatLantern);
+  fallbackHull.add(boatLantern);
 
   const wake = new THREE.Group();
   [-1, 1].forEach((side) => {
@@ -362,10 +418,18 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   return {
     group,
     water,
+    surfaceTime,
     streaks,
     boat,
+    fallbackHull,
     wake,
     bankLights,
+    bankPosts,
+    watchLight,
+    coolLight,
+    pier,
+    startZ,
+    endZ,
     boarded: false,
   };
 }

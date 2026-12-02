@@ -114,3 +114,11 @@ export default {
 2. **章节不引用引擎内部**：章节模块不得直接操作 `THREE.WebGLRenderer` 或 `EffectComposer`，所有 3D 构建通过引擎暴露的 `addObstacle/addPickup/addNPC` API 完成。
 3. **数据与行为分离**：`data.js` 只导出纯数据（可序列化），`builders.js` 放 Three.js 构建逻辑（必须）。
 4. **向后兼容**：`npm run build` 和 36 项 Playwright 回归必须保持全绿，单章独立运行不受影响。
+
+## 手控性能调试
+
+Vite 开发模式可在地址后添加 `?handDebug=1` 打开性能面板；面板可用右上角关闭按钮或 F8 隐藏/重新显示，生产构建不会启用该面板。它分别显示游戏帧率/帧时间、摄像头轨道和解码帧率、Worker 推理耗时、采样到结果/动作的端到端时间、手势置信度、手部位置/校准中心及游戏动作冷却。无摄像头与真实摄像头数据需分开记录；模拟视频或模拟识别结果只能验证数据链路，不能作为真人摄像头性能结果。
+
+摄像头或 Worker 失败时，开发者工具 Console 会保留异常名称、阶段和 stack；检查该错误及模型/WASM 请求状态后再归因。MediaPipe Worker 使用 ES module WASM loader，需配套加载 `vision_wasm_module_internal.js` 与 `.wasm`。
+
+手控开始后使用固定低负载画质（pixel ratio 上限 1，关闭 Bloom 和阴影），避免按帧时间频繁切换画质。识别保留单个 Worker 和单次在途任务；采样、位置滤波、置信度和丢帧宽限参数集中在 `hand-control-config.js`，数值仍需真人摄像头回归验证。
