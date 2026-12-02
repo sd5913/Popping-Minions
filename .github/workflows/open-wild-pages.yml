@@ -25,17 +25,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       - uses: actions/configure-pages@v5
-      - name: Build Open Wild
-        working-directory: games/open-wild
+      - name: Prepare Open Wild v6 release build
+        env:
+          BUILD_URL: https://github.com/sd5913/Popping-Minions/releases/download/open-wild-v6-chapter4-runner/the-open-wild-v6-chapter4-runner.zip
+          BUILD_SHA256: f295df7db64e6edeb335b0e8ebf2ef3fb4fb59083696a3632b8e89ecc7677840
         run: |
-          npm ci
-          npm run build -- --base ./
+          curl --fail --location --silent --show-error --retry 3 "$BUILD_URL" --output open-wild.zip
+          echo "$BUILD_SHA256  open-wild.zip" | sha256sum --check
+          unzip -q open-wild.zip -d open-wild-pages
+          test -f open-wild-pages/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: games/open-wild/dist
+          path: open-wild-pages
       - uses: actions/deploy-pages@v4
         id: deployment

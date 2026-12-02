@@ -12,7 +12,7 @@ Start at the departure screen and play through four 3D chapters, including Chapt
 
 **Open Wild controls:** A/D or arrow keys to change lanes, Space to jump, S to duck and Esc to pause. Select **Play with hand controls** for optional camera input, and follow the on-screen prompts for chapter-specific actions.
 
-[Play the earlier Missed This Stop 2D build on Cloudflare Pages](https://popping-minions.pages.dev/).
+[Download the v6 browser build](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner) · [Play the earlier Missed This Stop 2D build on Cloudflare Pages](https://popping-minions.pages.dev/).
 
 **Missed This Stop controls:** A/D or arrow keys to change lanes, Space or Up to jump, Enter to interact and Esc to pause. To use gestures, select **Enable camera** and grant browser permission. Hand position changes lanes, an open palm jumps and a closed fist interacts.
 
