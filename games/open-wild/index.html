@@ -8,31 +8,82 @@
       name="description"
       content="Chapter 01 of Next Stop: The Open Wild — a first-person parkour study along the Standard Answer Avenue."
     />
-    <title>Standard Answer Avenue · Chapter 01</title>
+    <title>Next Stop: The Open Wild</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b3c36'/%3E%3Cpath d='M18 14h23l7 8v28H18z' fill='%23f4ecdc'/%3E%3Cpath d='M25 27h16M25 35h16M25 43h10' stroke='%23dc7156' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
     />
+    <style>
+      body[data-state="loading"] > :not(#startup-message) { display: none !important; }
+      #startup-message { display: none; color: #fff7df; background: #251c33; padding: 1.5rem; border-radius: .75rem; max-width: 34rem; margin: 12vh auto; font: 1rem/1.55 system-ui, sans-serif; }
+      body[data-state="loading"] > #startup-message { display: block; }
+    </style>
   </head>
   <body data-state="loading">
+    <section id="startup-message" role="status">
+      <strong>Next Stop: The Open Wild</strong>
+      <p id="startup-status">Loading game…</p>
+      <noscript><p>Enable JavaScript to play.</p></noscript>
+    </section>
+    <script>
+      const startupStatus = document.getElementById("startup-status");
+      if (location.protocol === "file:") {
+        startupStatus.textContent = "Open the game through a local web server. Extract the full preview ZIP, then open Start Game.command on macOS or Start Game.bat on Windows.";
+      } else {
+        const reportStartupError = () => {
+          if (document.body.dataset.state === "loading") {
+            startupStatus.textContent = "The game could not load. Open the published game URL or serve the complete build folder, then reload.";
+          }
+        };
+        window.addEventListener("error", (event) => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === "module") reportStartupError();
+        }, true);
+        setTimeout(reportStartupError, 15000);
+      }
+    </script>
     <canvas id="game-canvas" aria-label="First-person Chapter 01 avenue"></canvas>
     <div id="collision-flash" aria-hidden="true"></div>
     <div id="lower-veil" aria-hidden="true"></div>
 
     <main id="hub-screen" class="screen hub-screen" hidden>
       <section class="hub-intro" aria-labelledby="hub-title">
-        <p class="eyebrow">A four-part first-person journey</p>
         <h1 id="hub-title">Next stop:<br /><em>the open wild</em></h1>
-        <p class="hub-description">Leave the standard answer. Cross the open field, repair what lies ahead, and follow the river toward a road of your own.</p>
-        <div class="journey-progress" aria-label="Journey completion">
-          <div><span>Your journey</span><b id="journey-progress-label">0 / 4 chapters complete</b></div>
-          <span class="journey-progress-track"><i id="journey-progress-fill"></i></span>
-        </div>
-        <p class="hub-note">Progress is saved on this device. Every chapter can also be played on its own.</p>
+        <section id="journey-setup" aria-label="Play the game">
+          <div class="departure-actions">
+            <button id="begin-keyboard" class="departure-primary" type="button" disabled>Start game</button>
+            <button id="enable-journey-camera" class="departure-secondary" type="button">Play with hand controls</button>
+            <button id="begin-journey" class="departure-primary" type="button" hidden disabled>Start with hand controls</button>
+          </div>
+          <p id="asset-status" role="status">Loading chapters…</p>
+          <button id="retry-assets" type="button" hidden>Retry downloads</button>
+          <div id="camera-setup" hidden>
+            <div id="hand-preview" class="hand-preview">
+              <div class="hand-view">
+                <video id="journey-camera" muted playsinline hidden></video>
+                <i id="hand-position" aria-hidden="true" hidden></i>
+              </div>
+              <div class="hand-caption">
+                <span id="camera-status" role="status">Camera off</span>
+                <strong id="hand-action" hidden></strong>
+              </div>
+            </div>
+            <button id="calibrate-journey-camera" class="departure-secondary" type="button" disabled>Set hand centre</button>
+            <p id="gesture-practice"></p>
+          </div>
+          <details class="departure-options">
+            <summary>Options &amp; chapter replay</summary>
+            <label><input id="reduce-shake" type="checkbox"> Reduce screen shake</label>
+            <div class="journey-progress" aria-label="Journey completion">
+              <div><b id="journey-progress-label">0 / 4 chapters complete</b></div>
+              <span class="journey-progress-track"><i id="journey-progress-fill"></i></span>
+            </div>
+            <nav id="chapter-list" class="chapter-list" aria-label="Chapter replay"></nav>
+          </details>
+        </section>
       </section>
-      <nav id="chapter-list" class="chapter-list" aria-label="Chapter directory"></nav>
-      <footer class="hub-footer"><span>Four roads. One continuing story.</span><span>A / D · Space · S · E</span></footer>
     </main>
+
+    <aside id="hand-hud" class="hand-hud" aria-label="Live hand control" hidden></aside>
 
     <header id="hud" class="hud" hidden>
       <div class="chapter-mark">

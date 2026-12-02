@@ -6,15 +6,25 @@ export const CHAPTER = {
   title: "The River Without a Channel",
   series: "NEXT STOP: THE OPEN WILD",
   tagline: "The current already knows a way you cannot see.",
-  length: 96,
-  startZ: 6,
+  // The active Blender render camera is at z=24.85. The shared runner adds
+  // 1.8 m to startZ, and the authored river reaches z=-52.
+  length: 76.5,
+  startZ: 23.05,
+  // The Blender artwork is a layered ink-wash stage, not a 76 m tunnel.
+  // Compress only the rendered rail; simulation and collisions stay full-size.
+  visualDistanceScale: 0.18,
   groundY: 0.02,
-  baseSpeed: 3.8,
+  // The model root is lifted 3.48 m, reproducing the source camera's y=-0.1.
+  cameraHeight: 3.38,
+  cameraLookDown: 0.336,
+  cameraX: -0.107,
+  cameraLookX: 0,
+  baseSpeed: 3.05,
   merge: { start: 96, end: 99 },
   lanes: [
-    { id: "still", name: "Still Channel", x: -2.4, speed: 0.92, note: "slower · memory" },
+    { id: "still", name: "Still Channel", x: -1.9, speed: 0.92, note: "slower · memory" },
     { id: "current", name: "Standard Lane", x: 0, speed: 1.0, note: "the open current" },
-    { id: "rapids", name: "Quick Water", x: 2.4, speed: 1.08, note: "faster · token" },
+    { id: "rapids", name: "Quick Water", x: 1.9, speed: 1.08, note: "faster · token" },
   ],
   cooldowns: { lane: 0.6, jump: 0.85, duck: 0.75 },
   physics: { jumpImpulse: 7.4, gravity: 22, clearance: 0.58 },
@@ -47,6 +57,7 @@ export const CHAPTER = {
     boarding: { start: 10, hold: 1.1 },
     drift: { idle: 1.5 },
     fork: { p: 85 },
+    boatFollowDistance: 7.2,
   },
 };
 

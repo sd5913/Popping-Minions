@@ -74,6 +74,7 @@ const DREAM_GRADE_UNIFORMS = {
   uInk: { value: 0 },
   uLower: { value: 0 },
   uDream: { value: 1 },
+  uAvenue: { value: 0 },
 };
 
 const DREAM_GRADE_SHADER = {
@@ -90,6 +91,7 @@ const DREAM_GRADE_SHADER = {
     uniform float uInk;
     uniform float uLower;
     uniform float uDream;
+    uniform float uAvenue;
     varying vec2 vUv;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -119,6 +121,10 @@ const DREAM_GRADE_SHADER = {
       // vignette
       float vignette = smoothstep(1.28, 0.32, dist * (1.0 + uLower * 0.22));
       col *= mix(0.78, 1.0, vignette);
+
+      // Lift shadows toward lavender and wash the brightest areas with peach.
+      vec3 haze = mix(vec3(0.19, 0.13, 0.26), vec3(1.0, 0.79, 0.71), smoothstep(0.08, 0.82, lightness));
+      col = mix(col, haze, 0.035 * uAvenue);
 
       // lower-passage blue tint
       col = mix(col, col * vec3(0.82, 0.86, 1.12), uLower);
@@ -183,18 +189,85 @@ export class Runner {
 
   // ---------- public API -----------------------------------------------
 
-  async init() {
+  async init(asset) {
     this._setupRenderer();
     this._setupScene();
     this._setupCamera();
     this._setupPost();
     this._bindUI();
     this._setupInput();
-    await this._loadModel();
+    await this._loadModel(asset);
     this._buildSceneObjects();
     this._setReady();
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
+  }
+
+  async switchChapter(chapter, asset) {
+    this._setState("transition");
+    const previous = this.scene;
+    this.chapter.hooks?.detach?.();
+    this.chapter = chapter;
+    this.CHAPTER = chapter.data;
+    this.COPY = chapter.copy;
+    this.FEEDBACK = chapter.feedback;
+    this.NARRATION = chapter.narration;
+    this.DIALOGUE = chapter.dialogue;
+    this.progressToDistance = chapter.progressToDistance;
+    this.game = this._initState();
+    this.game.state = "transition";
+    this.hudCache = Object.create(null);
+    this.obstacles = [];
+    this.pickups = [];
+    this.effects = [];
+    this.stranger = this.gateGroup = this.dustPoints = this.portalGlow = null;
+    this.MAT = null;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.05;
+    this.bloom.strength = this.reducedMotion ? 0.12 : 0.22;
+    this._setupScene();
+    this._setupCamera();
+    this.composer.passes[0].scene = this.scene;
+    this.composer.passes[0].camera = this.camera;
+    const resources = new Set([previous.userData.environmentTarget, previous.background]);
+    previous.traverse((node) => {
+      resources.add(node.geometry);
+      resources.add(node.shadow);
+      for (const material of [node.material].flat()) {
+        if (!material) continue;
+        resources.add(material);
+        for (const value of Object.values(material)) {
+          if (value?.isTexture) resources.add(value);
+        }
+      }
+    });
+    resources.forEach((resource) => resource?.dispose?.());
+    await this._loadModel(asset);
+    this._buildSceneObjects();
+    this._hydrateHudCopy();
+    this._setReady();
+  }
+
+  steerWithHand(lane) {
+    if (this.game.state !== "running" || this.game.dialogueActive || this.game.laneCooldown > 0) return;
+    if (this.game.lane === lane) return;
+    this.game.lane = clamp(lane, 0, this.CHAPTER.lanes.length - 1);
+    this.game.routes.add(this._laneSpec().id);
+    this.game.laneCooldown = this.CHAPTER.cooldowns.lane;
+  }
+
+  gesture(action, pressed = true) {
+    if (this.game.state !== "running") return;
+    if (pressed && (action === "left" || action === "right")) {
+      this._onKeyDown({ code: action === "left" ? "KeyA" : "KeyD", preventDefault() {} });
+    }
+    if (action === "jump" && pressed) this._jump();
+    if (action === "duck") this._duck(pressed);
+    if (action === "interact") {
+      const event = { code: "KeyE", preventDefault() {} };
+      if (pressed) this._onKeyDown(event);
+      else this._onKeyUp(event);
+    }
   }
 
   start() {
@@ -205,6 +278,10 @@ export class Runner {
     this.game.prevDistance = 0;
     this.game.elapsed = 0;
     this.game.collisions = 0;
+    this.game.invulnerable = 0;
+    this.game.stumble = 0;
+    this.damageAt = null;
+    this.ui.flash?.classList.remove("is-active");
     this.game.safeRoute = false;
     this.game.finished = false;
     this.game.lane = 1;
@@ -442,6 +519,10 @@ export class Runner {
     return this.CHAPTER.lanes[this.game.lane];
   }
 
+  _visualDistance(distance) {
+    return distance * (this.CHAPTER.visualDistanceScale ?? 1);
+  }
+
   // ---------- private: Three setup --------------------------------------
 
   _setupRenderer() {
@@ -466,7 +547,12 @@ export class Runner {
     this.scene.fog = new THREE.Fog(0xece4d0, 30, 90);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const room = new RoomEnvironment();
+    const environment = pmrem.fromScene(room, 0.04);
+    room.dispose();
+    pmrem.dispose();
+    this.scene.userData.environmentTarget = environment;
+    this.scene.environment = environment.texture;
     this.scene.environmentIntensity = 0.5;
 
     const hemi = new THREE.HemisphereLight(0xfff1d0, 0xc8bda1, 0.55);
@@ -492,8 +578,15 @@ export class Runner {
 
   _setupCamera() {
     this.camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.08, 200);
-    this.camera.position.set(0, 1.62, this.CHAPTER.startZ + 1.8);
-    this.camera.lookAt(0, 1.62, this.CHAPTER.startZ - 1);
+    const height = this.CHAPTER.cameraHeight ?? 1.62;
+    const z = this.CHAPTER.startZ + 1.8;
+    const cameraX = this.CHAPTER.cameraX ?? 0;
+    this.camera.position.set(cameraX, height, z);
+    this.camera.lookAt(
+      cameraX + (this.CHAPTER.cameraLookX ?? 0),
+      height - (this.CHAPTER.cameraLookDown ?? 0),
+      z - 12,
+    );
   }
 
   _setupPost() {
@@ -532,16 +625,21 @@ export class Runner {
 
   // ---------- private: model loading ------------------------------------
 
-  async _loadModel() {
-    const modelPath = this.chapter.scene?.model;
+  async _loadModel(asset) {
+    if (this.chapter.scene?.backdrop) {
+      const texture = await new THREE.TextureLoader().loadAsync(asset || this.chapter.scene.backdrop);
+      this.chapter.scene.beforeMount(this, this.scene, texture);
+      return;
+    }
+    const modelPath = asset || this.chapter.scene?.model;
     if (!modelPath) return; // prologue / no-model chapter
 
-    const draco = new DRACOLoader();
-    draco.setDecoderPath("./draco/");
+    this.draco ??= new DRACOLoader().setDecoderPath(`${import.meta.env.BASE_URL}draco/`).setWorkerLimit(2);
+    const draco = this.draco;
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       loader.load(
         modelPath,
         (gltf) => {
@@ -571,7 +669,6 @@ export class Runner {
           if (typeof this.chapter.scene?.beforeMount === "function") {
             this.chapter.scene.beforeMount(this, this.scene, obj);
           }
-          draco.dispose();
           resolve();
         },
         (ev) => {
@@ -582,8 +679,11 @@ export class Runner {
           }
         },
         (error) => {
-          console.error("GLB load failed", error);
-          resolve(); // don't block startup
+          if (asset) reject(error);
+          else {
+            console.error("GLB load failed", error);
+            resolve(); // preserve direct chapter fallback
+          }
         },
       );
     });
@@ -600,6 +700,9 @@ export class Runner {
     this.scene.add(dustGroup);
 
     this.portalGlow = b.buildPortalGlow(this.CHAPTER);
+    if (this.CHAPTER.visualDistanceScale) {
+      this.portalGlow.position.z = this.CHAPTER.startZ - this._visualDistance(this.CHAPTER.length) + 0.5;
+    }
     this.scene.add(this.portalGlow);
 
     // obstacles
@@ -617,7 +720,7 @@ export class Runner {
       const group = b.buildObstacle(spec.type, this.MAT);
       const lane = this.CHAPTER.lanes[spec.lane];
       const d = this.progressToDistance(spec.p);
-      group.position.set(lane.x, this.CHAPTER.groundY, this.CHAPTER.startZ - d);
+      group.position.set(lane.x, this.CHAPTER.groundY, this.CHAPTER.startZ - this._visualDistance(d));
       group.updateMatrixWorld(true);
 
       const warningColor = spec.safe ? 0xf4c76b : 0xff7357;
@@ -663,11 +766,12 @@ export class Runner {
     });
 
     // gate
-    this.gateGroup = b.buildGate(this.MAT, this.CHAPTER, this.progressToDistance);
+    const visualProgressToDistance = (p) => this._visualDistance(this.progressToDistance(p));
+    this.gateGroup = b.buildGate(this.MAT, this.CHAPTER, visualProgressToDistance);
     this.scene.add(this.gateGroup);
 
     // NPC stranger
-    this.stranger = b.buildStranger(this.MAT, this.CHAPTER, this.progressToDistance);
+    this.stranger = b.buildStranger(this.MAT, this.CHAPTER, visualProgressToDistance);
     this.scene.add(this.stranger);
 
     // pickups
@@ -675,7 +779,7 @@ export class Runner {
       const { group } = b.buildPickup(spec, this.MAT, this.CHAPTER, this.progressToDistance);
       const lane = this.CHAPTER.lanes[spec.lane];
       const d = this.progressToDistance(spec.p);
-      group.position.set(lane.x, this.CHAPTER.groundY, this.CHAPTER.startZ - d);
+      group.position.set(lane.x, this.CHAPTER.groundY, this.CHAPTER.startZ - this._visualDistance(d));
       this.scene.add(group);
       const pickup = { spec, group, d, laneX: lane.x, taken: this.game.collected.has(spec.id), phase: Math.random() * Math.PI * 2 };
       group.visible = !pickup.taken;
@@ -731,6 +835,9 @@ export class Runner {
   }
 
   _setState(next) {
+    if (this.game.state === "running" && next !== "running") {
+      this._onKeyUp({ code: "KeyE" });
+    }
     this.game.state = next;
     document.body.dataset.state = next;
     const screens = ["intro", "pause", "recovery", "finish"].map((n) => document.getElementById(`${n}-screen`)).filter(Boolean);
@@ -835,7 +942,7 @@ export class Runner {
   _flash() {
     if (!this.ui.flash) return;
     this.ui.flash.classList.add("is-active");
-    window.setTimeout(() => this.ui.flash.classList.remove("is-active"), 90);
+    setTimeout(() => this.ui.flash.classList.remove("is-active"), 100);
   }
 
   // ---------- private: input -------------------------------------------
@@ -1004,8 +1111,8 @@ export class Runner {
     if (this.game.safeRoute) speed *= this.CHAPTER.collisions.safeSpeed;
     if (this.CHAPTER.npc && p >= this.CHAPTER.npc.start && p <= this.CHAPTER.npc.end) speed *= this.CHAPTER.npc.speed;
     if (this.game.stumble > 0) {
-      const weight = this.game.stumble / this.CHAPTER.collisions.stumbleTime;
-      speed *= THREE.MathUtils.lerp(1, this.CHAPTER.collisions.stumbleSlow, weight);
+      const weight = this.game.stumble / 0.8;
+      speed *= THREE.MathUtils.lerp(1, 0.7, weight);
     }
     this.game.lastSpeed = speed;
 
@@ -1072,7 +1179,6 @@ export class Runner {
   // ---------- private: obstacles / gate / pickups -----------------------
 
   _checkObstacles() {
-    if (this.game.invulnerable > 0) return;
     const p = this._progress();
     const d = this.progressToDistance(p);
 
@@ -1089,6 +1195,10 @@ export class Runner {
 
       if (this.game.jumpY >= obstacle.spec.jump) { obstacle.passed = true; continue; }
 
+      if (this.game.invulnerable > 0) {
+        obstacle.passed = true;
+        continue;
+      }
       this._resolveObstacle(obstacle);
     }
   }
@@ -1108,27 +1218,27 @@ export class Runner {
     }
 
     this.game.collisions += 1;
-    this.game.invulnerable = this.CHAPTER.collisions.invulnerable;
-    this.game.stumble = this.CHAPTER.collisions.stumbleTime;
+    this.game.invulnerable = 2;
+    this.game.stumble = 0.8;
     this.game.knock = obstacle.spec.type === "card" ? 0.6 : obstacle.spec.type === "ink" ? -0.6 : 0.3;
 
     const fb = this.FEEDBACK[obstacle.spec.type] ?? this.FEEDBACK.pencil;
     obstacle.react = 1;
     obstacle.reactDir = Math.random() > 0.5 ? 1 : -1;
-    this.game.shake = fb.shake ?? 0.15;
 
     if (obstacle.spec.type === "ink") this.game.ink = 0.9;
 
     this._showToast(fb.title, fb.copy, fb.color);
+    this.damageAt = performance.now();
     this._flash();
     this.sound.stumble(obstacle.spec.type);
-    this._knockCamera(fb.shake ?? 0.15);
+
     this._refreshHud();
 
     // burst
     this._burst(obstacle.group.position, obstacle.spec.type);
 
-    if (this.game.collisions >= this.CHAPTER.collisions.limit) {
+    if (!this.continuous && this.game.collisions >= this.CHAPTER.collisions.limit) {
       this._openRecovery();
     }
   }
@@ -1438,33 +1548,27 @@ export class Runner {
   // ---------- private: camera -------------------------------------------
 
   _updateCamera(dt) {
-    const baseY = 1.62 - this.game.cameraOffsetY;
-    const lowerY = 1.34 - this.game.cameraOffsetY;
+    const baseY = (this.CHAPTER.cameraHeight ?? 1.62) - this.game.cameraOffsetY;
+    const lowerY = baseY - 0.28;
     const targetY = baseY - this.game.lower * (baseY - lowerY) - this.game.duckAmount * 0.44;
     const bob = this.game.state === "running" ? Math.sin(this.game.runPhase) * 0.035 * (1 - this.game.lower * 0.7) : 0;
     const sway = this.game.state === "running" ? Math.sin(this.game.runPhase * 0.5 + 1.3) * 0.018 * (1 - this.game.lower * 0.7) : 0;
     const jumpLift = this.game.jumpY * 0.92;
 
-    let shakeX = 0, shakeY = 0, shakeRoll = 0;
-    if (this.game.shake > 0) {
-      shakeX = (Math.random() - 0.5) * this.game.shake * 0.35;
-      shakeY = (Math.random() - 0.5) * this.game.shake * 0.35;
-      shakeRoll = (Math.random() - 0.5) * this.game.shake * 0.6;
-    }
-
-    const z = this.CHAPTER.startZ - this.game.distance + 1.8;
+    const z = this.CHAPTER.startZ - this._visualDistance(this.game.distance) + 1.8;
     const dampY = damp(this.camera.position.y, targetY + bob + jumpLift, 6, dt);
-    const dampX = damp(this.camera.position.x, this.game.playerX + sway + shakeX, 10, dt);
+    const cameraX = this.CHAPTER.cameraX ?? 0;
+    const dampX = damp(this.camera.position.x, cameraX + this.game.playerX + sway, 10, dt);
 
     this.camera.position.x = dampX;
-    this.camera.position.y = dampY + shakeY;
+    this.camera.position.y = dampY;
     this.camera.position.z = z;
 
-    const rollTarget = shakeRoll + (this.game.lower ? -0.04 : 0);
+    const rollTarget = this.game.lower ? -0.04 : 0;
     this.camera.rotation.z = damp(this.camera.rotation.z, rollTarget, 4, dt);
 
-    const lookX = this.game.playerX * 0.42;
-    const lookY = targetY + jumpLift * 0.6;
+    const lookX = cameraX + (this.CHAPTER.cameraLookX ?? 0) + this.game.playerX * 0.42;
+    const lookY = targetY + jumpLift * 0.6 - (this.CHAPTER.cameraLookDown ?? 0);
     const lookZ = z - 12;
     this.camera.lookAt(lookX, lookY, lookZ);
 
@@ -1481,13 +1585,15 @@ export class Runner {
   // ---------- private: main loop ---------------------------------------
 
   _loop(now) {
-    const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+    const frameMs = this.lastFrame ? now - this.lastFrame : 16.7;
+    const dt = Math.min(0.12, frameMs / 1000);
     this.lastFrame = now;
 
     const u = this.dreamPass?.uniforms;
     if (u) {
       u.uTime.value = now / 1000;
-      u.uStumble.value = this.game.stumble > 0 ? clamp(this.game.stumble / this.CHAPTER.collisions.stumbleTime, 0, 1) : 0;
+      u.uAvenue.value = this.chapter.number === "01" ? 1 : 0;
+      u.uStumble.value = 0;
       u.uInk.value = this.game.ink > 0 ? clamp(this.game.ink, 0, 1) : 0;
       u.uLower.value = this.game.lower ? 1 : 0;
     }
@@ -1502,14 +1608,18 @@ export class Runner {
         this._updateEffects(dt);
         this._updateCamera(0);
       } else {
-        this._updateSpeed(dt);
-        this._updateTimers(dt);
-        this._checkObstacles();
-        this._checkPickups();
-        if (this.CHAPTER.gate && this._progress() >= this.CHAPTER.gate.p - 0.5 && !this.game.gateTriggered) this._triggerGate();
-        this._updateStory(dt);
-        this._updateEffects(dt);
-        this._updateCamera(dt);
+        const steps = Math.max(1, Math.ceil(dt / 0.025));
+        const step = dt / steps;
+        for (let i = 0; i < steps && this.game.state === "running" && !this.game.dialogueActive; i += 1) {
+          this._updateSpeed(step);
+          this._updateTimers(step);
+          this._checkObstacles();
+          this._checkPickups();
+          if (this.CHAPTER.gate && this._progress() >= this.CHAPTER.gate.p - 0.5 && !this.game.gateTriggered) this._triggerGate();
+          this._updateStory(step);
+          this._updateEffects(step);
+          this._updateCamera(step);
+        }
       }
       this._refreshHud();
 
@@ -1533,15 +1643,73 @@ export class Runner {
     }
 
     this.chapter.hooks?.onUpdate?.(this, dt);
-    this.composer?.render();
+    const age = this.damageAt == null ? Infinity : now - this.damageAt;
+    const shake = this.reducedMotion || age >= 200 ? 0 : Math.max(0, 1 - age / 200) * 0.035;
+    const x = Math.sin(now * 0.14) * shake;
+    const y = Math.cos(now * 0.17) * shake;
+    this.camera.position.x += x;
+    this.camera.position.y += y;
+    if (this.handRenderBudget && !document.hidden) {
+      if (frameMs < 250) this.handFrameMs = (this.handFrameMs ?? 16.7) * 0.965 + frameMs * 0.035;
+      const ratio = Math.min(window.devicePixelRatio, this.handFrameMs > 30 ? 0.75 : 1);
+      this.bloom.enabled = !this.reducedMotion && this.handFrameMs < 25;
+      if (this.renderer.getPixelRatio() !== ratio) {
+        this.renderer.setPixelRatio(ratio);
+        this.composer.setPixelRatio(ratio);
+        this.dreamPass.uniforms.uResolution.value.set(window.innerWidth * ratio, window.innerHeight * ratio);
+      }
+    }
+    // Backdrops and compressed 2.5D stages need gameplay-distance culling.
+    // Without it, a visually compressed track places every later obstacle in
+    // the opening camera frustum even though simulation says it is far away.
+    if (this.chapter.scene?.backdrop || this.CHAPTER.visualDistanceScale) {
+      const nearby = (distance) => distance >= this.game.distance - 2 && distance <= this.game.distance + 15;
+      for (const obstacle of this.obstacles) {
+        obstacle.group.visible = !obstacle.disabled && nearby(obstacle.d);
+      }
+      for (const pickup of this.pickups) {
+        pickup.group.visible = !pickup.taken && nearby(pickup.d);
+      }
+      if (this.gateGroup) {
+        if (this.CHAPTER.visualDistanceScale) {
+          const gateDistance = this.progressToDistance(this.CHAPTER.gate.p);
+          this.gateGroup.visible = nearby(gateDistance) && this.gateGroup.position.y <= 3.2;
+        } else {
+          const distance = this.camera.position.z - this.gateGroup.position.z;
+          this.gateGroup.visible = distance > -2 && distance < 15 && this.gateGroup.position.y <= 3.2;
+        }
+      }
+    }
+
+    if (this.chapter.scene?.backdrop) {
+      const { image } = this.scene.background;
+      const aspect = image.width / image.height;
+      const width = Math.min(window.innerWidth, window.innerHeight * aspect);
+      const height = width / aspect;
+      if (this.camera.aspect !== aspect) {
+        this.camera.aspect = aspect;
+        this.camera.updateProjectionMatrix();
+      }
+
+      this.renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+      this.renderer.setClearColor(0x171719, 1);
+      this.renderer.clear();
+      this.renderer.setViewport((window.innerWidth - width) / 2, (window.innerHeight - height) / 2, width, height);
+      this.renderer.render(this.scene, this.camera);
+      this.renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
+    } else {
+      this.composer?.render();
+    }
+    this.camera.position.x -= x;
+    this.camera.position.y -= y;
     window.requestAnimationFrame(this._loop);
   }
 }
 
 // Convenience factory — most projects only need one chapter at a time.
-export async function createRunner({ chapter }) {
+export async function createRunner({ chapter, asset }) {
   const runner = new Runner({ chapter });
-  await runner.init();
+  await runner.init(asset);
   // Expose debug API on window so the QA harness can drive it.
   window.__CHAPTER1__ = {
     snapshot: () => runner.snapshot(),

@@ -6,12 +6,13 @@ SD5913 Creative Programming · Group Project 2026
 
 ## Play the game
 
-| Build | Public link | What to try |
-| --- | --- | --- |
-| **The Open Wild** | **[Play the four-chapter 3D build](https://sd5913.github.io/Popping-Minions/)** | Start from the chapter directory, try the four environments and replay chapters independently. |
-| **Missed This Stop** | [Play the Cloudflare hand-tracking build](https://popping-minions.pages.dev/) | Try the 2D narrative runner with keyboard, pointer or optional webcam gestures. |
+**[Play Next Stop: The Open Wild v6](https://popping-minions-open-wild-v6.youmihh7702.chatgpt.site/)** · Latest public browser build
 
-**Open Wild controls:** A/D or arrow keys to change lanes, Space to jump, S to duck and Esc to pause. Follow the on-screen prompts for chapter-specific actions.
+Start at the departure screen and play through four 3D chapters, including Chapter 04’s river and boat sequence. Use **Options & chapter replay** to revisit individual chapters.
+
+**Open Wild controls:** A/D or arrow keys to change lanes, Space to jump, S to duck and Esc to pause. Select **Play with hand controls** for optional camera input, and follow the on-screen prompts for chapter-specific actions.
+
+[GitHub Pages mirror](https://sd5913.github.io/Popping-Minions/) · [Download the v6 browser build](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner) · [Play the earlier Missed This Stop 2D build on Cloudflare Pages](https://popping-minions.pages.dev/).
 
 **Missed This Stop controls:** A/D or arrow keys to change lanes, Space or Up to jump, Enter to interact and Esc to pause. To use gestures, select **Enable camera** and grant browser permission. Hand position changes lanes, an open palm jumps and a closed fist interacts.
 
@@ -50,6 +51,6 @@ Both apps use JavaScript, CSS and [Vite](https://vite.dev/). Open Wild uses [Thr
 
 ## Known limitations
 
-- Webcam controls are available in the Cloudflare build. They require HTTPS or localhost, browser permission, and access to the MediaPipe model and WASM. The keyboard is available as a fallback.
+- Optional webcam controls require HTTPS or localhost, browser permission, and access to the MediaPipe model and WASM. Keyboard controls are available in both builds.
 - Cross-browser camera testing and a complete four-chapter playthrough are still tracked in the [backlog](scrum/product-backlog.md). Face and full-body controls are outside the active game input.
 - The Blender handoffs and playable GLB files are tracked separately. Check each scene's notes for texture portability and integration status.
