@@ -6,6 +6,24 @@
 
 This document records our weekly development progress, decisions, challenges, tutor feedback, and next steps.
 
+## 2 December 2026 — Open Wild V6.1 and Chapter 04 integration
+
+### Completed
+
+- Preserved the V6.1 camera, MediaPipe module-WASM, Worker lifecycle, sampling, hand-control and debug-overlay changes on the personal development branch.
+- Reconstructed the latest Chapter 04 runtime behavior in the editable source: 10% waiting state, six-second boarding countdown, centralized click/E/Closed_Fist/timeout boarding, pause-aware timing and continued river gameplay.
+- Kept Chapters 01-03 and the published V6 build unchanged. The supplied Chapter 04 Runner was a compiled package without editable Vite source or source maps; this was a compatibility reconstruction, not a source-file merge.
+- Added the [V6.1 process record](PROCESS_AMY_V6_1.md), [playtest record](PLAYTEST_AMY_2026-12-02.md) and [Chapter 04 integration record](CHAPTER04_INTEGRATION.md).
+
+### Verification
+
+- `cd games/open-wild && npm run build` — passed.
+- `cd games/open-wild && npm run build -- --base ./` — passed.
+- `git diff --check` — passed.
+- Local browser smoke check observed the Chapter 04 waiting card/countdown and continuation after E; no Console errors or failed requests were observed on that route.
+
+Real webcam/MediaPipe retesting, final-build hand-control scoring, full four-chapter human playthrough, exact frame-matched screenshots and teammate review remain pending. The historical hand-control performance snapshot is documented as pre-integration evidence, not final-build performance.
+
 ---
 
 ## Week 1 — 5 November 2026
