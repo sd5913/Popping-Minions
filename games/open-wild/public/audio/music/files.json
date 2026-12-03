@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "prologue",
+    "file": "Evening%20Fall%20-%20Piano.mp3",
+    "bytes": 5397796,
+    "sha256": "5195c266275c694f9186dceb23e667c45ed74767d97f6615df01021fed3f048e"
+  },
+  {
+    "stage": "chapter1",
+    "file": "Cipher2.mp3",
+    "bytes": 9252699,
+    "sha256": "d3d0614535a61d748e2fd8d5117fc4d781022a7624794802a2462d8af3fdd522"
+  },
+  {
+    "stage": "chapter2",
+    "file": "Carefree.mp3",
+    "bytes": 6566713,
+    "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311"
+  },
+  {
+    "stage": "chapter3",
+    "file": "Industrial%20Music%20Box.mp3",
+    "bytes": 4108456,
+    "sha256": "66bdae24f6b09c21d89266fabe5dcae4f923d2f6675ad2e92583492a96b69080"
+  },
+  {
+    "stage": "chapter4",
+    "file": "Dream%20Culture.mp3",
+    "bytes": 8576659,
+    "sha256": "f12cbb52bd4b92bd6cf8a343645567c119627e9cbf98108a3eb6ac2cc275ee46"
+  },
+  {
+    "stage": "epilogue",
+    "file": "At%20Rest.mp3",
+    "bytes": 8264831,
+    "sha256": "ec30f84d2acd6ddaefbb16246b050ba89e26e7396a2d48d7e0d0eccaff51f141"
+  }
+]
