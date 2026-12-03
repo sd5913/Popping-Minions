@@ -1,3 +1,4 @@
+import "./music.js";
 // Entry point — the root URL is the journey directory. Direct chapter links
 // (?chapter=1..4 and chapter ids) still boot the universal Runner for QA.
 

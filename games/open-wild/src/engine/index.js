@@ -1,3 +1,4 @@
+import { journeyMusic } from "../music.js";
 // Universal runner for every "NEXT STOP: THE OPEN WILD" chapter.
 // Does NOT import any chapter data — all chapter-specific values are injected
 // through the Runner constructor and chapter module hooks.
@@ -283,6 +284,7 @@ export class Runner {
     if (!this.game.loaded) return;
     this.sound.start();
     this.sound.resume();
+    journeyMusic.select("chapter" + this.chapter.number, true);
     this.game.distance = 0;
     this.game.prevDistance = 0;
     this.game.elapsed = 0;
@@ -848,6 +850,8 @@ export class Runner {
       this._onKeyUp({ code: "KeyE" });
     }
     this.game.state = next;
+    journeyMusic.update(next, this.game.dialogueActive);
+    if (next === "complete" && Number(this.chapter.number) === 4) journeyMusic.select("epilogue");
     document.body.dataset.state = next;
     const screens = ["intro", "pause", "recovery", "finish"].map((n) => document.getElementById(`${n}-screen`)).filter(Boolean);
     screens.forEach((el) => (el.hidden = true));
@@ -1560,6 +1564,7 @@ export class Runner {
     const baseY = (this.CHAPTER.cameraHeight ?? 1.62) - this.game.cameraOffsetY;
     const lowerY = baseY - 0.28;
     const targetY = baseY - this.game.lower * (baseY - lowerY) - this.game.duckAmount * 0.44;
+    journeyMusic.update(this.game.state, this.game.dialogueActive);
     const bob = this.game.state === "running" ? Math.sin(this.game.runPhase) * 0.035 * (1 - this.game.lower * 0.7) : 0;
     const sway = this.game.state === "running" ? Math.sin(this.game.runPhase * 0.5 + 1.3) * 0.018 * (1 - this.game.lower * 0.7) : 0;
     const jumpLift = this.game.jumpY * 0.92;
