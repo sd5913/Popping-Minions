@@ -284,7 +284,7 @@ export class Runner {
     if (!this.game.loaded) return;
     this.sound.start();
     this.sound.resume();
-    journeyMusic.select("chapter" + this.chapter.number, true);
+    journeyMusic.select("chapter" + Number(this.chapter.number), true);
     this.game.distance = 0;
     this.game.prevDistance = 0;
     this.game.elapsed = 0;
