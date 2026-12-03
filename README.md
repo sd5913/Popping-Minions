@@ -6,6 +6,8 @@ SD5913 Creative Programming · Group Project 2026
 
 ## Play the game
 
+**[Play Open Wild v6.1 (updated Chapter 01)](https://emberanna.github.io/newgame1203-open-wild-v6/runner-chapter1/)** | [Download the matching runner ZIP](./The-Open-Wild-v6-Chapter4-Runner-Chapter1-Updated.zip)
+
 **[Play Next Stop: The Open Wild v6](https://popping-minions-open-wild-v6.youmihh7702.chatgpt.site/)** · Latest public browser build
 
 Start at the departure screen and play through four 3D chapters, including Chapter 04’s river and boat sequence. Use **Options & chapter replay** to revisit individual chapters.
