@@ -6,9 +6,14 @@
 // Returns: { obstacles, pickups, gate, stranger, effects, beforeMount }
 
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 function boxGeo(w, h, d) {
   return new THREE.BoxGeometry(w, h, d);
+}
+
+function rounded(w, h, d, radius) {
+  return new RoundedBoxGeometry(w, h, d, 2, radius);
 }
 
 function mesh(geometry, material, options = {}) {
@@ -59,21 +64,27 @@ function buildPencilObstacle(MAT) {
   for (let i = 0; i < 3; i += 1) {
     const y = 0.1 + i * 0.17;
     const z = (i - 1) * 0.17;
-    const barrel = mesh(new THREE.CylinderGeometry(0.082, 0.082, 1.24, 10), i === 1 ? MAT.accent : barrels, {
+    const barrel = mesh(new THREE.CylinderGeometry(0.082, 0.082, 1.24, 6), i === 1 ? MAT.accent : barrels, {
       position: [0, y, z],
       rotation: [0, 0, Math.PI / 2],
     });
     const tip = mesh(new THREE.ConeGeometry(0.082, 0.22, 10), wood, { position: [0.72, y, z], rotation: [0, 0, -Math.PI / 2] });
     const lead = mesh(new THREE.ConeGeometry(0.032, 0.1, 8), MAT.graphite, { position: [0.86, y, z], rotation: [0, 0, -Math.PI / 2] });
     group.add(barrel, tip, lead);
+    group.add(mesh(new THREE.CylinderGeometry(0.084, 0.084, 0.11, 12), MAT.brass, {
+      position: [-0.55, y, z], rotation: [0, 0, Math.PI / 2],
+    }));
+    group.add(mesh(new THREE.CylinderGeometry(0.081, 0.071, 0.076, 12), MAT.eraser, {
+      position: [-0.652, y, z], rotation: [0, 0, Math.PI / 2],
+    }));
   }
   return group;
 }
 
 function buildThresholdObstacle(MAT) {
   const group = new THREE.Group();
-  group.add(mesh(boxGeo(1.34, 0.14, 0.62), MAT.brass, { position: [0, 0.07, 0] }));
-  group.add(mesh(boxGeo(1.26, 0.06, 0.55), MAT.paper, { position: [0, 0.17, 0] }));
+  group.add(mesh(rounded(1.34, 0.14, 0.62, 0.035), MAT.brass, { position: [0, 0.07, 0] }));
+  group.add(mesh(rounded(1.26, 0.06, 0.55, 0.022), MAT.paper, { position: [0, 0.17, 0] }));
   for (let i = 0; i < 5; i += 1) {
     group.add(mesh(boxGeo(0.016, 0.008, 0.06), MAT.graphite, { position: [-0.5 + i * 0.25, 0.205, 0] }));
   }
@@ -84,13 +95,14 @@ function buildThresholdObstacle(MAT) {
 
 function buildCardObstacle(MAT) {
   const group = new THREE.Group();
-  group.add(mesh(boxGeo(1.02, 0.9, 0.055), MAT.paper, { position: [0, 0.55, 0] }));
+  group.add(mesh(rounded(1.02, 0.9, 0.055, 0.022), MAT.paper, { position: [0, 0.55, 0] }));
   group.add(mesh(boxGeo(1.04, 0.05, 0.065), MAT.brass, { position: [0, 0.99, 0] }));
   group.add(mesh(boxGeo(1.04, 0.05, 0.065), MAT.brass, { position: [0, 0.11, 0] }));
   for (let i = 0; i < 6; i += 1) {
     group.add(mesh(boxGeo(0.62 - i * 0.03, 0.016, 0.008), MAT.graphite, { position: [-0.12, 0.84 - i * 0.1, 0.033] }));
   }
   group.add(mesh(new THREE.TorusGeometry(0.085, 0.011, 6, 20), MAT.accent, { position: [0.33, 0.29, 0.035] }));
+  group.add(mesh(new THREE.TorusGeometry(0.058, 0.006, 6, 18), MAT.accent, { position: [0.33, 0.29, 0.037] }));
   group.add(mesh(boxGeo(0.09, 0.12, 0.06), MAT.paperEdge, { position: [-0.42, 0.07, 0] }));
   group.add(mesh(boxGeo(0.09, 0.12, 0.06), MAT.paperEdge, { position: [0.42, 0.07, 0] }));
   return group;
@@ -115,15 +127,18 @@ function buildInkObstacle(MAT) {
 
 function buildEraserObstacle(MAT) {
   const group = new THREE.Group();
-  group.add(mesh(boxGeo(1.06, 0.46, 0.42), MAT.eraser, { position: [0, 0.23, 0] }));
-  group.add(mesh(boxGeo(1.07, 0.16, 0.43), MAT.paper, { position: [0, 0.27, 0] }));
+  group.add(mesh(rounded(1.06, 0.46, 0.42, 0.065), MAT.eraser, { position: [0, 0.23, 0] }));
+  group.add(mesh(rounded(1.07, 0.16, 0.43, 0.029), MAT.paper, { position: [0, 0.27, 0] }));
   group.add(mesh(boxGeo(0.7, 0.05, 0.02), MAT.graphite, { position: [0, 0.27, 0.222] }));
   return group;
 }
 
 function buildPapersObstacle(MAT) {
   const group = new THREE.Group();
-  group.add(mesh(boxGeo(1.16, 0.42, 0.66), MAT.paperWarm, { position: [0, 0.21, 0] }));
+  group.add(mesh(rounded(1.16, 0.42, 0.66, 0.023), MAT.paperWarm, { position: [0, 0.21, 0] }));
+  for (let i = 0; i < 9; i++) {
+    group.add(mesh(boxGeo(1.08, 0.006, 0.006), MAT.paperEdge, { position: [0, 0.04 + i * 0.04, 0.33] }));
+  }
   for (let i = 0; i < 4; i += 1) {
     group.add(
       mesh(boxGeo(1.08, 0.018, 0.6), MAT.paper, {

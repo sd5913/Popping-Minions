@@ -126,6 +126,15 @@ const DREAM_GRADE_SHADER = {
       vec3 haze = mix(vec3(0.19, 0.13, 0.26), vec3(1.0, 0.79, 0.71), smoothstep(0.08, 0.82, lightness));
       col = mix(col, haze, 0.035 * uAvenue);
 
+      if (uAvenue > 0.5) {
+        // Grade only the Avenue; protect the blue-violet sky and green verge.
+        float blue = smoothstep(0.015, 0.19, col.b - col.r);
+        float green = smoothstep(0.01, 0.16, col.g - col.r);
+        float peach = (1.0 - blue * 0.88) * (1.0 - green * 0.60);
+        vec3 tint = col * vec3(1.085, 0.97, 0.99) + vec3(0.035, 0.009, 0.006);
+        col = mix(col, tint, peach * 0.62);
+      }
+
       // lower-passage blue tint
       col = mix(col, col * vec3(0.82, 0.86, 1.12), uLower);
 
