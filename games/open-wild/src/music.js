@@ -26,7 +26,10 @@ export class JourneyMusic {
     slider.addEventListener("input", save); mute.addEventListener("change", save);
     this.status = panel.querySelector('[role="status"]');
     panel.querySelector("button").onclick = () => { this.unlocked = true; this.voices.forEach(v => { v.audio.load(); if (!this.paused) this.play(v); }); };
-    const unlock = () => { if (!this.unlocked) { this.unlocked = true; if (!this.paused) this.voices.forEach(v => this.play(v)); } };
+    const unlock = () => {
+      this.unlocked = true;
+      if (!this.paused) this.voices.filter(v => v.target === 1 && v.audio.paused).forEach(v => this.play(v));
+    };
     window.addEventListener("pointerdown", unlock);
     window.addEventListener("keydown", unlock);
     document.addEventListener("visibilitychange", () => this.syncPause());
@@ -36,6 +39,12 @@ export class JourneyMusic {
     v.audio.play().then(() => { this.status.textContent = ""; }).catch(() => { this.status.textContent = "Music unavailable. Use Retry music. You can keep playing."; });
   }
   select(key, restart = false) {
+    // Registry chapter numbers are zero-padded ("01" to "04").
+    key = key.replace(/^chapter0+([1-4])$/, "chapter$1");
+    if (!["prologue", "chapter1", "chapter2", "chapter3", "chapter4", "epilogue"].includes(key)) {
+      this.status.textContent = "Unknown music stage: " + key;
+      return;
+    }
     if (key === this.key && !restart) return;
     this.key = key;
     // Bound active voices even when chapters change rapidly.
