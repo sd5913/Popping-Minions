@@ -98,6 +98,11 @@ export function createScene(container) {
     ripple.rotation.x=-Math.PI/2;ripple.position.set(side*(3.6+(i%11)*.36),-.305,-.7+(i*1.37)%12.7);scene.add(ripple);
   }
   scene.add(bridge);
+  for(const [x,z,w,d] of [[-7,5,7.4,6],[6.4,5.25,3.8,3.5]]){
+    const bank=new THREE.Mesh(new THREE.BoxGeometry(w,.32,d),new THREE.MeshStandardMaterial({color:0x969365,roughness:1}));
+    bank.position.set(x,-.17,z);scene.add(bank);
+  }
+
   // Extend the near bank behind the bridge so the new start never sees past the terrain.
   for (const [width, color, height] of [[60,0x9a9a64,-.06],[6.35,0xc3a069,-.025]]) {
     const approach = new THREE.Mesh(new THREE.PlaneGeometry(width,24),new THREE.MeshStandardMaterial({color,roughness:1}));
@@ -109,8 +114,8 @@ export function createScene(container) {
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
-    // Keep at least a 68-degree horizontal view in narrow split-screen windows.
-    const horizontalFov = 68 * Math.PI / 180;
+    // Keep at least an 84-degree horizontal view in narrow split-screen windows.
+    const horizontalFov = 84 * Math.PI / 180;
     camera.fov = Math.max(44.5, 2 * Math.atan(Math.tan(horizontalFov / 2) / camera.aspect) * 180 / Math.PI);
     camera.updateProjectionMatrix();
   }
@@ -125,11 +130,11 @@ export function createScene(container) {
       gltf.scene.traverse(node=>{
         if(!node.isMesh)return;
         box.setFromObject(node);box.getCenter(center);
-        if(/^Lantern/i.test(node.name)){edits.push([node,.3,12]);return;}
+        if(/^Lantern/i.test(node.name)){edits.push([node,.3,2]);return;}
         const plant=/canopy|trunk|branch|cypress|grass|meadow|blade/i.test(node.name);
         const ground=/surface|ground|terrain|lane/i.test(node.name);
         if(!plant && !ground && center.x < -3.1 && center.x > -11 && center.z > -4 && center.z < 4.5 && box.max.y < 7){
-          edits.push([node,.8,15]);
+          edits.push([node,.8,5]);
         }
         // Remove near-bank planting from the actual water channel, not from the land.
         if(plant && Math.abs(center.x)>3.3 && Math.abs(center.x)<18 && center.z>-1.5 && center.z<12.3)node.visible=false;
@@ -296,7 +301,7 @@ export function createScene(container) {
             prior.call(material,shader);
             shader.vertexShader='varying vec3 riverWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n riverWorld=(modelMatrix*vec4(position,1.)).xyz;');
             shader.fragmentShader='varying vec3 riverWorld;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
-              if(riverWorld.y<.38 && abs(riverWorld.x)<18. && riverWorld.z> -1. && riverWorld.z<12.) discard;`);
+              if(riverWorld.y<.38 && abs(riverWorld.x)<18. && riverWorld.z> -1. && riverWorld.z<12. && !(riverWorld.x < -3.3 && riverWorld.z>2. && riverWorld.z<8.) && !(riverWorld.x>4.5 && riverWorld.z>3.5 && riverWorld.z<7.)) discard;`);
           };
           // Wrapped shader functions share source text but contain different closures.
           // Distinguish material programs so plaster cannot overwrite roof/foliage.
@@ -307,8 +312,8 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
-      camera.position.set(state.x, 1.91, 26 - state.distance);
-      camera.lookAt(state.x, 1.8685, 16 - state.distance);
+      camera.position.set(state.x, 1.91, 14 - state.distance);
+      camera.lookAt(state.x, 1.8685, 4 - state.distance);
       sky.position.copy(camera.position);
     },
     render() { renderer.render(scene, camera); },
