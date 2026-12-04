@@ -3,15 +3,15 @@
 | Build | Source | Automation | URL |
 | --- | --- | --- | --- |
 | Missed This Stop | `missed-this-stop/` | Cloudflare Pages Git integration builds from `main` with `npm run build` and publishes `dist`. It also posts per-branch preview URLs on GitHub. | [Cloudflare production](https://popping-minions.pages.dev/) |
-| The Open Wild v6 | [Chapter 4 Runner release bundle](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner) | The [GitHub Pages workflow](../.github/workflows/open-wild-pages.yml) verifies the release archive against its pinned SHA-256 and deploys it from `main` or on manual dispatch. | [GitHub Pages production](https://sd5913.github.io/Popping-Minions/) |
+| The Open Wild | `games/open-wild/` | The [GitHub Pages workflow](../.github/workflows/open-wild-pages.yml) installs from the lockfile with Node 22, runs `npm run build -- --base ./`, and uploads `dist` on a matching push to `main` or manual dispatch. | [GitHub Pages production](https://sd5913.github.io/Popping-Minions/) |
 
 Cloudflare Pages is configured to use `missed-this-stop/` as its root directory. A future move of that folder must be coordinated with the Cloudflare project settings.
 
-The v6 release bundle includes the final Chapter 04 boarding UI and load-retry flow from the supplied browser build. The editable Open Wild source in `games/open-wild/` builds independently for local development and PR review. To publish a new release bundle, update the release URL and SHA-256 together in the Pages workflow.
+The earlier [Chapter 4 Runner release bundle](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner) remains a comparison reference. The workflow now builds editable source, including timed Chapter 04 boarding and chapter music, rather than downloading that pinned archive. This changes the next production build after an authorized merge; a local or PR build does not prove that the public site has updated. Do not merge or manually dispatch deployment just to test a PR.
 
 For a PR preview of **Missed This Stop**, open the **Cloudflare Pages** check and follow its **Preview URL**. For **Open Wild**, use the PR's build artifact or run the PR branch locally. [Cloudflare Git integration reference](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
-[Game Code Check](../.github/workflows/code-check.yml) runs on PRs to `main` and again after merge. It checks the original HTML prototype and builds both Vite applications from their lockfiles. To play the Open Wild PR artifact, open the PR’s **Check Game Code** run and download **open-wild-pr-build** under **Artifacts**. Extract it, run `python3 -m http.server 8000` in the extracted directory and open `http://localhost:8000/`.
+[Game Code Check](../.github/workflows/code-check.yml) runs on PRs, including stacked PRs targeting another feature branch, and on pushes to `main`. It checks the original HTML prototype and builds both Vite applications from their lockfiles. To play the Open Wild PR artifact, open the PR's **Check Game Code** run and download **open-wild-pr-build** under **Artifacts**. Extract it, run `python3 -m http.server 8000` in the extracted directory and open `http://localhost:8000/`. Also test from a URL subpath to check the relative model, decoder and music URLs used by Pages.
 
 ## Credentials
 

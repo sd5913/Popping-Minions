@@ -38,14 +38,14 @@ Open the localhost URL printed by Vite. For the Cloudflare hand-tracking build, 
 | [Games and prototypes](games/) | [Open Wild](games/open-wild/) includes the Three.js runner, four chapter modules and browser-ready GLBs. See its [architecture notes](games/open-wild/src/ARCHITECTURE.md). The [original HTML prototype](games/prototypes/early-canvas/) is kept here for reference. |
 | [Missed This Stop source](missed-this-stop/) | Canvas 2D runner and MediaPipe hand controls. |
 | [Art assets](art-assets/) | Editable Blender sources and reference images for Chapters [01](art-assets/chapter-01-standard-answer-avenue/), [02](art-assets/chapter-02-countryside/) and [04](art-assets/chapter-04-ink-landscape/). The large Chapter 04 source downloads from [GitHub Releases](https://github.com/sd5913/Popping-Minions/releases/tag/chapter-04-scene-source). |
-| [Design and progress](docs/) | [Game concept](docs/GAME_CONCEPT.md), [level design](docs/LEVEL_DESIGN.md), [development log](docs/PROGRESS.md) and [credits](docs/CREDITS.md). |
+| [Design and progress](docs/) | [Game concept](docs/GAME_CONCEPT.md), [level design](docs/LEVEL_DESIGN.md), [development log](docs/PROGRESS.md), [credits](docs/CREDITS.md), and the [V6.1 process](docs/PROCESS_AMY_V6_1.md), [playtest record](docs/PLAYTEST_AMY_2026-12-02.md) and [Chapter 04 integration](docs/CHAPTER04_INTEGRATION.md). |
 | [Scrum records](scrum/) | [Roles and contributions](scrum/roles.md), [Product Backlog](scrum/product-backlog.md), sprint records and weekly sync notes. |
 | [Contributing](CONTRIBUTING.md) | Branch, PR and peer review workflow. |
 | [Deployment](docs/DEPLOYMENT.md) | CI, preview links, production builds and credential handling. |
 
 ## Team and credits
 
-Yichen Huang (Vivien) coordinated the project and contributed programming and visual development. Xie Yilin (Shally) led narrative and level design. Yan Yan (Amy) contributed to visual development, the Vite runner and MediaPipe input. Duan Xiaoying (Ember) contributed visual development and Chapter 01 environment art. See [contributions and Scrum roles](scrum/roles.md) and [full credits](docs/CREDITS.md).
+Yichen Huang (Vivien) coordinated the project and contributed programming and visual development. Xie Yilin (Shally) led narrative and level design. Yan Yan (Amy) contributed to visual development, the Vite runner, MediaPipe input and V6.1 hand-control testing/integration. Duan Xiaoying (Ember) contributed visual development and Chapter 01 environment art. See [contributions and Scrum roles](scrum/roles.md) and [full credits](docs/CREDITS.md).
 
 Both apps use JavaScript, CSS and [Vite](https://vite.dev/). Open Wild uses [Three.js](https://threejs.org/) and Draco decoding for 3D assets. Missed This Stop uses Canvas and [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js) with a public model and WASM dependencies. Environment source files use Blender. The project documents ChatGPT/Codex, Jimeng AI and Doubao in its [AI and asset credits](docs/CREDITS.md).
 

@@ -12,7 +12,7 @@
 | --- | --- |
 | Yichen Huang (Vivien) | Project coordination, initial Canvas runner, development documentation, Open Wild publication and the Chapter 04 Blender handoff. |
 | Xie Yilin (Shally) | Narrative, level design and Chapter 02 Blender scene handoff. |
-| Yan Yan (Amy) | Visual concept development, modular Vite runner and MediaPipe hand tracking. |
+| Yan Yan (Amy) | Visual concept development, modular Vite runner, MediaPipe hand tracking, V6.1 hand-control playtesting/integration and Chapter 04 compatibility reconstruction. |
 | Duan Xiaoying (Ember) | Visual concept development and Chapter 01 Blender scene and renders. |
 
 Sources include the [team credits](../docs/CREDITS.md), [runner PR #6](https://github.com/sd5913/Popping-Minions/pull/6), [hand-tracking PR #7](https://github.com/sd5913/Popping-Minions/pull/7), and [art handoffs](../art-assets/).

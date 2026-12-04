@@ -1,3 +1,4 @@
+import "./music.js";
 // Entry point — the root URL is the journey directory. Direct chapter links
 // (?chapter=1..4 and chapter ids) still boot the universal Runner for QA.
 
@@ -255,7 +256,8 @@ function setupDeparture() {
       if (x !== null) position.style.left = `${Math.min(100, Math.max(0, x * 100))}%`;
     },
     onLane(lane) {
-      if (gesturing) runner?.steerWithHand(lane);
+      if (!gesturing) return false;
+      return runner?.steerWithHand(lane) ?? false;
     },
     onAction(action, pressed) {
       if (pressed) {
@@ -344,7 +346,7 @@ function setupDeparture() {
       return;
     }
     if (gesturing) {
-      runner.handRenderBudget = true;
+      runner.setHandPerformanceMode();
       handHud.append(preview);
       handHud.hidden = false;
       const video = byId("journey-camera");

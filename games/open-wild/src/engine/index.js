@@ -1,3 +1,4 @@
+import { journeyMusic } from "../music.js";
 // Universal runner for every "NEXT STOP: THE OPEN WILD" chapter.
 // Does NOT import any chapter data — all chapter-specific values are injected
 // through the Runner constructor and chapter module hooks.
@@ -25,6 +26,8 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 
 import { Soundscape } from "../audio.js";
+import { HAND_CONTROL } from "../hand-control-config.js";
+import { handDebug } from "../hand-debug.js";
 import "../style.css";
 
 // ---------------------------------------------------------------- helpers
@@ -180,6 +183,7 @@ export class Runner {
     this.bloom = null;
 
     this.game = this._initState();
+    this.handInteractHeld = false;
     this._hydrateHudCopy();
     this.obstacles = [];
     this.pickups = [];
@@ -224,6 +228,7 @@ export class Runner {
     this.DIALOGUE = chapter.dialogue;
     this.progressToDistance = chapter.progressToDistance;
     this.game = this._initState();
+    this.handInteractHeld = false;
     this.game.state = "transition";
     this.hudCache = Object.create(null);
     this.obstacles = [];
@@ -258,31 +263,45 @@ export class Runner {
   }
 
   steerWithHand(lane) {
-    if (this.game.state !== "running" || this.game.dialogueActive || this.game.laneCooldown > 0) return;
-    if (this.game.lane === lane) return;
+    if (this.game.state !== "running" || this.game.dialogueActive || this.game.laneCooldown > 0) return false;
+    if (this.game.lane === lane) return false;
     this.game.lane = clamp(lane, 0, this.CHAPTER.lanes.length - 1);
     this.game.routes.add(this._laneSpec().id);
     this.game.laneCooldown = this.CHAPTER.cooldowns.lane;
+    return true;
+  }
+
+  setHandPerformanceMode() {
+    this.handRenderBudget = true;
+    const ratio = Math.min(window.devicePixelRatio, HAND_CONTROL.handPixelRatioCap);
+    this.renderer.setPixelRatio(ratio);
+    this.composer.setPixelRatio(ratio);
+    this.dreamPass.uniforms.uResolution.value.set(window.innerWidth * ratio, window.innerHeight * ratio);
+    this.renderer.shadowMap.enabled = false;
+    this.bloom.enabled = false;
   }
 
   gesture(action, pressed = true) {
+    if (action === "interact") {
+      if (this.handInteractHeld === pressed) return;
+      this.handInteractHeld = pressed;
+      if (this.game.state === "running") this.chapter.hooks?.onInteractChange?.(this);
+      return;
+    }
     if (this.game.state !== "running") return;
     if (pressed && (action === "left" || action === "right")) {
       this._onKeyDown({ code: action === "left" ? "KeyA" : "KeyD", preventDefault() {} });
     }
     if (action === "jump" && pressed) this._jump();
     if (action === "duck") this._duck(pressed);
-    if (action === "interact") {
-      const event = { code: "KeyE", preventDefault() {} };
-      if (pressed) this._onKeyDown(event);
-      else this._onKeyUp(event);
-    }
   }
 
   start() {
     if (!this.game.loaded) return;
+    this.handInteractHeld = false;
     this.sound.start();
     this.sound.resume();
+    journeyMusic.select("chapter" + Number(this.chapter.number), true);
     this.game.distance = 0;
     this.game.prevDistance = 0;
     this.game.elapsed = 0;
@@ -818,7 +837,9 @@ export class Runner {
   _onResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const ratio = Math.min(window.devicePixelRatio, w < 700 ? 1.5 : 2);
+    const ratio = this.handRenderBudget
+      ? Math.min(window.devicePixelRatio, HAND_CONTROL.handPixelRatioCap)
+      : Math.min(window.devicePixelRatio, w < 700 ? 1.5 : 2);
     if (this.renderer.getPixelRatio() !== ratio) {
       this.renderer.setPixelRatio(ratio);
       this.composer.setPixelRatio(ratio);
@@ -848,6 +869,13 @@ export class Runner {
       this._onKeyUp({ code: "KeyE" });
     }
     this.game.state = next;
+    if (next !== "running" && this.handInteractHeld) {
+      this.handInteractHeld = false;
+      this.chapter.hooks?.onInteractChange?.(this);
+    }
+    this.chapter.hooks?.onStateChange?.(this);
+    journeyMusic.update(next, this.game.dialogueActive);
+    if (next === "complete" && Number(this.chapter.number) === 4) journeyMusic.select("epilogue");
     document.body.dataset.state = next;
     const screens = ["intro", "pause", "recovery", "finish"].map((n) => document.getElementById(`${n}-screen`)).filter(Boolean);
     screens.forEach((el) => (el.hidden = true));
@@ -1123,12 +1151,16 @@ export class Runner {
       const weight = this.game.stumble / 0.8;
       speed *= THREE.MathUtils.lerp(1, 0.7, weight);
     }
+    speed *= this.chapter.hooks?.speedMultiplier?.(this) ?? 1;
     this.game.lastSpeed = speed;
 
     this.game.prevDistance = this.game.distance;
-    this.game.distance = Math.min(this.CHAPTER.length, this.game.distance + speed * dt);
-    this.game.elapsed += dt;
-    this.game.runPhase += dt * (5.2 + speed * 1.5);
+    const movementLimit = this.chapter.hooks?.movementLimit?.(this) ?? Infinity;
+    const distanceStep = Math.min(speed * dt, Math.max(0, movementLimit - this.game.distance));
+    const elapsedStep = speed > 0 ? Math.min(dt, distanceStep / speed) : dt;
+    this.game.distance = Math.min(this.CHAPTER.length, movementLimit, this.game.distance + distanceStep);
+    this.game.elapsed += elapsedStep;
+    this.game.runPhase += elapsedStep * (5.2 + speed * 1.5);
   }
 
   _updateTimers(dt) {
@@ -1560,6 +1592,7 @@ export class Runner {
     const baseY = (this.CHAPTER.cameraHeight ?? 1.62) - this.game.cameraOffsetY;
     const lowerY = baseY - 0.28;
     const targetY = baseY - this.game.lower * (baseY - lowerY) - this.game.duckAmount * 0.44;
+    journeyMusic.update(this.game.state, this.game.dialogueActive);
     const bob = this.game.state === "running" ? Math.sin(this.game.runPhase) * 0.035 * (1 - this.game.lower * 0.7) : 0;
     const sway = this.game.state === "running" ? Math.sin(this.game.runPhase * 0.5 + 1.3) * 0.018 * (1 - this.game.lower * 0.7) : 0;
     const jumpLift = this.game.jumpY * 0.92;
@@ -1621,6 +1654,7 @@ export class Runner {
         const step = dt / steps;
         for (let i = 0; i < steps && this.game.state === "running" && !this.game.dialogueActive; i += 1) {
           this._updateSpeed(step);
+          if (this.chapter.hooks?.updateBoarding?.(this, step)) continue;
           this._updateTimers(step);
           this._checkObstacles();
           this._checkPickups();
@@ -1658,16 +1692,7 @@ export class Runner {
     const y = Math.cos(now * 0.17) * shake;
     this.camera.position.x += x;
     this.camera.position.y += y;
-    if (this.handRenderBudget && !document.hidden) {
-      if (frameMs < 250) this.handFrameMs = (this.handFrameMs ?? 16.7) * 0.965 + frameMs * 0.035;
-      const ratio = Math.min(window.devicePixelRatio, this.handFrameMs > 30 ? 0.75 : 1);
-      this.bloom.enabled = !this.reducedMotion && this.handFrameMs < 25;
-      if (this.renderer.getPixelRatio() !== ratio) {
-        this.renderer.setPixelRatio(ratio);
-        this.composer.setPixelRatio(ratio);
-        this.dreamPass.uniforms.uResolution.value.set(window.innerWidth * ratio, window.innerHeight * ratio);
-      }
-    }
+    if (handDebug.enabled && !document.hidden) handDebug.recordGameFrame(frameMs, this);
     // Backdrops and compressed 2.5D stages need gameplay-distance culling.
     // Without it, a visually compressed track places every later obstacle in
     // the opening camera frustum even though simulation says it is far away.

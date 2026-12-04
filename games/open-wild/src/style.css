@@ -616,21 +616,42 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
   touch-action: none;
 }
 #chapter-4-interaction {
-  left: auto;
-  right: 3vw;
-  bottom: 8%;
-  width: min(250px, 42vw);
-  padding: 8px 10px;
-  gap: 5px;
-  transform: none;
-  box-shadow: none;
+  left: 50%;
+  right: auto;
+  bottom: 28%;
+  width: min(320px, calc(100vw - 36px));
+  padding: 14px 18px;
+  gap: 7px;
+  transform: translateX(-50%);
+  border-color: #e5b779;
+  background: rgba(32, 25, 18, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  touch-action: manipulation;
 }
-.interaction-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-align: left; }
+.interaction-label { font-size: 17px; font-weight: 600; letter-spacing: 0.035em; text-align: center; }
+.boarding-hint { color: #f5dec0; font-size: 12px; line-height: 1.3; text-align: center; }
+#chapter-4-interaction:not(:disabled):hover,
+#chapter-4-interaction:not(:disabled):focus-visible { background: #49341f; border-color: #ffe1a5; }
 .interaction-track { display: block; height: 2px; overflow: hidden; background: rgba(243, 228, 203, 0.2); }
 .interaction-track b { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #f0c579; }
 .chapter-interaction.is-complete { border-color: rgba(240, 197, 121, 0.95); color: #f0c579; }
+@media (pointer: coarse) {
+  #chapter-4-interaction { bottom: max(29%, 98px); }
+}
 
 /* ------------------------------------------------------- touch layout */
+
+.music-credits {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 100;
+  background: #f6efdf;
+  color: #22302b;
+  padding: 8px;
+  border-radius: 8px;
+  max-width: 300px;
+}
 
 .touch-controls { position: fixed; inset: auto 0 0 0; z-index: 13; display: none; justify-content: space-between; padding: 0 16px max(18px, env(safe-area-inset-bottom)); pointer-events: none; }
 .touch-controls > div { display: flex; gap: 10px; pointer-events: auto; }
@@ -695,6 +716,10 @@ body[data-chapter="04"] .route-key span { border-top-color: rgba(236, 230, 212, 
 }
 
 @media (hover: none) and (pointer: coarse) {
+  .music-credits {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 58px + 8px);
+  }
   .touch-controls { display: flex !important; }
   .play-footer { display: none; }
   .keyboard-note { display: none; }
