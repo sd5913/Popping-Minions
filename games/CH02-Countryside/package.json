@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "node --check main.js && node --check scene.js && node --check controls.js && node --check flowers.js"
+    "check": "node --check main.js && node --check scene.js && node --check controls.js && node --check flowers.js && node --check village.js"
   },
   "dependencies": {
     "three": "0.181.0"

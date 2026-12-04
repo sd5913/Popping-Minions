@@ -1,3 +1,4 @@
+import { createHillVillage } from './village.js';
 import { createWildflowers } from './flowers.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -47,6 +48,7 @@ export function createScene(container) {
     hills.add(hill);
   }
   scene.add(hills);
+  scene.add(createHillVillage());
   // Separate 3D bridge parts keep perspective and parallax during lane changes.
   const bridge = new THREE.Group();
   bridge.name = 'CH02 entrance timber bridge';
