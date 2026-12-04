@@ -174,7 +174,11 @@ export function createScene(container) {
             shader.vertexShader='varying vec3 riverWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n riverWorld=(modelMatrix*vec4(position,1.)).xyz;');
             shader.fragmentShader='varying vec3 riverWorld;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
               if(riverWorld.y<.38 && abs(riverWorld.x)<8. && riverWorld.z> -1. && riverWorld.z<12.) discard;`);
-          };material.needsUpdate=true;
+          };
+          // Wrapped shader functions share source text but contain different closures.
+          // Distinguish material programs so plaster cannot overwrite roof/foliage.
+          material.customProgramCacheKey = () => `ch02-river-house-v2:${material.name}`;
+          material.needsUpdate=true;
         }
       });
       scene.add(gltf.scene);
