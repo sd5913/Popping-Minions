@@ -160,6 +160,37 @@ export function createScene(container) {
           material.needsUpdate = true;
         }
       });
+      const plantMaterials = new Set();
+      const foliagePalette = [[.26,.32,.12],[.34,.39,.18],[.40,.43,.23],[.30,.38,.24],[.45,.46,.25]];
+      gltf.scene.traverse(node => {
+        if (!node.isMesh) return;
+        for (const material of [node.material].flat()) {
+          if (!material || plantMaterials.has(material)) continue;
+          const leaf = /^Foliage/.test(material.name);
+          const meadow = /^Meadow/.test(material.name);
+          const blade = /^Ground cover/.test(material.name);
+          if (!leaf && !meadow && !blade) continue;
+          plantMaterials.add(material);
+          const index = Number(material.name.match(/\d+/)?.[0] || 0) % 5;
+          const color = leaf ? foliagePalette[index] : meadow ? [.35,.38,.17] : [.45,.46,.22];
+          material.roughness=1;
+          material.metalness=0;
+          if(material.normalMap)material.normalScale.setScalar(.07);
+          const previous=material.onBeforeCompile;
+          material.onBeforeCompile=shader=>{
+            previous.call(material,shader);
+            shader.vertexShader='varying vec3 plantWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+              '#include <begin_vertex>\n plantWorld=(modelMatrix*vec4(position,1.)).xyz;');
+            shader.fragmentShader='varying vec3 plantWorld;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+              float pigment=sin(plantWorld.x*3.+sin(plantWorld.z*2.))*sin(plantWorld.y*4.+plantWorld.z);
+              vec3 olive=vec3(${color.join(',')});
+              diffuseColor.rgb=mix(olive,diffuseColor.rgb,${leaf ? '.09' : '.18'});
+              diffuseColor.rgb*=1.+pigment*.10;
+            `);
+          };
+          material.needsUpdate=true;
+        }
+      });
       // Cut the river channel through the source ground/grass at runtime.
       // Source GLB remains intact; bank ends bound this short entrance crossing.
       const riverMaterials=new Set();
