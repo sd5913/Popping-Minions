@@ -20,13 +20,29 @@ export function createWildflowers() {
     dummy.rotation.set(0,0,tilt); dummy.updateMatrix();
     mesh.setMatrixAt(index,dummy.matrix);
   }
+  // Seeded scatter: stable across reloads, without mirrored pairs or fixed spacing.
+  let seed = 240204;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  let remaining = 0, anchorX = 0, anchorZ = 0, spread = 0;
   for (let i = 0; i < flowerCount; i++) {
-    const cluster = Math.floor(i / 6);
-    const side = cluster % 2 ? -1 : 1;
-    const x = side * (3.55 + Math.sin(cluster * 2.1) * .18 + (i % 6) * .1);
-    // Begin beyond the bridge's far bank so flowers never float over its water.
-    const z = -2.3 - Math.floor(cluster / 2) * 8.2 + Math.sin(i * 2.7) * .32;
-    const height = .19 + (Math.sin(i * 3.4) + 1) * .085;
+    if (remaining === 0) {
+      remaining = 2 + Math.floor(random() * 10);
+      const side = random() < .5 ? -1 : 1;
+      anchorX = side * (3.7 + random() * 1.05);
+      anchorZ = -3.2 - random() * 96;
+      spread = .2 + random() * .65;
+    }
+    remaining--;
+    const angle = random() * Math.PI * 2;
+    const radius = Math.sqrt(random()) * spread;
+    // Clamp only the road-side edge, leaving the usable lanes completely clear.
+    const rawX = anchorX + Math.cos(angle) * radius;
+    const x = Math.sign(anchorX) * Math.max(3.25, Math.abs(rawX));
+    const z = Math.min(-1.8, anchorZ + Math.sin(angle) * radius * 1.8);
+    const height = .17 + random() * .19;
     place(stems, i, x, height / 2, z, 1, height, 1);
     place(centers, i, x, height, z, .035, .019, .035);
     for (let petal = 0; petal < 5; petal++) {
