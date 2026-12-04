@@ -92,12 +92,34 @@ export function createScene(container) {
       rail.rotation.x=Math.sin(i*2)*.028;
     }
   }
-  const water=new THREE.Mesh(new THREE.PlaneGeometry(35,15),new THREE.MeshStandardMaterial({color:0x6f9896,roughness:.48,metalness:.08}));
+  const waterTime = { value: 0 };
+  const waterClock = new THREE.Clock();
+  const waterMaterial = new THREE.MeshStandardMaterial({color:0x72928d,roughness:.72,metalness:.03});
+  waterMaterial.onBeforeCompile=shader=>{
+    shader.uniforms.waterTime=waterTime;
+    shader.vertexShader='varying vec2 riverUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n riverUV=uv;');
+    shader.fragmentShader='uniform float waterTime; varying vec2 riverUV;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float flow=sin(riverUV.x*95.+riverUV.y*15.-waterTime*.42);
+      float wash=sin(riverUV.y*42.+sin(riverUV.x*22.)*.7+waterTime*.25);
+      float shimmer=smoothstep(.88,1.,flow)*smoothstep(.25,.85,wash);
+      diffuseColor.rgb*=.94+.065*wash;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.65,.67,.45),shimmer*.23);
+    `);
+  };
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(35,15),waterMaterial);
   water.rotation.x=-Math.PI/2;water.position.set(0,-.32,5.5);scene.add(water);
   const rippleMaterial=new THREE.MeshBasicMaterial({color:0xc4d5bd,transparent:true,opacity:.28});
   for(let i=0;i<48;i++){
     const side=i%2?-1:1;const ripple=new THREE.Mesh(new THREE.PlaneGeometry(.25+(i%5)*.21,.018),rippleMaterial);
     ripple.rotation.x=-Math.PI/2;ripple.position.set(side*(3.6+(i%11)*.36),-.305,-.7+(i*1.37)%12.7);scene.add(ripple);
+  }
+  const bankStoneMaterials=[0x9c977f,0xaca28a,0x858c7d].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+  for(let i=0;i<26;i++){
+    const side=i%2?-1:1;
+    const x=side*(3.65+(Math.sin(i*2.4)+1)*.34);
+    const z=(i%3===0?11.6:-.85)+Math.sin(i*1.6)*.28;
+    const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(.17+(i%4)*.045,0),bankStoneMaterials[i%3]);
+    stone.position.set(x,-.12,z);stone.scale.set(1.4,.65,1);stone.rotation.set(i*.4,i*.7,i*.1);scene.add(stone);
   }
   scene.add(bridge);
   for(const [x,z,w,d] of [[-7,5,7.4,6],[6.4,5.25,3.8,3.5]]){
@@ -314,6 +336,9 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
+      const waterDelta=Math.min(waterClock.getDelta(),.05);
+      if(state.running)waterTime.value+=waterDelta;
+      if(state.distance===0 && !state.running)waterTime.value=0;
       camera.position.set(state.x, 1.91, 14 - state.distance);
       camera.lookAt(state.x, 1.8685, 4 - state.distance);
       sky.position.copy(camera.position);
