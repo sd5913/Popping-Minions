@@ -25,3 +25,11 @@ The game loads the kit through the existing chapter asset loader. Its mountain
 and architecture geometry is instanced, the foliage uses an alpha-tested canopy
 and the mist uses the source cloud density as opacity. The river reflects the banks and boat every frame through a smaller render
 target. Touch and hand-input modes use a 224-pixel long side.
+
+The river retains the original 96-unit visual spacing while the 76.5-unit
+simulation controls timed boarding and gameplay events. These captures show
+the actual WebGL build on an NVIDIA RTX 3060 after restoring that spacing.
+
+![Live river at the start](renders/live-river-start.jpg)
+
+![Boat and obstacles midway through the river](renders/live-river-middle.jpg)
