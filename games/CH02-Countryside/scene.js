@@ -160,19 +160,44 @@ export function createScene(container) {
           material.needsUpdate = true;
         }
       });
+      // The slender upright plants are cypress crowns, not broadleaf trunks.
+      // Split their shared source materials before applying semantic palettes.
+      const cypressMaterials = new Map();
+      const barkMaterials = new Map();
+      gltf.scene.traverse(node => {
+        if (!node.isMesh) return;
+        const cypress = /cypress/i.test(node.name);
+        const bark = /gnarled.*trunk|forked.*branch/i.test(node.name);
+        if (!cypress && !bark) return;
+        const remap = material => {
+          const cache = cypress ? cypressMaterials : barkMaterials;
+          if (!cache.has(material)) {
+            const copy = material.clone();
+            copy.name = (cypress ? 'Cypress foliage ' : 'Bark timber ') + material.name;
+            if (bark) {
+              copy.color.set(0x977249);
+              if(copy.normalMap)copy.normalScale.setScalar(.16);
+            }
+            cache.set(material, copy);
+          }
+          return cache.get(material);
+        };
+        node.material = Array.isArray(node.material) ? node.material.map(remap) : remap(node.material);
+      });
       const plantMaterials = new Set();
       const foliagePalette = [[.26,.32,.12],[.34,.39,.18],[.40,.43,.23],[.30,.38,.24],[.45,.46,.25]];
       gltf.scene.traverse(node => {
         if (!node.isMesh) return;
         for (const material of [node.material].flat()) {
           if (!material || plantMaterials.has(material)) continue;
+          const cypress = /^Cypress foliage/.test(material.name);
           const leaf = /^Foliage/.test(material.name);
           const meadow = /^Meadow/.test(material.name);
           const blade = /^Ground cover/.test(material.name);
-          if (!leaf && !meadow && !blade) continue;
+          if (!leaf && !cypress && !meadow && !blade) continue;
           plantMaterials.add(material);
           const index = Number(material.name.match(/\d+/)?.[0] || 0) % 5;
-          const color = leaf ? foliagePalette[index] : meadow ? [.35,.38,.17] : [.45,.46,.22];
+          const color = cypress ? [.16,.26,.23] : leaf ? foliagePalette[index] : meadow ? [.35,.38,.17] : [.45,.46,.22];
           material.roughness=1;
           material.metalness=0;
           if(material.normalMap)material.normalScale.setScalar(.07);
@@ -184,7 +209,7 @@ export function createScene(container) {
             shader.fragmentShader='varying vec3 plantWorld;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
               float pigment=sin(plantWorld.x*3.+sin(plantWorld.z*2.))*sin(plantWorld.y*4.+plantWorld.z);
               vec3 olive=vec3(${color.join(',')});
-              diffuseColor.rgb=mix(olive,diffuseColor.rgb,${leaf ? '.09' : '.18'});
+              diffuseColor.rgb=mix(olive,diffuseColor.rgb,${leaf || cypress ? '.09' : '.18'});
               diffuseColor.rgb*=1.+pigment*.10;
             `);
           };
