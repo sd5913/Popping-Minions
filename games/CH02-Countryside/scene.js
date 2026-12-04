@@ -1,3 +1,4 @@
+import { createWildflowers } from './flowers.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -97,6 +98,7 @@ export function createScene(container) {
     ripple.rotation.x=-Math.PI/2;ripple.position.set(side*(3.6+(i%11)*.36),-.305,-.7+(i*1.37)%12.7);scene.add(ripple);
   }
   scene.add(bridge);
+  scene.add(createWildflowers());
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
