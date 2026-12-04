@@ -17,7 +17,7 @@ export class JourneyMusic {
       }
     } catch { /* Settings storage is optional. */ }
     const panel = document.createElement("details");
-    panel.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:100;background:#f6efdf;color:#22302b;padding:8px;border-radius:8px;max-width:300px";
+    panel.className = "music-credits";
     panel.innerHTML = '<summary>Music & credits</summary><label>Music volume <input type="range" min="0" max="1" step=".01" aria-label="Music volume"></label><br><label><input type="checkbox"> Mute music</label><p role="status"></p><button type="button">Retry music</button><p><a href="' + import.meta.env.BASE_URL + 'audio/music/CREDITS.txt" target="_blank" rel="noopener">Music credits and sources</a></p>';
     document.body.append(panel);
     const slider = panel.querySelector('[type="range"]'), mute = panel.querySelector('[type="checkbox"]');
