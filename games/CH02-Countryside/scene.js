@@ -218,6 +218,44 @@ export function createScene(container) {
           material.needsUpdate=true;
         }
       });
+      // Isolate the lantern finishes so bicycle iron and tree timber stay intact.
+      const lanternMaterials = new Map();
+      gltf.scene.traverse(node => {
+        if (!node.isMesh || !/^Lantern/i.test(node.name)) return;
+        const remap = source => {
+          const glass = /glass/i.test(node.name);
+          const copper = /copper cap/i.test(node.name);
+          const wood = /^Timber/.test(source.name);
+          const key = `${source.uuid}:${glass}:${copper}:${wood}`;
+          if (!lanternMaterials.has(key)) {
+            const material = source.clone();
+            material.name = `Lantern finish ${glass ? 'glass' : copper ? 'cap' : wood ? 'wood' : 'iron'} ${source.name}`;
+            material.roughness = glass ? .65 : .95;
+            material.metalness = glass || wood ? 0 : .15;
+            if (material.normalMap) material.normalScale.setScalar(.12);
+            if (glass) {
+              material.color.set(0xe4b86a);
+              material.emissive.set(0xd8a34d);
+              material.emissiveIntensity = .18;
+              material.transparent = false;
+              material.opacity = 1;
+            }
+            const pigment = glass ? [.73,.49,.22] : copper ? [.26,.16,.085] : wood ? [.34,.23,.13] : [.12,.095,.065];
+            material.onBeforeCompile = shader => {
+              shader.vertexShader='varying vec3 lanternWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+                '#include <begin_vertex>\n lanternWorld=(modelMatrix*vec4(position,1.)).xyz;');
+              shader.fragmentShader='varying vec3 lanternWorld;\n'+shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+                float aged=sin(lanternWorld.y*7.+sin(lanternWorld.x*6.))*sin(lanternWorld.z*5.);
+                diffuseColor.rgb=mix(vec3(${pigment.join(',')}),diffuseColor.rgb,${glass ? '.12' : '.25'});
+                diffuseColor.rgb*=1.+aged*.12;
+              `);
+            };
+            lanternMaterials.set(key,material);
+          }
+          return lanternMaterials.get(key);
+        };
+        node.material=Array.isArray(node.material)?node.material.map(remap):remap(node.material);
+      });
       // Cut the river channel through the source ground/grass at runtime.
       // Source GLB remains intact; bank ends bound this short entrance crossing.
       const riverMaterials=new Set();
