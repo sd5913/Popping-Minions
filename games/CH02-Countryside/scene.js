@@ -49,26 +49,52 @@ export function createScene(container) {
   // Separate 3D bridge parts keep perspective and parallax during lane changes.
   const bridge = new THREE.Group();
   bridge.name = 'CH02 entrance timber bridge';
-  const timber = [0xb58b57, 0xc69e65, 0x9b754c, 0xd2ad76].map(color => new THREE.MeshStandardMaterial({ color, roughness: .94 }));
-  const dark = new THREE.MeshStandardMaterial({ color: 0x69513a, roughness: 1 });
+  // Procedural grain runs along each beam's longest local axis.
+  const timber = [0xb39470,0x937754,0xc4a07a,0x80684f].map(color => {
+    const m=new THREE.MeshStandardMaterial({color,roughness:1});
+    m.onBeforeCompile=shader=>{
+      shader.vertexShader='varying vec3 woodP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n woodP=position;');
+      shader.fragmentShader='varying vec3 woodP;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+        float axis=woodP.x;
+        float crossAxis=woodP.z;
+        float grain=sin(crossAxis*120.+sin(axis*2.4)*2.+sin(axis*7.)*.35);
+        float split=pow(max(0.,sin(crossAxis*68.+sin(axis*1.2))),28.);
+        diffuseColor.rgb*= .83 + .12*grain - .24*split;
+      `);
+    };return m;
+  });
   function beam(w,h,d,x,y,z,material,tilt=0) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
-    mesh.position.set(x,y,z); mesh.rotation.z=tilt; bridge.add(mesh); return mesh;
-  }
-  // Plank top at y=.045, with the camera's agreed eye height unchanged.
-  for(let i=0;i<28;i++) {
-    const z=12-i*.48;
-    beam(6.35,.085,.45,0,0,z,timber[i%4],Math.sin(i*2.1)*.002);
-    for(const x of [-2.85,2.85]) beam(.035,.005,.035,x,.046,z,dark);
-  }
-  for(const side of [-1,1]) {
-    const x=side*3.28;
-    for(let i=0;i<8;i++) {
-      const z=12.2-i*1.9;
-      beam(.21,1.22,.23,x,.58,z,timber[(i+1)%4],side*Math.sin(i*1.7)*.025);
-      beam(.27,.065,.28,x,1.21,z,timber[2]);
+    const g=new THREE.BoxGeometry(w,h,d,5,1,3);
+    const pos=g.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const px=pos.getX(i),py=pos.getY(i),pz=pos.getZ(i);
+      pos.setXYZ(i,px+Math.sin(px*8+pz*3)*.018,py+Math.sin(px*3+pz*5)*.014,pz+Math.sin(px*4+pz)*.015);
     }
-    for(const y of [.48,.98]) beam(.12,.14,14.1,x,y,5.5,timber[1]);
+    g.computeVertexNormals();
+    const mesh=new THREE.Mesh(g,material);mesh.position.set(x,y,z);mesh.rotation.z=tilt;bridge.add(mesh);return mesh;
+  }
+  for(let i=0;i<22;i++){
+    const z=12-i*.62;
+    const plank=beam(6.35+Math.sin(i*3)*.12,.11,.57,Math.sin(i)*.035,.005,z,timber[i%4],Math.sin(i*2.1)*.004);
+    plank.rotation.y=Math.sin(i*4)*.006;
+  }
+  for(const side of [-1,1]){
+    const x=side*3.28;
+    for(let i=0;i<6;i++){
+      const z=12.2-i*2.65;
+      beam(.24,1.08+Math.sin(i)*.12,.25,x,.49,z,timber[(i+1)%4],side*Math.sin(i*1.7)*.055);
+    }
+    for(let i=0;i<5;i++)for(const y of [.38,.83]){
+      const rail=beam(.13,.17,2.72,x,y+Math.sin(i)*.04,10.875-i*2.65,timber[(i+2)%4]);
+      rail.rotation.x=Math.sin(i*2)*.028;
+    }
+  }
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(35,15),new THREE.MeshStandardMaterial({color:0x6f9896,roughness:.48,metalness:.08}));
+  water.rotation.x=-Math.PI/2;water.position.set(0,-.32,5.5);scene.add(water);
+  const rippleMaterial=new THREE.MeshBasicMaterial({color:0xc4d5bd,transparent:true,opacity:.28});
+  for(let i=0;i<48;i++){
+    const side=i%2?-1:1;const ripple=new THREE.Mesh(new THREE.PlaneGeometry(.25+(i%5)*.21,.018),rippleMaterial);
+    ripple.rotation.x=-Math.PI/2;ripple.position.set(side*(3.6+(i%11)*.36),-.305,-.7+(i*1.37)%12.7);scene.add(ripple);
   }
   scene.add(bridge);
 
@@ -94,6 +120,23 @@ export function createScene(container) {
               '#include <map_fragment>\n diffuseColor.rgb = mix(vec3(0.60,0.40,0.21), diffuseColor.rgb, 0.35);');
           };
           material.needsUpdate = true;
+        }
+      });
+      // Cut the river channel through the source ground/grass at runtime.
+      // Source GLB remains intact; bank ends bound this short entrance crossing.
+      const riverMaterials=new Set();
+      gltf.scene.traverse(node=>{
+        if(!node.isMesh)return;
+        for(const material of [node.material].flat()){
+          if(!material||riverMaterials.has(material))continue;
+          riverMaterials.add(material);
+          const prior=material.onBeforeCompile;
+          material.onBeforeCompile=shader=>{
+            prior.call(material,shader);
+            shader.vertexShader='varying vec3 riverWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n riverWorld=(modelMatrix*vec4(position,1.)).xyz;');
+            shader.fragmentShader='varying vec3 riverWorld;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+              if(riverWorld.y<.38 && abs(riverWorld.x)<8. && riverWorld.z> -1. && riverWorld.z<12.) discard;`);
+          };material.needsUpdate=true;
         }
       });
       scene.add(gltf.scene);
