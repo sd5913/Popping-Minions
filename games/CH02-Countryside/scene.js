@@ -100,8 +100,8 @@ export function createScene(container) {
   scene.add(bridge);
   // Extend the near bank behind the bridge so the new start never sees past the terrain.
   for (const [width, color, height] of [[60,0x9a9a64,-.06],[6.35,0xc3a069,-.025]]) {
-    const approach = new THREE.Mesh(new THREE.PlaneGeometry(width,12),new THREE.MeshStandardMaterial({color,roughness:1}));
-    approach.rotation.x=-Math.PI/2;approach.position.set(0,height,18.5);scene.add(approach);
+    const approach = new THREE.Mesh(new THREE.PlaneGeometry(width,24),new THREE.MeshStandardMaterial({color,roughness:1}));
+    approach.rotation.x=-Math.PI/2;approach.position.set(0,height,24.5);scene.add(approach);
   }
 
   scene.add(createWildflowers());
@@ -118,6 +118,24 @@ export function createScene(container) {
   return {
     async load() {
       const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}models/chapter2.glb`);
+      // Recompose the entrance using actual world bounds, not mesh origins.
+      gltf.scene.updateMatrixWorld(true);
+      const box = new THREE.Box3(), center = new THREE.Vector3();
+      const edits=[];
+      gltf.scene.traverse(node=>{
+        if(!node.isMesh)return;
+        box.setFromObject(node);box.getCenter(center);
+        if(/^Lantern/i.test(node.name)){edits.push([node,.3,12]);return;}
+        const plant=/canopy|trunk|branch|cypress|grass|meadow|blade/i.test(node.name);
+        const ground=/surface|ground|terrain|lane/i.test(node.name);
+        if(!plant && !ground && center.x < -3.1 && center.x > -11 && center.z > -4 && center.z < 4.5 && box.max.y < 7){
+          edits.push([node,.8,15]);
+        }
+        // Remove near-bank planting from the actual water channel, not from the land.
+        if(plant && Math.abs(center.x)>3.3 && Math.abs(center.x)<18 && center.z>-1.5 && center.z<12.3)node.visible=false;
+      });
+      for(const [node,dx,dz] of edits){node.position.x+=dx;node.position.z+=dz;}
+      gltf.scene.updateMatrixWorld(true);
       // Only soften the dirt layer; keep all original geometry and other materials.
       const treated = new Set();
       gltf.scene.traverse(node => {
@@ -278,7 +296,7 @@ export function createScene(container) {
             prior.call(material,shader);
             shader.vertexShader='varying vec3 riverWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n riverWorld=(modelMatrix*vec4(position,1.)).xyz;');
             shader.fragmentShader='varying vec3 riverWorld;\n'+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
-              if(riverWorld.y<.38 && abs(riverWorld.x)<8. && riverWorld.z> -1. && riverWorld.z<12.) discard;`);
+              if(riverWorld.y<.38 && abs(riverWorld.x)<18. && riverWorld.z> -1. && riverWorld.z<12.) discard;`);
           };
           // Wrapped shader functions share source text but contain different closures.
           // Distinguish material programs so plaster cannot overwrite roof/foliage.
@@ -289,8 +307,8 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
-      camera.position.set(state.x, 1.91, 18 - state.distance);
-      camera.lookAt(state.x, 1.8685, 8 - state.distance);
+      camera.position.set(state.x, 1.91, 26 - state.distance);
+      camera.lookAt(state.x, 1.8685, 16 - state.distance);
       sky.position.copy(camera.position);
     },
     render() { renderer.render(scene, camera); },
