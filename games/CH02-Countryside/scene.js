@@ -46,6 +46,32 @@ export function createScene(container) {
     hills.add(hill);
   }
   scene.add(hills);
+  // Separate 3D bridge parts keep perspective and parallax during lane changes.
+  const bridge = new THREE.Group();
+  bridge.name = 'CH02 entrance timber bridge';
+  const timber = [0xb58b57, 0xc69e65, 0x9b754c, 0xd2ad76].map(color => new THREE.MeshStandardMaterial({ color, roughness: .94 }));
+  const dark = new THREE.MeshStandardMaterial({ color: 0x69513a, roughness: 1 });
+  function beam(w,h,d,x,y,z,material,tilt=0) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
+    mesh.position.set(x,y,z); mesh.rotation.z=tilt; bridge.add(mesh); return mesh;
+  }
+  // Plank top at y=.045, with the camera's agreed eye height unchanged.
+  for(let i=0;i<28;i++) {
+    const z=12-i*.48;
+    beam(6.35,.085,.45,0,0,z,timber[i%4],Math.sin(i*2.1)*.002);
+    for(const x of [-2.85,2.85]) beam(.035,.005,.035,x,.046,z,dark);
+  }
+  for(const side of [-1,1]) {
+    const x=side*3.28;
+    for(let i=0;i<8;i++) {
+      const z=12.2-i*1.9;
+      beam(.21,1.22,.23,x,.58,z,timber[(i+1)%4],side*Math.sin(i*1.7)*.025);
+      beam(.27,.065,.28,x,1.21,z,timber[2]);
+    }
+    for(const y of [.48,.98]) beam(.12,.14,14.1,x,y,5.5,timber[1]);
+  }
+  scene.add(bridge);
+
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
@@ -55,7 +81,21 @@ export function createScene(container) {
   return {
     async load() {
       const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}models/chapter2.glb`);
-      // Keep the agreed model geometry, placements, and textures intact.
+      // Only soften the dirt layer; keep all original geometry and other materials.
+      const treated = new Set();
+      gltf.scene.traverse(node => {
+        if (!node.isMesh) return;
+        for (const material of [node.material].flat()) {
+          if (!material || treated.has(material) || !/honey.*dirt/i.test(material.name)) continue;
+          treated.add(material);
+          if(material.normalMap) material.normalScale.setScalar(.12);
+          material.onBeforeCompile = shader => {
+            shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
+              '#include <map_fragment>\n diffuseColor.rgb = mix(vec3(0.60,0.40,0.21), diffuseColor.rgb, 0.35);');
+          };
+          material.needsUpdate = true;
+        }
+      });
       scene.add(gltf.scene);
     },
     update(state) {
