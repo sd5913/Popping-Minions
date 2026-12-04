@@ -31,7 +31,7 @@ function radialTexture(inner = "rgba(255,220,170,1)", outer = "rgba(255,150,70,0
   return texture;
 }
 
-function glowSprite(color = 0xffcf96, size = 2.4, opacity = 0.7) {
+export function glowSprite(color = 0xffcf96, size = 2.4, opacity = 0.7) {
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
     map: radialTexture(),
     color,
@@ -281,101 +281,38 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   const group = new THREE.Group();
   scene.add(group);
 
-  const startZ = CHAPTER.startZ + 7;
-  const endZ = CHAPTER.startZ - progressToDistance(100) - 10;
-  const waterLength = startZ - endZ;
-  const surfaceTime = { value: 0 };
-  const water = mesh(
-    new THREE.PlaneGeometry(9.7, waterLength),
-    new THREE.ShaderMaterial({
-      uniforms: {
-        uTime: surfaceTime,
-        uLength: { value: waterLength },
-        uDeep: { value: new THREE.Color(0x384a58) },
-        uShallow: { value: new THREE.Color(0x777d79) },
-        uReflection: { value: new THREE.Color(0xc29c76) },
-      },
-      vertexShader: `
-        varying vec2 vRiverUv;
-        void main() {
-          vRiverUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform float uTime;
-        uniform float uLength;
-        uniform vec3 uDeep;
-        uniform vec3 uShallow;
-        uniform vec3 uReflection;
-        varying vec2 vRiverUv;
-        void main() {
-          float crossRiver = vRiverUv.x;
-          float along = vRiverUv.y * uLength - uTime * 0.38;
-          float bend = sin(along * 0.31) * 0.11;
-          float reflection = exp(-9.0 * pow(crossRiver - 0.53 + bend, 2.0));
-          float wave = sin(along * 13.4 + sin(crossRiver * 27.0 + along * 1.5) * 1.9);
-          float pulse = sin(along * 2.12 + crossRiver * 21.0);
-          float ripple = pow(max(0.0, wave), 9.0) * (0.35 + 0.65 * pulse * pulse);
-          vec3 base = mix(uDeep, uShallow, reflection * 0.72);
-          vec3 color = mix(base, uReflection, reflection * (0.18 + ripple * 0.34));
-          float sideFade = smoothstep(0.0, 0.18, min(crossRiver, 1.0 - crossRiver));
-          float endFade = smoothstep(0.0, 0.17, min(vRiverUv.y, 1.0 - vRiverUv.y));
-          gl_FragColor = vec4(color, sideFade * endFade * 0.94);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    }),
-    { position: [0, 0.108, (startZ + endZ) / 2], rotation: [-Math.PI / 2, 0, 0], castShadow: false, receiveShadow: false },
-  );
-  water.renderOrder = -3;
-  group.add(water);
-
-  // Soft current ripples follow the playable river corridor.
-  const streaks = [];
-  const rippleTexture = radialTexture("rgba(248,221,186,1)", "rgba(248,221,186,0)");
-  const rippleMaterial = new THREE.MeshBasicMaterial({
-    map: rippleTexture, color: 0xf0c995, transparent: true, opacity: 0.46,
-    depthWrite: false, side: THREE.DoubleSide,
-  });
-  const streakGeometry = new THREE.PlaneGeometry(0.78, 0.085);
-  for (let i = 0; i < 36; i += 1) {
-    const streak = new THREE.Mesh(streakGeometry, rippleMaterial);
-    streak.rotation.x = -Math.PI / 2;
-    streak.rotation.z = Math.sin(i * 2.39) * 0.17;
-    streak.position.set(Math.sin(i * 5.19) * 3.82, 0.125, endZ + waterLength * (i + 0.5) / 36);
-    streak.scale.x = 0.6 + (i % 7) * 0.15;
-    streak.userData.speed = 0.16 + (i % 5) * 0.05;
-    streak.renderOrder = -2;
-    group.add(streak);
-    streaks.push(streak);
-  }
-
-  // Lantern posts along both banks give the channel a readable edge.
-  const postMaterial = MAT.wood;
+  // Both banks share timber, caps and amber paper meshes. Stagger the two
+  // banks so that the journey passes a succession of individual lights.
   const bankLights = [];
-  const bankPosts = [];
-  for (let i = 0; i < 9; i += 1) {
-    const p = 6 + i * 10.5;
-    const z = zAt(p);
-    [-6.9, 6.9].forEach((x) => {
-      const post = new THREE.Group();
-      post.add(mesh(new THREE.CylinderGeometry(0.09, 0.13, 2.5, 7), postMaterial, { position: [0, 1.25, 0] }));
-      post.add(mesh(box(0.04, 0.04, 0.6), postMaterial, { position: [0, 2.3, 0.26] }));
-      const lamp = glowSprite(0xffc47a, 0.55, 0.18);
-      lamp.position.set(0, 2.1, 0.5);
-      post.add(lamp);
-      post.add(mesh(new THREE.SphereGeometry(0.09, 8, 6), MAT.lantern, { position: [0, 2.1, 0.5], castShadow: false }));
-      post.position.set(x, WATER_Y - 0.1, z);
-      group.add(post);
+  const count = Math.max(3, Math.round(progressToDistance(100) / 12));
+  const all = count * 2;
+  const timber = new THREE.InstancedMesh(new THREE.CylinderGeometry(.07, .105, 2.48, 7), MAT.wood, all);
+  const arms = new THREE.InstancedMesh(box(.62, .06, .07), MAT.woodLight, all);
+  const caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(.24, .20, .07, 6), MAT.wood, all * 2);
+  const paper = new THREE.InstancedMesh(new THREE.CylinderGeometry(.16, .14, .36, 6), MAT.lantern, all);
+  const halo = glowSprite(0xffb263, .85, .28);
+  const pose = new THREE.Matrix4();
+  let lampIndex = 0;
+  for (let i = 0; i < count; i++) {
+    for (const side of [-1, 1]) {
+      const fraction = (i + (side < 0 ? .20 : .72)) / count;
+      const z = zAt(fraction * 100);
+      const x = side * 6.9;
+      const lampX = x - side * .44;
+      timber.setMatrixAt(lampIndex, pose.makeTranslation(x, 1.16, z));
+      arms.setMatrixAt(lampIndex, pose.makeTranslation(x - side * .24, 2.35, z));
+      paper.setMatrixAt(lampIndex, pose.makeTranslation(lampX, 2.06, z));
+      caps.setMatrixAt(lampIndex * 2, pose.makeTranslation(lampX, 2.27, z));
+      caps.setMatrixAt(lampIndex * 2 + 1, pose.makeTranslation(lampX, 1.85, z));
+      const lamp = lampIndex === 0 ? halo : new THREE.Sprite(halo.material.clone());
+      lamp.scale.copy(halo.scale);
+      lamp.position.set(lampX, 2.06, z);
+      group.add(lamp);
       bankLights.push(lamp);
-      bankPosts.push(post);
-    });
+      lampIndex++;
+    }
   }
+  group.add(timber, arms, caps, paper);
 
   // A warm watch light and a cool fill on the water.
   const watchLight = new THREE.PointLight(0xffb066, 3, 22, 2);
@@ -394,20 +331,11 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
   group.add(pier);
 
   // The player's boat — parked at the bank until boarding.
-  const fallbackHull = buildPaperBoat(0xe6d8bd, 1.2);
   const boat = new THREE.Group();
+  const fallbackHull = buildPaperBoat(0xe6d8bd, 1.2);
   boat.add(fallbackHull);
-  const boatLantern = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), MAT.lantern);
-  boatLantern.position.set(0, 0.62, -0.72);
-  fallbackHull.add(boatLantern);
-
+  // The river shader reads this state from the original boarding hooks.
   const wake = new THREE.Group();
-  [-1, 1].forEach((side) => {
-    const ribbon = mesh(new THREE.PlaneGeometry(0.3, 4.2), MAT.foam, { position: [side * 0.55, 0.015, 2.3], rotation: [-Math.PI / 2, 0, side * 0.1], castShadow: false });
-    ribbon.material = MAT.foam.clone();
-    ribbon.material.opacity = 0.18;
-    wake.add(ribbon);
-  });
   wake.visible = false;
   boat.add(wake);
 
@@ -417,19 +345,12 @@ function buildEnvironment(scene, MAT, CHAPTER, progressToDistance) {
 
   return {
     group,
-    water,
-    surfaceTime,
-    streaks,
+    streaks: [],
     boat,
     fallbackHull,
+    useModelBoat: false,
     wake,
     bankLights,
-    bankPosts,
-    watchLight,
-    coolLight,
-    pier,
-    startZ,
-    endZ,
     boarded: false,
   };
 }
@@ -443,7 +364,7 @@ function buildDustPoints() {
 }
 
 function buildPortalGlow(CHAPTER) {
-  const sprite = glowSprite(0xffc98f, 3.2, 0.32);
+  const sprite = glowSprite(0xffc98f, 0.8, 0.26);
   sprite.position.set(0, 1.8, CHAPTER.startZ - CHAPTER.length + 0.5);
   return sprite;
 }
