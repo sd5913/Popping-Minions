@@ -98,11 +98,20 @@ export function createScene(container) {
     ripple.rotation.x=-Math.PI/2;ripple.position.set(side*(3.6+(i%11)*.36),-.305,-.7+(i*1.37)%12.7);scene.add(ripple);
   }
   scene.add(bridge);
+  // Extend the near bank behind the bridge so the new start never sees past the terrain.
+  for (const [width, color, height] of [[60,0x9a9a64,-.06],[6.35,0xc3a069,-.025]]) {
+    const approach = new THREE.Mesh(new THREE.PlaneGeometry(width,12),new THREE.MeshStandardMaterial({color,roughness:1}));
+    approach.rotation.x=-Math.PI/2;approach.position.set(0,height,18.5);scene.add(approach);
+  }
+
   scene.add(createWildflowers());
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
     camera.aspect = innerWidth / innerHeight;
+    // Keep at least a 68-degree horizontal view in narrow split-screen windows.
+    const horizontalFov = 68 * Math.PI / 180;
+    camera.fov = Math.max(44.5, 2 * Math.atan(Math.tan(horizontalFov / 2) / camera.aspect) * 180 / Math.PI);
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize); resize();
@@ -280,8 +289,8 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
-      camera.position.set(state.x, 1.91, 10.6 - state.distance);
-      camera.lookAt(state.x, 1.8685, .6 - state.distance);
+      camera.position.set(state.x, 1.91, 18 - state.distance);
+      camera.lookAt(state.x, 1.8685, 8 - state.distance);
       sky.position.copy(camera.position);
     },
     render() { renderer.render(scene, camera); },
