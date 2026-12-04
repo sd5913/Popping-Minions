@@ -1,14 +1,17 @@
 // Chapter 04 data — dusk gives way to blue hour on a river with no fixed channel.
 
+const logicalLength = 76.5;
+const riverLength = 96;
+
 export const CHAPTER = {
   id: "chapter-04",
   number: "04",
   title: "The River Without a Channel",
   series: "NEXT STOP: THE OPEN WILD",
   tagline: "The current already knows a way you cannot see.",
-  length: 76.5,
+  length: logicalLength,
   startZ: 20.65,
-  visualDistanceScale: 0.36,
+  visualDistanceScale: riverLength / logicalLength,
   groundY: 0.02,
   cameraHeight: 3.2,
   cameraLookDown: 1.75,
