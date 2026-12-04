@@ -122,6 +122,44 @@ export function createScene(container) {
           material.needsUpdate = true;
         }
       });
+      // House finishes: broad aged pigment instead of high-frequency camouflage.
+      const houseMaterials = new Set();
+      gltf.scene.traverse(node => {
+        if (!node.isMesh) return;
+        for (const material of [node.material].flat()) {
+          if (!material || houseMaterials.has(material)) continue;
+          const plaster = /^Lime plaster/.test(material.name);
+          const roof = /^Terracotta/.test(material.name);
+          const shutter = material.name === 'Sage shutters';
+          if (!plaster && !roof && !shutter) continue;
+          houseMaterials.add(material);
+          material.roughness = 1;
+          material.metalness = 0;
+          if (material.normalMap) material.normalScale.setScalar(plaster ? .07 : .18);
+          const previous = material.onBeforeCompile;
+          material.onBeforeCompile = shader => {
+            previous.call(material, shader);
+            shader.vertexShader = 'varying vec3 houseWorld;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+              '#include <begin_vertex>\n houseWorld=(modelMatrix*vec4(position,1.)).xyz;');
+            shader.fragmentShader = 'varying vec3 houseWorld;\n' + shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+              float wash = sin(houseWorld.x*2.1+sin(houseWorld.y*2.))*sin(houseWorld.z*1.7+houseWorld.y*.8);
+              ${plaster ? `
+                vec3 cream = vec3(.80,.68,.48);
+                float damp = (1.-smoothstep(.15,1.15,houseWorld.y))*.16;
+                diffuseColor.rgb = mix(cream, diffuseColor.rgb, .12);
+                diffuseColor.rgb *= 1.+wash*.055-damp;
+              ` : roof ? `
+                diffuseColor.rgb = mix(vec3(.48,.22,.105), diffuseColor.rgb, .28);
+                diffuseColor.rgb *= 1.+wash*.07;
+              ` : `
+                diffuseColor.rgb = mix(vec3(.29,.34,.23), diffuseColor.rgb, .3);
+                diffuseColor.rgb *= 1.+wash*.07;
+              `}
+            `);
+          };
+          material.needsUpdate = true;
+        }
+      });
       // Cut the river channel through the source ground/grass at runtime.
       // Source GLB remains intact; bank ends bound this short entrance crossing.
       const riverMaterials=new Set();
