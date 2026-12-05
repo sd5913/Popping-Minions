@@ -30,6 +30,9 @@ CH02-Countryside/
 ├── main.js             # 加载、UI、生命周期
 ├── controls.js         # 语义动作与移动状态
 ├── scene.js            # Three.js 场景、摄像机与分层背景
+├── flowers.js          # 固定种子随机花簇
+├── fences.js           # 断续田野木围栏
+├── village.js          # 山坡村落与钟楼
 ├── style.css
 ├── package.json
 ├── pnpm-lock.yaml

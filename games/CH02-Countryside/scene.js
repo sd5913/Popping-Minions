@@ -1,3 +1,4 @@
+import { createFieldFences } from './fences.js';
 import { createHillVillage } from './village.js';
 import { createWildflowers } from './flowers.js';
 import * as THREE from 'three';
@@ -24,10 +25,12 @@ export function createScene(container) {
     vertexShader: `varying vec3 vDirection; void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 vDirection;
       float noise(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float smoothNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(noise(i),noise(i+vec2(1,0)),f.x),mix(noise(i+vec2(0,1)),noise(i+vec2(1,1)),f.x),f.y);}
+      float wash(vec2 p){return smoothNoise(p)*.56+smoothNoise(p*2.03)*.28+smoothNoise(p*4.1)*.16;}
       void main(){vec3 d=normalize(vDirection);float h=clamp(d.y*1.6,0.,1.);
       vec3 c=mix(vec3(.98,.83,.59),vec3(.63,.75,.79),smoothstep(0.,.75,h));
-      float cloud=sin(d.x*16.+sin(d.z*9.))*sin(d.y*26.+d.z*8.);
-      c=mix(c,vec3(1.,.91,.72),smoothstep(.05,.65,cloud)*.32);
+      float cloud=wash(vec2(d.x*5.+d.z*2.,d.y*10.+d.z));
+      c=mix(c,vec3(1.,.91,.72),smoothstep(.40,.74,cloud)*.53);
       c+=(noise(gl_FragCoord.xy)-.5)*.018;gl_FragColor=vec4(c,1.);}`
   }));
   sky.frustumCulled = false;
@@ -134,6 +137,7 @@ export function createScene(container) {
   }
 
   scene.add(createWildflowers());
+  scene.add(createFieldFences());
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
@@ -175,7 +179,7 @@ export function createScene(container) {
           if(material.normalMap) material.normalScale.setScalar(.12);
           material.onBeforeCompile = shader => {
             shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>',
-              '#include <map_fragment>\n diffuseColor.rgb = mix(vec3(0.60,0.40,0.21), diffuseColor.rgb, 0.35);');
+              '#include <map_fragment>\n diffuseColor.rgb = mix(vec3(0.60,0.40,0.21), diffuseColor.rgb, 0.10);');
           };
           material.needsUpdate = true;
         }
