@@ -24,3 +24,39 @@ For any future credential used by a GitHub Actions deployment, create a secret u
 1. Open the commit or PR and verify the build checks. Play the Cloudflare preview when reviewing changes to the camera build.
 2. After merge, check the applicable deployment status against the merge commit.
 3. Open the public link and try the changed chapter or control. Record the browser, result and any failure in the PR or backlog.
+
+---
+
+## Final Integrated Release — 7 December 2026
+
+The final integrated browser build is located in
+games/open-wild-final/.
+
+This release supersedes the previous v6 deployment
+configuration described above.
+
+### Production URL
+
+https://sd5913.github.io/Popping-Minions/
+
+### Deployment Method
+
+- GitHub Actions checks out the repository.
+- The workflow verifies the required final game files.
+- The static game directory is uploaded as a Pages artifact.
+- GitHub Pages publishes the integrated game over HTTPS.
+
+The final build does not require an additional Vite build.
+
+Earlier Vite applications and release bundles remain
+available as development history.
+
+### Local Validation
+
+The integrated journey was tested locally from the
+prologue through Chapters 01, 03 and 04 to the epilogue.
+
+Chapter 02 remains an illustrated narrative transition.
+
+Production deployment and public browser verification
+remain pending until the release pull request is merged.

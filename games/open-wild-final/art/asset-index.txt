@@ -1,0 +1,12 @@
+Each line lists assets in file-number order (01–09).
+scene-a: title rails; morning street; station entrance; concourse; three-lane platform; train exterior; morning interior; overhead transition; tunnel window
+scene-b: answer avenue; field; folded city; river; night seats; dark window; open doorway; night platform; journal background
+cast: tense; startled; disappointed; calm; attendant; reflection; commuter NPC; family avatar; friend avatar
+poses: idle; run; sidestep; jump; duck; board; awake; phone; wait
+poses-b: step; reach; touch glass; attendant; passing pedestrian; walking NPC; cyclist; bridge repairer; boat traveler
+props: exam ticket front; back; crumpled; backpack; suitcase; cleaning trolley; overhead sign; clock; folder
+props-b: train ticket; tape; torn paper; left door; right door; closed doors; threshold; speaker; destination screen
+ui: dialogue paper; monologue slip; broadcast strip; continue; phone; notification; incoming; outgoing; input
+ui-b: G1; G2; G3; G8; previous; next; return; calibration; selection highlight
+memory: M01; M02; M03; M04; M05; M06; M07; M08; journal spread
+fx: reflection trail; glass reflection; window warp; answer bubbles; water reflection; threshold glow; paper glow; impact; paper corner

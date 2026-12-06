@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "games/open-wild/**"
+      - "games/open-wild-final/**"
       - ".github/workflows/open-wild-pages.yml"
   workflow_dispatch:
 
@@ -25,18 +25,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/configure-pages@v5
-      - name: Prepare Open Wild v6 release build
-        env:
-          BUILD_URL: https://github.com/sd5913/Popping-Minions/releases/download/open-wild-v6-chapter4-runner/the-open-wild-v6-chapter4-runner.zip
-          BUILD_SHA256: f295df7db64e6edeb335b0e8ebf2ef3fb4fb59083696a3632b8e89ecc7677840
+
+      - name: Verify final game files
         run: |
-          curl --fail --location --silent --show-error --retry 3 "$BUILD_URL" --output open-wild.zip
-          echo "$BUILD_SHA256  open-wild.zip" | sha256sum --check
-          unzip -q open-wild.zip -d open-wild-pages
-          test -f open-wild-pages/index.html
+          test -f games/open-wild-final/index.html
+          test -f games/open-wild-final/game.js
+          test -f games/open-wild-final/chapters.js
+          test -f games/open-wild-final/chapters/ch01/index.html
+          test -f games/open-wild-final/chapters/ch03/index.html
+          test -f games/open-wild-final/chapters/ch04/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: open-wild-pages
+          path: games/open-wild-final
+
       - uses: actions/deploy-pages@v4
         id: deployment

@@ -1,0 +1,210 @@
+:root{color-scheme:dark;--cream:#fff2d6;--ink:#30202a;--gold:#ffda8b}*{box-sizing:border-box}body{margin:0;background:#231b29;color:var(--cream);font:500 16px/1.53 "Segoe UI",sans-serif}button{font:700 .88rem/1.2 inherit;font-family:inherit;font-weight:700;cursor:pointer;border:1px solid #fff3d56b;padding:.72rem 1rem;background:#efcb8c;color:var(--ink);border-radius:3px}button:hover{background:#ffdf9e}button:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}#stage{min-height:100svh;position:relative;isolation:isolate;overflow:hidden}#art,#shade{position:absolute;inset:0;z-index:-3}#art{background-position:center;background-size:cover;background-repeat:no-repeat}#shade{z-index:-2;background:linear-gradient(180deg,#2215268c,transparent 19%,transparent 71%,#2215269c)}header{z-index:5;position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.55rem;padding:.8rem clamp(.8rem,3vw,3rem)}header button{justify-self:start;background:#251a2bea;color:var(--cream);letter-spacing:.07em;font-size:.73rem}header button:hover{background:#533746}header button:last-child{justify-self:end}#chapter{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;text-shadow:0 1px 5px #201324,0 1px 5px #201324}#panel{position:absolute;inset:auto 6% 6%;z-index:3;pointer-events:none}#panel article{pointer-events:auto;width:fit-content;max-width:min(100%,40rem)}h1,h2,p{margin:0}.hero h1{font:700 clamp(3rem,9vw,8.25rem)/.87 Georgia,serif;letter-spacing:-.065em;text-shadow:0 3px 20px #211627}.hero .subtitle{font:italic 600 clamp(1.6rem,4vw,4rem)/1.1 Georgia,serif;color:var(--gold);margin-block:.45em .7em}.hero button{position:relative}.hero button:hover:after{content:"";position:absolute;inset:100% 0 -18px;background:url(art/ui-b/09.png) center/100% 100% no-repeat}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}.paper,.thought,.phone,.notice,.broadcast,.prompt,.journal{padding:clamp(.85rem,2.1vw,1.55rem) clamp(1rem,3vw,2.3rem);box-shadow:0 8px 26px #22111b50}.paper,.thought,.notice,.journal{color:var(--ink);background:#fff0d4cc;position:relative;isolation:isolate;border:1px solid #f5ce92}.paper h2,.thought h2,.broadcast h2{font:750 .73rem/1.3 "Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem}.paper .line,.thought .line,.notice .line,.journal .line{font:500 clamp(1.15rem,2.4vw,1.65rem)/1.4 Georgia,serif;max-width:38ch;text-wrap:pretty}.thought .line{font-style:italic}.paper button{padding-right:2.2rem;background:#f6cb90 url(art/ui/04.png) right .24rem center/1.7rem 1.15rem no-repeat}.phone,.notice{margin-left:auto;border-radius:1rem 1rem .25rem 1rem}.phone,.broadcast,.prompt{background:#261b2acc;border:1px solid #ffe6b596}.phone h2,.notice h2,.journal h2{font:700 clamp(1.4rem,3vw,2.25rem)/1.1 Georgia,serif;margin-bottom:.65rem}.bubble,.draft{padding:.52rem .76rem;border-radius:.68rem;margin:.48rem 0;background:#fff2dce8;color:var(--ink)}.out,.draft{margin-left:1rem;background:#ffdc9fe8}.broadcast{margin-inline:auto;text-align:center}.broadcast .actions{justify-content:center}.prompt{margin:auto;text-align:center}.intertitle{color:white;text-shadow:0 2px 6px #221627,0 4px 24px #221627}.intertitle h2{font:600 clamp(2.2rem,7vw,5.4rem)/1.04 Georgia,serif;text-wrap:balance}.intertitle,#stage[data-scene=step] #panels{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}}#panels:not(:empty){position:absolute;inset:13% 8% 23%;display:grid;grid-template-columns:1.75fr 1fr;grid-auto-rows:minmax(0,1fr);gap:clamp(7px,1.1vw,16px);padding:clamp(7px,1.1vw,16px);background:#e8c99e;border:1px solid #fff0c8;box-shadow:0 10px 40px #2c172867;transform:rotate(-.7deg);pointer-events:none}#panels img{width:100%;height:100%;min-height:0;object-fit:contain;background:#352537;border:1px solid #4f3434}#panels img:first-child{grid-row:span 2;object-fit:cover}#panels img:nth-child(2):last-child{grid-row:span 2}#stage:is([data-scene=boarded],[data-scene=journal],[data-scene=flash]) #panels{transform:rotate(.7deg);grid-template-columns:1fr 1.4fr}#stage:is([data-scene=phone],[data-scene=friend],[data-scene=reply]) #panels{right:25%}iframe{position:absolute;inset:58px 0 0;width:100%;height:calc(100% - 58px);border:0;background:#231c2b;z-index:4}[hidden]{display:none!important}dialog{border:1px solid #c09167;border-radius:6px;padding:1.5rem;background:#ffebcb;color:var(--ink);max-width:min(30rem,92vw);box-shadow:0 16px 70px #100a16aa}dialog h2{font:700 1.9rem/1.1 Georgia,serif;margin:0 0 .65rem}dialog p{margin:.5rem 0}dialog::backdrop{background:#1b102899}.secondary{background:#4b3448;color:#fff4db}.secondary:hover{background:#60435c}@media(max-width:600px){header button{font-size:.65rem;padding:.55rem}#chapter{font-size:.63rem}#panels:not(:empty){inset:15% 5% 29%;grid-template-columns:1.4fr 1fr}#panel{inset-inline:5%}.hero h1{font-size:clamp(3rem,13vw,6rem)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Chapter canvases own the viewport. The nav is a click-through overlay. */
+#stage[data-scene=mounted]{height:100dvh}
+#stage[data-scene=mounted] iframe {position:absolute;inset:0;width:100%;height:100%;z-index:4}
+#stage[data-scene=mounted] header{position:absolute;inset:auto 0 0;pointer-events:none}
+#stage[data-scene=mounted] header button{pointer-events:auto;background:transparent;border-color:transparent;color:#fff;text-shadow:0 1px 3px #211521,0 1px 7px #211521}
+#stage[data-scene=mounted] #chapter{visibility:hidden}
+#stage[data-scene=mounted] header button:hover{border-color:#fff9;background:transparent}
+#stickers{position:absolute;inset:0;pointer-events:none;z-index:2}
+#stickers img{position:absolute;left:8%;top:12%;width:clamp(72px,14vw,200px);filter:drop-shadow(2px 3px 0 #fff2d6) drop-shadow(-2px -2px 0 #fff2d6) drop-shadow(4px 8px 8px #2b193760);animation:sticker-in .5s both;transform:rotate(-9deg)}
+#stickers img:nth-child(2){left:auto;right:9%;top:19%;animation-delay:.19s;transform:rotate(11deg)}
+#stage:is([data-scene=exam],[data-scene=notice],[data-scene=journal]) #stickers img{top:22%;left:13%}
+#stage:is([data-scene=exam],[data-scene=notice],[data-scene=journal]) #stickers img:nth-child(2){top:14%;left:auto}
+@keyframes sticker-in{0%{opacity:0;scale:.45;translate:0 25px}75%{scale:1.07}100%{opacity:1;scale:1}}
+@keyframes postcard-in{from{opacity:0;translate:-22px 10px}to{opacity:1;translate:0}}
+@keyframes portrait-fade{0%{opacity:0}40%{opacity:1}100%{opacity:.53}}
+@keyframes journal-turn{from{opacity:0;transform:perspective(700px) rotateY(-20deg)}to{opacity:1;transform:perspective(700px) rotateY(0)}}
+@keyframes message-in{from{opacity:0;translate:12px 0}to{opacity:1;translate:0}}
+#panels:not(:empty){inset:13% 8% 30%;gap:12px;animation:postcard-in .5s both}
+#stage:is([data-scene=attendant],[data-scene=thanks],[data-scene=reflection]) #panels{grid-template-columns:1.6fr 1fr;inset:11% 11% 34%}
+#stage:is([data-scene=attendant],[data-scene=thanks],[data-scene=reflection]) #panels img:nth-child(2){background:#43293b;background:radial-gradient(ellipse at 50% 70%,#80636d,#382738);object-fit:contain}
+#stage[data-scene=reflection] #panels img:nth-child(2){animation:portrait-fade 1.65s both}
+#stage:is([data-scene=notice],[data-scene=exam],[data-scene=friend],[data-scene=reply]) #panels{inset:14% 35% 18% 8%;grid-template-columns:1.2fr 1fr;transform:rotate(-2deg)}
+#stage[data-scene=journal] #panels{animation:journal-turn .58s both}
+.phone .bubble,.phone .draft{animation:message-in .33s both}
+.phone .bubble:nth-child(3){animation-delay:.13s}
+#panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone){border:0;background:transparent;box-shadow:none;padding:clamp(1.7rem,4vw,3.8rem) clamp(2.6rem,6.7vw,6.5rem);max-width:min(100%,48rem);width:100%;min-height:11rem}
+#panel article:is(.notice,.phone){max-width:min(100%,35rem)}
+
+#panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone){position:relative;isolation:isolate;color:#2e1b28}
+#panel .broadcast{min-height:8rem}
+#panel article .actions button{background:transparent;color:inherit;border:0;padding:.36rem 0;text-decoration:underline;text-underline-offset:.25em}
+#panel article.hero .actions button{background:#f1ce95;color:#2f1e2b;padding:.7rem 1rem;text-decoration:none}
+#panel :is(.phone,.notice) :is(.bubble,.draft){background:transparent;padding:.14rem 0;margin:.22rem 0}
+#panel .draft{font-style:italic}
+@media(max-width:600px){
+ #panels:not(:empty),#stage:is([data-scene=notice],[data-scene=exam],[data-scene=friend],[data-scene=reply]) #panels{inset:13% 6% 40%}
+ #panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone){padding:2rem max(1.9rem,8vw);min-height:10rem}
+ #panel article .line{font-size:1.13rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#ticket img{display:block;width:min(100%,19rem);margin:.5rem auto;animation:sticker-in .45s both}
+.phone .draft{overflow:hidden;white-space:nowrap;width:12ch;animation:draft-reveal .6s .2s both}
+@keyframes draft-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* Narrative uses one uncut landscape illustration. */
+#art{background-size:contain;background-color:#776888;background-position:center}
+#shade{background:linear-gradient(180deg,#33233c52,transparent 24%,transparent 84%,#33233c45)}
+#stage[data-scene=mounted] #art{visibility:hidden}
+#stage:not([data-scene=mounted]) #chapter{visibility:hidden}
+#panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone){width:min(43rem,90vw);max-width:100%;padding:clamp(2rem,4vw,3rem) clamp(2.5rem,5vw,4.2rem);min-height:0}
+#panel article:is(.notice,.phone) h2{margin:0 0 .45rem;font-size:clamp(1.05rem,2.4vw,1.9rem)}
+#panel article:is(.notice,.phone){padding-top:clamp(2.65rem,5.25vw,4.8rem);padding-bottom:clamp(1.95rem,3.8vw,3rem)}
+#panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone) .line{font-size:clamp(.95rem,2.2vw,1.43rem);line-height:1.35}
+#panel article .actions button{background:#e8bc78 url(art/ui/action-ticket.svg) center/100% 100% no-repeat;border:0;border-radius:4px;padding:.47rem .85rem;color:#36232d;text-decoration:none}
+#panel article .actions button:hover{filter:brightness(1.11)}
+#panel article.hero .actions button{background:#e8bc78 url(art/ui/action-ticket.svg) center/100% 100% no-repeat}
+#stickers img.memory-sticker{left:auto;top:17%;right:12%;width:min(30vw,330px)}
+@media(orientation:portrait){
+ #stage:not([data-scene=mounted]) #art{background-position:center 36%}
+ #stage:not([data-scene=mounted]) #panel{bottom:8%}
+ #stage:not([data-scene=mounted]) #stickers img{top:24%}
+ #panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone){padding-inline:clamp(1.8rem,10vw,3.5rem)}
+ #panel article .actions{gap:.35rem}
+ #panel article .actions button{font-size:.77rem;padding:.38rem .55rem}
+}
+
+/* Keep the scene and its caption grouped on portrait displays. */
+#panel article .actions button,#panel article.hero .actions button{background-color:transparent}
+@media(orientation:portrait){
+ #stage:not([data-scene=mounted]) #art{background-position:center}
+ #stage:not([data-scene=mounted]) #panel{bottom:max(4%,calc(50% - 33vw))}
+ #stage:not([data-scene=mounted]) #stickers img{top:max(13%,calc(50% - 31vw))}
+ #stage[data-scene=title] #panel{bottom:max(4%,calc(50% - 39vw))}
+ #stage:is([data-scene=notice],[data-scene=exam]) #panel article{padding-top:2.9rem}
+}
+
+
+/* The story card's own bounds contain the label, copy and actions. */
+#panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone,.prompt){
+  width:fit-content;
+  max-width:min(100%,42rem);
+  min-height:0;
+  padding:clamp(.95rem,2.4vw,1.65rem) clamp(1.05rem,3vw,2.3rem);
+  color:#fff5e0;
+  background:rgb(37 28 49 / 80%);
+  border:1px solid #fff0d454;
+  border-radius:12px;
+  box-shadow:0 12px 30px #1f142939;
+}
+#panel article:is(.paper,.thought,.broadcast) h2{color:#f7d79c;letter-spacing:.13em}
+#panel article:is(.phone,.notice,.journal) h2{
+  color:#ffdfaa;
+  font-size:clamp(1.23rem,2.5vw,1.9rem);
+  margin-bottom:.45rem;
+}
+#panel article:is(.phone,.notice,.journal) p{max-width:39ch}
+#panel .phone :is(.bubble,.draft){color:inherit;margin-left:0}
+#panel .phone .out{padding-left:.8rem;border-left:2px solid #f4cb897a}
+
+#stage[data-scene=title] #title{visibility:hidden}
+#stage[data-scene=title] #art{background-color:#505a79}
+#stage[data-scene=title] #shade{
+  background:linear-gradient(90deg,#263050cc 0%,#26305081 26%,transparent 57%);
+}
+#stage[data-scene=title] #panel{
+  left:clamp(1.2rem,7vw,10rem);
+  bottom:clamp(2rem,16vh,12rem);
+}
+#panel article.hero{max-width:min(49vw,39rem)}
+.hero h1{
+  font:700 clamp(2.6rem,6.1vw,6.8rem)/.97 Georgia,serif;
+  letter-spacing:-.06em;
+  text-wrap:balance;
+  text-shadow:0 3px 14px #1b203e80;
+}
+.hero .subtitle{
+  font:italic 600 clamp(1.3rem,3vw,3.15rem)/1.07 Georgia,serif;
+  margin:.28em 0 .76em;
+}
+.hero .intro-line{
+  max-width:32ch;
+  font-size:clamp(.95rem,1.4vw,1.25rem);
+  color:#fff2dc;
+  text-wrap:pretty;
+}
+#panel article.hero .actions{margin-top:clamp(.9rem,2.2vw,1.8rem)}
+#panel article.hero .actions button{
+  min-width:clamp(12rem,20vw,17rem);
+  min-height:3.55rem;
+  padding:.88rem 1.65rem;
+  font-size:clamp(1.05rem,1.7vw,1.33rem);
+  box-shadow:0 8px 18px #24182f45;
+}
+#panel article.hero .actions button:after{content:none}
+#stage[data-scene=title] #stickers img{
+  top:15%;left:10%;right:auto;width:clamp(48px,7vw,118px);
+}
+#stage[data-scene=title] #stickers img:nth-child(2){
+  top:11%;left:21%;width:clamp(42px,5.3vw,88px);
+}
+#stage[data-scene=title] #stickers img:nth-child(3){
+  top:22%;left:29%;width:clamp(43px,6vw,102px);animation-delay:.34s;transform:rotate(12deg);
+}
+@media(orientation:portrait){
+  #stage[data-scene=title] #shade{background:linear-gradient(0deg,#303955 10%,#30395500 63%)}
+  #stage[data-scene=title] #art{background-position:center 36%}
+  #stage[data-scene=title] #panel{bottom:clamp(1.1rem,7vh,5rem);left:6%;right:6%}
+  #panel article.hero{max-width:100%}
+  #stage[data-scene=title] #stickers img:nth-child(1){top:14%;left:11%}
+  #stage[data-scene=title] #stickers img:nth-child(2){top:11%;left:31%}
+  #stage[data-scene=title] #stickers img:nth-child(3){top:17%;left:49%}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #stage[data-scene=title] #panel{bottom:6vh}
+  #stage[data-scene=title] #stickers img{top:12%;width:36px}
+  #stage[data-scene=title] #stickers img:nth-child(2){top:11%;width:33px}
+  #stage[data-scene=title] #stickers img:nth-child(3){top:17%;width:34px}
+  .hero h1{font-size:clamp(2.35rem,8vh,3.25rem)}
+}
+
+/* The viewport owns the game canvas; story controls fit within its safe area. */
+#stage {
+  --safe-top: max(.55rem, env(safe-area-inset-top));
+  --safe-bottom: max(.65rem, env(safe-area-inset-bottom));
+  --safe-left: max(4vw, env(safe-area-inset-left));
+  --safe-right: max(4vw, env(safe-area-inset-right));
+  min-height: 100dvh;
+}
+#stage > header { padding-top: var(--safe-top); }
+#stage[data-scene=mounted] > header { padding-bottom: var(--safe-bottom); }
+#panel {
+  left: var(--safe-left);
+  right: var(--safe-right);
+  bottom: max(5dvh, var(--safe-bottom));
+}
+#panel article {
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#panel article.hero { overflow: visible; }
+dialog {
+  max-height: calc(100dvh - 2 * var(--safe-bottom));
+  overflow: auto;
+}
+@media (orientation: portrait) {
+  #stage:not([data-scene=mounted]) #panel {
+    bottom: max(var(--safe-bottom), calc(50% - 35vw));
+  }
+  #stage[data-scene=title] #panel {
+    bottom: max(5dvh, var(--safe-bottom));
+  }
+  #panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone,.prompt) {
+    max-height: min(60dvh, calc(100dvh - 5rem));
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #panel article:is(.paper,.thought,.notice,.broadcast,.journal,.phone,.prompt) {
+    padding: .65rem 1rem;
+    max-height: 64dvh;
+  }
+  #panel article.hero .actions { margin-top: .6rem; }
+  #panel article.hero .actions button { min-height: 2.85rem; }
+  .hero .subtitle { margin-bottom: .28rem; }
+}
+@media (pointer: coarse) {
+  #panel article .actions button, dialog button { min-height: 44px; }
+}

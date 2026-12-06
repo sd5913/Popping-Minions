@@ -1,56 +1,226 @@
-# The Next Stop — Team Popping Minions
+<div align="center">
 
-SD5913 Creative Programming · Group Project 2026
+<img src="games/open-wild-final/art/backgrounds/Opening_Background.png" width="100%" alt="The Next Stop — The Open Wild">
 
-*The Next Stop* is a first-person narrative runner about a student who misses an important exam. Players change lanes, jump over obstacles and discover how a setback can open a different route. It is designed for students and young adults navigating academic pressure and uncertainty.
+# THE NEXT STOP — THE OPEN WILD
 
-## Play the game
+### 下一站是旷野
 
-**[Play Next Stop: The Open Wild v6](https://popping-minions-open-wild-v6.youmihh7702.chatgpt.site/)** · Latest public browser build
+**A Narrative-Driven Motion Interaction Game**
 
-Start at the departure screen and play through four 3D chapters, including Chapter 04’s river and boat sequence. Use **Options & chapter replay** to revisit individual chapters.
+SD5913 · Creative Programming · Group Project 2026
 
-**Open Wild controls:** A/D or arrow keys to change lanes, Space to jump, S to duck and Esc to pause. Select **Play with hand controls** for optional camera input, and follow the on-screen prompts for chapter-specific actions.
+**Team Popping Minions**
 
-[GitHub Pages mirror](https://sd5913.github.io/Popping-Minions/) · [Download the v6 browser build](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner) · [Play the earlier Missed This Stop 2D build on Cloudflare Pages](https://popping-minions.pages.dev/).
+[![Play Game](https://img.shields.io/badge/PLAY-GAME-527D62?style=for-the-badge)](https://sd5913.github.io/Popping-Minions/)
+[![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#run-locally)
+[![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#gameplay-and-interaction)
 
-**Missed This Stop controls:** A/D or arrow keys to change lanes, Space or Up to jump, Enter to interact and Esc to pause. To use gestures, select **Enable camera** and grant browser permission. Hand position changes lanes, an open palm jumps and a closed fist interacts.
+*Failure is not the end.*
 
-The team still needs to confirm which link to list as the final submission build. The course deadline is **6 December 2026, 23:59 Hong Kong time**. Follow the Canvas instructions and submit the team repository URL. [Course brief](https://github.com/sd5913/pfad/blob/2026/assignments/group-project.md).
+</div>
 
-## Run locally
+---
 
-Install Git and Node.js 22.12 or later in the Node 22 series. Node includes npm.
+## 01. About the Game
 
-```bash
-git clone https://github.com/sd5913/Popping-Minions.git
-cd Popping-Minions/games/open-wild
-npm ci
-npm run dev
-```
+The Next Stop — The Open Wild is a narrative-driven interactive adventure designed for students and young adults experiencing academic pressure, uncertainty about the future, and sedentary lifestyles.
 
-Open the localhost URL printed by Vite. For the Cloudflare hand-tracking build, start in `Popping-Minions/missed-this-stop` and run the same npm commands. In either app, use `npm run build` to build into `dist/` and `npm run preview` to serve that build locally. For a GitHub Pages-style Open Wild build, use `npm run build -- --base ./`.
+The story follows a young person who misses an important examination and unexpectedly enters a series of surreal worlds. Through encounters, movement, setbacks and discoveries, the player gradually learns that life does not have only one correct destination.
 
-## Repository guide
+The game combines illustrated storytelling, motion-based interaction, environmental exploration and multiple visual styles.
 
-| Location | Contents |
+> Important opportunities deserve our effort, but they do not define our entire lives.
+
+## 02. Play the Game
+
+### [Play on GitHub Pages](https://sd5913.github.io/Popping-Minions/)
+
+This is the designated deployment URL for the final integrated browser build.
+
+The updated version will become available after the final release pull request is merged and GitHub Pages deployment succeeds.
+
+For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
+
+## 03. The Journey
+
+<table>
+<tr>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/prologue.png" width="100%" alt="Prologue">
+<h3>Prologue — The Departure</h3>
+A missed examination becomes the beginning of an unexpected journey.
+</td>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/ch01.png" width="100%" alt="Chapter 01">
+<h3>CH01 — Avenue of Right Answers</h3>
+Explore a world shaped by expectations, examinations and the pursuit of correct answers.
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/ch02.png" width="100%" alt="Chapter 02">
+<h3>CH02 — Beyond the City</h3>
+Discover the idea that everyone moves at their own pace. Presented as an illustrated narrative transition in this release.
+</td>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/ch03.png" width="100%" alt="Chapter 03">
+<h3>CH03 — After the Fall</h3>
+Find an alternative path after a setback and help rebuild a way forward.
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/ch04.png" width="100%" alt="Chapter 04">
+<h3>CH04 — The River Without a Course</h3>
+Navigate a dreamlike river through paddling, exploration and encounters with uncertainty.
+</td>
+<td width="50%">
+<img src="games/open-wild-final/art/transitions/epilogue.png" width="100%" alt="Epilogue">
+<h3>Epilogue — The Next Step</h3>
+Return to reality with a new understanding of failure, freedom and possibility.
+</td>
+</tr>
+</table>
+
+## 04. Gameplay and Interaction
+
+| Design Feature | Player Experience |
 | --- | --- |
-| [Games and prototypes](games/) | [Open Wild](games/open-wild/) includes the Three.js runner, four chapter modules and browser-ready GLBs. See its [architecture notes](games/open-wild/src/ARCHITECTURE.md). The [original HTML prototype](games/prototypes/early-canvas/) is kept here for reference. |
-| [Missed This Stop source](missed-this-stop/) | Canvas 2D runner and MediaPipe hand controls. |
-| [Art assets](art-assets/) | Editable Blender sources and reference images for Chapters [01](art-assets/chapter-01-standard-answer-avenue/), [02](art-assets/chapter-02-countryside/) and [04](art-assets/chapter-04-ink-landscape/). The large Chapter 04 source downloads from [GitHub Releases](https://github.com/sd5913/Popping-Minions/releases/tag/chapter-04-scene-source). |
-| [Design and progress](docs/) | [Game concept](docs/GAME_CONCEPT.md), [level design](docs/LEVEL_DESIGN.md), [development log](docs/PROGRESS.md) and [credits](docs/CREDITS.md). |
-| [Scrum records](scrum/) | [Roles and contributions](scrum/roles.md), [Product Backlog](scrum/product-backlog.md), sprint records and weekly sync notes. |
-| [Contributing](CONTRIBUTING.md) | Branch, PR and peer review workflow. |
-| [Deployment](docs/DEPLOYMENT.md) | CI, preview links, production builds and credential handling. |
+| Narrative exploration | Discover the story through illustrated scenes, dialogue and chapter transitions. |
+| Motion interaction | Use supported upper-body and hand gestures to interact with chapter environments. |
+| Accessible input | Continue without camera access using the available alternative controls. |
+| Non-punitive progression | Explore the possibility of moving forward after setbacks rather than treating failure as the end. |
+| Memory collection | Discover meaningful memories throughout the journey. |
+| Multisensory experience | Experience different visual styles, music, environmental sounds and voice dialogue. |
 
-## Team and credits
+### Controls
 
-Yichen Huang (Vivien) coordinated the project and contributed programming and visual development. Xie Yilin (Shally) led narrative and level design. Yan Yan (Amy) contributed to visual development, the Vite runner and MediaPipe input. Duan Xiaoying (Ember) contributed visual development and Chapter 01 environment art. See [contributions and Scrum roles](scrum/roles.md) and [full credits](docs/CREDITS.md).
+- Press Space or click the on-screen controls to advance narrative dialogue.
+- Press E for supported narrative interactions.
+- Enable camera access when prompted to use supported motion controls.
+- Follow the individual chapter tutorials for chapter-specific actions.
+- Camera access requires HTTPS or localhost and browser permission.
 
-Both apps use JavaScript, CSS and [Vite](https://vite.dev/). Open Wild uses [Three.js](https://threejs.org/) and Draco decoding for 3D assets. Missed This Stop uses Canvas and [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer/web_js) with a public model and WASM dependencies. Environment source files use Blender. The project documents ChatGPT/Codex, Jimeng AI and Doubao in its [AI and asset credits](docs/CREDITS.md).
+## 05. Visual Design
 
-## Known limitations
+The game uses different visual languages across its environments while maintaining a shared narrative direction.
 
-- Optional webcam controls require HTTPS or localhost, browser permission, and access to the MediaPipe model and WASM. Keyboard controls are available in both builds.
-- Cross-browser camera testing and a complete four-chapter playthrough are still tracked in the [backlog](scrum/product-backlog.md). Face and full-body controls are outside the active game input.
-- The Blender handoffs and playable GLB files are tracked separately. Check each scene's notes for texture portability and integration status.
+Recurring visual elements include the protagonist's orange-red backpack, pathways extending into the distance, and circular imagery such as clocks, wheels, tunnels and water ripples.
+
+<img src="games/open-wild-final/art/backgrounds/CH03_to_CH04.png" width="100%" alt="Illustrated chapter transition">
+
+## 06. Technical Implementation
+
+| Technology | Application |
+| --- | --- |
+| HTML5, CSS and JavaScript | Narrative interface and browser interaction |
+| Vite | Chapter development and browser builds |
+| Three.js | 3D game environments and rendering |
+| MediaPipe | Supported camera-based gesture recognition |
+| Blender | Environment modeling and visual asset development |
+| iframe and postMessage | Chapter integration and completion communication |
+| GitHub Actions | Automated checks and deployment |
+| GitHub Pages | Public HTTPS game hosting |
+
+The final integrated build combines a shared narrative interface with independently built chapter modules.
+
+## 07. Run Locally
+
+The final integrated browser build can be served directly without rebuilding the chapter modules.
+
+Requirements: Git, Python 3 and a modern web browser.
+
+~~~bash
+git clone https://github.com/sd5913/Popping-Minions.git
+cd Popping-Minions/games/open-wild-final
+python3 -m http.server 18761 --bind 127.0.0.1
+~~~
+
+Open http://127.0.0.1:18761/ in your browser.
+
+For Windows, the included Play.cmd launcher can also be used with Python 3 installed.
+
+## 08. Repository Structure
+
+| Directory | Description |
+| --- | --- |
+| [games/open-wild-final](games/open-wild-final/) | Final integrated browser build |
+| [games/open-wild](games/open-wild/) | Earlier editable Vite and Three.js development version |
+| [games/prototypes](games/prototypes/) | Early gameplay prototypes |
+| [missed-this-stop](missed-this-stop/) | Earlier Canvas and MediaPipe game |
+| [art-assets](art-assets/) | Blender source assets and visual development |
+| [docs](docs/) | Design, technical and development documentation |
+| [scrum](scrum/) | Project management and Scrum records |
+| [.github/workflows](.github/workflows/) | Automated checks and deployment workflows |
+
+## 09. Development Process and Project Management
+
+The project developed from an initial Canvas interaction prototype into a multi-chapter narrative experience.
+
+Development evidence and project management records are available below.
+
+| Document | Link |
+| --- | --- |
+| Game concept | [GAME_CONCEPT.md](docs/GAME_CONCEPT.md) |
+| Level design | [LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md) |
+| Development progress | [PROGRESS.md](docs/PROGRESS.md) |
+| Product backlog | [Product Backlog](scrum/product-backlog.md) |
+| Team roles | [Roles and Contributions](scrum/roles.md) |
+| Sprint records | [Scrum Documentation](scrum/) |
+| Weekly sync | [Weekly Sync](scrum/weekly-sync.md) |
+| Deployment | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+## 10. Team Contributions
+
+The following contributions are documented in the existing repository records.
+
+| Team Member | Documented Contributions |
+| --- | --- |
+| Yichen Huang (Vivien) | Project coordination, initial Canvas prototype, programming, development documentation, repository management, Chapter 04 visual development and final build integration. |
+| Xie Yilin (Shally) | Narrative development, level design, chapter writing and Chapter 02 Blender scene development. |
+| Yan Yan (Amy) | Visual concept development, modular Vite runner and MediaPipe hand-tracking development. |
+| Duan Xiaoying (Ember) | Visual concept development and Chapter 01 environment art and Blender scene development. |
+
+See [Team Contributions and Credits](docs/CREDITS.md) and [Scrum Roles](scrum/roles.md) for additional details.
+
+## 11. Credits and AI Disclosure
+
+AI tools supported concept exploration, visual development, programming, debugging and documentation.
+
+Documented tools include ChatGPT, Codex, Jimeng AI and Doubao.
+
+The team remains responsible for reviewing, adapting, integrating and testing the resulting materials.
+
+See [Credits and AI Disclosure](docs/CREDITS.md) for the existing attribution records.
+
+## 12. Earlier Versions
+
+Earlier development versions are preserved as part of the project's iterative development history.
+
+- [Open Wild v6 browser build](https://popping-minions-open-wild-v6.youmihh7702.chatgpt.site/)
+- [Open Wild v6 GitHub Release](https://github.com/sd5913/Popping-Minions/releases/tag/open-wild-v6-chapter4-runner)
+- [Missed This Stop — earlier 2D prototype](https://popping-minions.pages.dev/)
+- [Original Canvas prototype](games/prototypes/early-canvas/)
+
+## 13. Known Limitations
+
+- Chapter 02 is presented as an illustrated transition rather than an independently playable chapter in the final integrated build.
+- Camera-based interaction depends on browser compatibility, permissions and tracking conditions.
+- Cross-browser testing and external user validation remain areas for further evaluation.
+- The integrated release contains browser-ready chapter builds. Editable development sources and art assets are maintained separately.
+- The final online deployment must be verified after merging the release branch.
+- Complete asset attribution and formal Scrum role confirmation remain subject to team review.
+
+---
+
+<div align="center">
+
+**THE NEXT STOP — THE OPEN WILD**
+
+There is more than one way forward.
+
+SD5913 · Team Popping Minions · 2026
+
+</div>
