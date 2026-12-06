@@ -8,7 +8,7 @@ const status = document.querySelector('#status');
 const start = document.querySelector('#start');
 const reset = document.querySelector('#reset');
 const world = createScene(document.querySelector('#game'));
-const actions = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'toggle', Escape: 'toggle', KeyE: 'interact' };
+const actions = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'toggle', Escape: 'toggle', KeyE: 'interact', KeyS: 'duck', ArrowDown: 'duck' };
 for (const [id, action] of [['interact','interact'],['start','toggle'],['reset','reset'],['left','left'],['right','right']]) {
   document.getElementById(id).addEventListener('click', () => dispatch(action));
 }

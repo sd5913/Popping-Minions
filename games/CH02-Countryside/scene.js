@@ -160,7 +160,7 @@ export function createScene(container) {
 
   scene.add(createWildflowers());
   scene.add(createFieldFences());
-  scene.add(createObstacles(110,1.7));
+  const encounters=createObstacles(110,1.7);scene.add(encounters);
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
@@ -366,6 +366,12 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
+      encounters.children.forEach(node=>{
+        const spec=node.userData.spec;if(!spec)return;
+        if(spec.kind==='sheep' && state.hit.has(spec.id))node.position.x=spec.lane*1.7+(2.4-state.waitTime)*2.8;
+        else if(spec.kind==='sheep')node.position.x=spec.lane*1.7;
+        if(spec.kind==='rider')node.position.z=14-spec.progress/100*110-(state.elapsed||0)*.35;
+      });
       splash.visible=state.slowTime>0 && state.feedback?.includes('水花');
       splash.position.y=state.slowTime>0?Math.sin(state.slowTime*4)*.04:0;
       handlebars.visible=state.vehicle==='bicycle';
@@ -374,7 +380,7 @@ export function createScene(container) {
       const waterDelta=Math.min(waterClock.getDelta(),.05);
       if(state.running)waterTime.value+=waterDelta;
       if(state.distance===0 && !state.running)waterTime.value=0;
-      camera.position.set(state.x, 1.91+(state.slowTime>0?Math.sin(state.slowTime*34)*.018:0), 14 - state.distance);
+      camera.position.set(state.x, 1.91-(state.duckTime>0?.42:0)+(state.slowTime>0?Math.sin(state.slowTime*34)*.018:0), 14 - state.distance);
       camera.lookAt(state.x, 1.8685, 4 - state.distance);
       sky.position.copy(camera.position);
     },
