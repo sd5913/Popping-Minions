@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "games/open-wild/**"
+      - "games/CH04-River/**"
       - ".github/workflows/open-wild-pages.yml"
   workflow_dispatch:
 
@@ -35,6 +36,26 @@ jobs:
           echo "$BUILD_SHA256  open-wild.zip" | sha256sum --check
           unzip -q open-wild.zip -d open-wild-pages
           test -f open-wild-pages/index.html
+      - name: Set up Node.js for CH04 River
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.14.0'
+
+      - name: Build CH04 River standalone
+        working-directory: games/CH04-River
+        run: |
+          npm ci
+          npm run build
+          test -f dist/index.html
+
+      - name: Add CH04 River to Pages site
+        run: |
+          test ! -e open-wild-pages/ch04-river
+          mkdir -p open-wild-pages/ch04-river
+          cp -R games/CH04-River/dist/. open-wild-pages/ch04-river/
+          test -f open-wild-pages/ch04-river/index.html
+          test -f open-wild-pages/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: open-wild-pages
