@@ -1,3 +1,4 @@
+import { createHandlebars } from './handlebars.js';
 import { createFieldFences } from './fences.js';
 import { createHillVillage } from './village.js';
 import { createWildflowers } from './flowers.js';
@@ -15,15 +16,7 @@ export function createScene(container) {
   scene.fog = new THREE.Fog(0xd1d5bd, 100, 300);
   const camera = new THREE.PerspectiveCamera(44.5, 1, 0.1, 950);
   scene.add(camera);
-  const handlebars=new THREE.Group();
-  const barMaterial=new THREE.MeshStandardMaterial({color:0x655d4c,roughness:.8});
-  const gripMaterial=new THREE.MeshStandardMaterial({color:0x493c2f,roughness:1});
-  for(const [x,width,material] of [[0,.64,barMaterial],[-.38,.18,gripMaterial],[.38,.18,gripMaterial]]){
-    const bar=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,width,8),material);
-    bar.rotation.z=Math.PI/2;bar.position.set(x,-.38,-.65);handlebars.add(bar);
-  }
-  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.36,8),barMaterial);
-  stem.position.set(0,-.54,-.69);stem.rotation.x=-.25;handlebars.add(stem);
+  const handlebars=createHandlebars();
   camera.add(handlebars);handlebars.visible=false;
   const bikePickup=new THREE.Group();
   bikePickup.position.set(1.7,0,.8);
@@ -167,6 +160,9 @@ export function createScene(container) {
     const horizontalFov = 84 * Math.PI / 180;
     camera.fov = Math.max(44.5, 2 * Math.atan(Math.tan(horizontalFov / 2) / camera.aspect) * 180 / Math.PI);
     camera.updateProjectionMatrix();
+    const halfHeight=.8*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    handlebars.position.set(0,-halfHeight*.72,-.8);
+    handlebars.scale.setScalar(Math.min(1.3,Math.max(.45,halfHeight*camera.aspect*1.25)));
   }
   window.addEventListener('resize', resize); resize();
   return {
