@@ -13,8 +13,8 @@ SD5913 · Creative Programming · Group Project 2026
 **Team Popping Minions**
 
 [![Play Game](https://img.shields.io/badge/PLAY-GAME-527D62?style=for-the-badge)](https://sd5913.github.io/Popping-Minions/)
-[![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#run-locally)
-[![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#gameplay-and-interaction)
+[![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#07-run-locally)
+[![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#04-gameplay-and-interaction)
 
 *Failure is not the end.*
 
@@ -38,7 +38,7 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 
 This is the designated deployment URL for the final integrated browser build.
 
-The updated version will become available after the final release pull request is merged and GitHub Pages deployment succeeds.
+The final integrated browser build is now deployed on GitHub Pages.
 
 For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
 
@@ -164,6 +164,7 @@ Development evidence and project management records are available below.
 | --- | --- |
 | Game concept | [GAME_CONCEPT.md](docs/GAME_CONCEPT.md) |
 | Level design | [LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md) |
+| GitHub Project Board | [Popping Minions — Project Board](https://github.com/orgs/sd5913/projects/34) |
 | Development progress | [PROGRESS.md](docs/PROGRESS.md) |
 | Product backlog | [Product Backlog](scrum/product-backlog.md) |
 | Team roles | [Roles and Contributions](scrum/roles.md) |
