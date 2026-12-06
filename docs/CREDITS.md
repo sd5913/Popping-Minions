@@ -1,39 +1,56 @@
 # Team Contributions and Credits
 
-**Project:** The Next Stop  
+**Project:** The Next Stop — The Open Wild<br>
 **Team:** Popping Minions  
 **Course:** SD5913 — Group Project 2026
 
 ## 1. Team Responsibilities
 
-### Yichen Huang (Vivien) — Team Lead, Programming & Visual Development
+### Yichen Huang (Vivien) — Project Lead, Game Designer & Developer
 
-- Project coordination and development planning.
-- Implementation and local testing of the initial interactive game prototype using HTML5 Canvas and JavaScript.
-- GitHub repository management, development documentation, and CI workflow setup.
-- AI-assisted visual concept development based on the game's narrative and environments.
+- Project planning, team coordination and progress management.
+- Narrative design, storytelling and level planning.
+- Core gameplay mechanics and interaction design.
+- Technical guidance and collaborative game development.
+- Motion-based interaction development.
+- Initial playable prototype development using HTML5 Canvas and JavaScript.
+- Chapter 04 visual design, 3D environment and game development.
+- AI-assisted visual concept development.
+- Final game integration, testing and public deployment.
+- GitHub repository management, CI workflows and project documentation.
 
-### Xie Yilin (Shally) — Narrative & Level Design
+### Xie Yilin (Shally) — Narrative & Level Designer
 
-- Development of the main storyline and narrative structure.
-- Detailed writing of game chapters, character interactions, and narrative events.
-- Development of level-specific story content and narrative progression.
+- Main storyline development and narrative structure.
+- Chapter writing, character interactions and narrative events.
+- Level planning and narrative progression.
+- Chapter 02 environmental design and 3D asset development.
+- Chapter music and audio integration.
 
-### Yan Yan (Amy) — Visual Concept Development
+### Yan Yan (Amy) — Narrative, Game & Interaction Developer
 
-- AI-assisted visual exploration and environment concept creation.
-- Development of visual directions based on the established storyline and level descriptions.
+- Narrative design and storytelling.
+- Prologue and epilogue design and development.
+- Visual concept and environment design.
+- Core gameplay development and modular Vite runner implementation.
+- MediaPipe hand tracking and motion-based interaction development.
+- Chapter 03 visual design and game development.
 
-### Duan Xiaoying (Ember) — Visual Concept Development
+### Duan Xiaoying (Ember) — Visual Designer & Game Developer
 
-- AI-assisted visual exploration and environment concept creation.
-- Development of visual directions based on the established storyline and level descriptions.
+- Visual concept and environment design.
+- Chapter 01 environmental design and 3D modelling.
+- Chapter 01 visual asset and gameplay development.
+- Project merging and game integration.
+- Final release peer review.
 
 ### Collaborative Contributions
 
-All team members participated in discussing and defining the overall game concept, core gameplay mechanics, and interactive design direction.
+All team members participated in discussing and defining the overall game concept, core gameplay mechanics and interactive design direction.
 
 The team jointly developed the central design principle: **"Failure is not the end."**
+
+The responsibilities above document individual and collaborative contributions. They do not imply exclusive ownership of shared work.
 
 ## 2. AI-Assisted Creative and Technical Development
 
@@ -53,10 +70,14 @@ AI assistance supports the team's creative and technical process. Team members r
 **Current development technologies:**
 - HTML5 Canvas
 - JavaScript
-- CSS
+- HTML and CSS
+- Three.js
+- Vite
+- MediaPipe
+- Blender
 - GitHub and GitHub Actions
 
-Visual concept artwork is currently under development.
+Visual artwork and chapter assets have been integrated into the final browser-ready release.
 
 Credits for specific visual assets, sound effects, music, external libraries, and their applicable usage rights will be added as these materials are integrated into the game.
 
