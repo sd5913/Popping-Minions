@@ -25,6 +25,15 @@ export function createScene(container) {
   const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.36,8),barMaterial);
   stem.position.set(0,-.54,-.69);stem.rotation.x=-.25;handlebars.add(stem);
   camera.add(handlebars);handlebars.visible=false;
+  const bikePickup=new THREE.Group();
+  bikePickup.position.set(1.7,0,.8);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.38,.035,8,32),new THREE.MeshBasicMaterial({color:0xe5bb63}));
+  ring.position.y=.8;bikePickup.add(ring);
+  const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
+  const ctx=signCanvas.getContext('2d');ctx.fillStyle='#fff0c9';ctx.fillRect(0,0,512,128);ctx.fillStyle='#57472f';ctx.font='bold 32px sans-serif';ctx.textAlign='center';ctx.fillText('自行车 · 右路按 E 获取',256,76);
+  const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(signCanvas),depthTest:true}));
+  sign.position.y=1.55;sign.scale.set(2.4,.6,1);bikePickup.add(sign);scene.add(bikePickup);
+
 
   scene.add(new THREE.HemisphereLight(0xffefd0, 0x78815d, 2));
   const sun = new THREE.DirectionalLight(0xffdb9b, 2.1);
@@ -353,6 +362,7 @@ export function createScene(container) {
     },
     update(state) {
       handlebars.visible=state.vehicle==='bicycle';
+      bikePickup.visible=state.vehicle==='walk' && !state.waitingForBike && state.distance<=17.6;
       handlebars.rotation.z=(state.lane*1.7-state.x)*-.035;
       const waterDelta=Math.min(waterClock.getDelta(),.05);
       if(state.running)waterTime.value+=waterDelta;
