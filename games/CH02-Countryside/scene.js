@@ -14,6 +14,18 @@ export function createScene(container) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xd1d5bd, 100, 300);
   const camera = new THREE.PerspectiveCamera(44.5, 1, 0.1, 950);
+  scene.add(camera);
+  const handlebars=new THREE.Group();
+  const barMaterial=new THREE.MeshStandardMaterial({color:0x655d4c,roughness:.8});
+  const gripMaterial=new THREE.MeshStandardMaterial({color:0x493c2f,roughness:1});
+  for(const [x,width,material] of [[0,.64,barMaterial],[-.38,.18,gripMaterial],[.38,.18,gripMaterial]]){
+    const bar=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,width,8),material);
+    bar.rotation.z=Math.PI/2;bar.position.set(x,-.38,-.65);handlebars.add(bar);
+  }
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.36,8),barMaterial);
+  stem.position.set(0,-.54,-.69);stem.rotation.x=-.25;handlebars.add(stem);
+  camera.add(handlebars);handlebars.visible=false;
+
   scene.add(new THREE.HemisphereLight(0xffefd0, 0x78815d, 2));
   const sun = new THREE.DirectionalLight(0xffdb9b, 2.1);
   sun.position.set(-30, 40, 20);
@@ -340,6 +352,8 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
+      handlebars.visible=state.vehicle==='bicycle';
+      handlebars.rotation.z=(state.lane*1.7-state.x)*-.035;
       const waterDelta=Math.min(waterClock.getDelta(),.05);
       if(state.running)waterTime.value+=waterDelta;
       if(state.distance===0 && !state.running)waterTime.value=0;
