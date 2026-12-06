@@ -265,3 +265,60 @@ Further development will focus on improving the interaction quality and integrat
 The countryside scene contributor completed the current Blender modeling and UV-texturing iteration using Codex connected to Blender. This sync adds the editable scene, supplied texture archive, and two rendered views to [the scene asset folder](../art-assets/chapter-02-countryside/README.md).
 
 Completed work includes the countryside environment layout and textured visual treatment shown in the previews. Archive integrity was checked during the upload preparation. Opening the scene in Blender, checking texture links on another machine, runtime export, collision setup, and browser gameplay integration remain to be verified or implemented.
+
+---
+
+## 7 December 2026 — Final Integrated Build and Local Validation
+
+### Completed Work
+
+- Imported the latest integrated browser build into games/open-wild-final.
+- Integrated the illustrated prologue, chapter transitions and epilogue with playable Chapters 01, 03 and 04.
+- Preserved Chapter 02 as an illustrated narrative transition.
+- Included visual assets, music, environmental sounds, voice dialogue and chapter-specific interaction tutorials.
+- Preserved earlier prototypes, development sources and repository history.
+- Updated the root README with the final game overview, chapter artwork, controls, technical implementation and project documentation.
+- Updated the GitHub Pages workflow to deploy the final integrated browser build directly.
+
+### Local Testing and Validation
+
+The integrated game was served locally using Python HTTP Server and tested in a web browser.
+
+Observed results:
+
+- Prologue and narrative assets loaded successfully.
+- Chapter 01 loaded and progressed to the following narrative transition.
+- Chapter 03 loaded successfully, including its hand-tracking dependencies.
+- Chapter 04 loaded successfully, including environmental textures, audio and gesture tutorial assets.
+- The journey progressed to the epilogue.
+- The tester confirmed that the integrated game ran successfully.
+
+The HTTP server log recorded successful requests for the main game resources. A missing favicon.ico was observed but did not affect gameplay.
+
+### Technical Decisions
+
+- Maintain the final integrated browser build separately from earlier editable development versions.
+- Use static HTTPS hosting through GitHub Pages.
+- Preserve the existing development history and earlier playable builds.
+- Retain chapter-specific interaction systems within the shared narrative interface.
+
+### Known Limitations
+
+- Chapter 02 is not independently playable in this release.
+- Cross-browser compatibility and external user validation require further testing.
+- Complete asset attribution and formal Scrum role confirmation remain pending.
+- The final public deployment has not yet been verified.
+
+### AI Assistance
+
+ChatGPT assisted with repository organization, deployment configuration, README drafting and development documentation.
+
+The team member reviewed the integration and performed the local gameplay test.
+
+### Next Steps
+
+- Complete final repository checks.
+- Commit and push the integrated release.
+- Request peer review through a pull request.
+- Verify the public GitHub Pages deployment after merge.
+- Update the project management records using verified development evidence.

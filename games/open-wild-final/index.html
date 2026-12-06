@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Next Stop — The Open Wild</title>
+<link rel="stylesheet" href="style.css">
+<main id="stage" aria-label="The Next Stop — The Open Wild">
+<div id="art"></div><div id="shade"></div>
+<header><button id="title" aria-label="Journey navigation">THE NEXT STOP</button><span id="chapter"></span><button id="help">Controls</button></header>
+<div id="stickers" aria-hidden="true"></div><section id="panel" aria-live="polite"></section>
+<iframe id="slot" title="Chapter game" allow="camera; fullscreen" allowfullscreen hidden></iframe>
+<dialog id="manual"><h2>Controls</h2><p>Click a button or press <kbd>Space</kbd> to turn the page. Press <kbd>E</kbd> to touch the window or step onto the platform.</p><div class="actions"><button id="sound" aria-pressed="true">Sound on</button><button id="fullscreen">Toggle fullscreen</button></div><form method="dialog"><button>Back to the story</button></form></dialog>
+<dialog id="ticket"><h2>Exam admission ticket</h2><img src="art/props/01.png" alt="Illustrated exam admission ticket"><p>Doors close once the exam begins.</p><form method="dialog"><button>Put it away</button></form></dialog><dialog id="camera"><h2>Ready to enter the Wild?</h2><p>Allow camera access for chapters that support gesture controls, or continue with their built-in controls.</p><p id="camera-status" role="status"></p><div class="actions"><button id="enable">Enable camera</button><button id="skip-camera" class="secondary">Continue without camera</button></div></dialog>
+</main>
+<script src="chapters.js"></script><script src="game.js"></script>
+</html>
+
+
+
+

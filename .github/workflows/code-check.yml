@@ -72,3 +72,18 @@ jobs:
           name: open-wild-pr-build
           path: games/open-wild/dist
           if-no-files-found: error
+
+      - name: Verify Final Integrated Game
+        run: |
+          test -f games/open-wild-final/index.html
+          test -f games/open-wild-final/style.css
+          test -f games/open-wild-final/game.js
+          test -f games/open-wild-final/chapters.js
+          test -f games/open-wild-final/chapter-camera.js
+          test -f games/open-wild-final/chapters/ch01/index.html
+          test -f games/open-wild-final/chapters/ch03/index.html
+          test -f games/open-wild-final/chapters/ch04/index.html
+          node --check games/open-wild-final/game.js
+          node --check games/open-wild-final/chapters.js
+          node --check games/open-wild-final/chapter-camera.js
+          echo "Final integrated game checks passed."
