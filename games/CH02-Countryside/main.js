@@ -36,6 +36,7 @@ function frame(now) {
     if(state.vehicle==='walk' && progress<8)status.textContent+=' · 前往右路拾取标记（开场左侧车为布景）';
     if(state.waitingForBike)status.textContent='安全拾取区 · 按 E 或点击获取自行车，继续旅程';
     else if(state.vehicle==='walk' && progress>=8 && progress<=16)status.textContent+=' · 移至右路，按 E 骑车';
+    else if(state.feedback)status.textContent+=' · '+state.feedback;
     else if(state.stableTime>=8)status.textContent+=' · 已找到骑行节奏';
   }
   world.render();

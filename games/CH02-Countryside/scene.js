@@ -1,3 +1,4 @@
+import { createObstacles } from './obstacles.js';
 import { createHandlebars } from './handlebars.js';
 import { createFieldFences } from './fences.js';
 import { createHillVillage } from './village.js';
@@ -18,6 +19,13 @@ export function createScene(container) {
   scene.add(camera);
   const handlebars=createHandlebars();
   camera.add(handlebars);handlebars.visible=false;
+  const splash=new THREE.Group();camera.add(splash);
+  const splashMaterial=new THREE.MeshBasicMaterial({color:0xb8c9b5,transparent:true,opacity:.6});
+  for(let i=0;i<9;i++){
+    const drop=new THREE.Mesh(new THREE.SphereGeometry(.009+(i%3)*.003,6,4),splashMaterial);
+    drop.position.set(Math.sin(i*2.4)*.25,-.25+(i%3)*.04,-.6);drop.scale.y=1.6;splash.add(drop);
+  }
+
   const bikePickup=new THREE.Group();
   bikePickup.position.set(1.7,0,.8);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.38,.035,8,32),new THREE.MeshBasicMaterial({color:0xe5bb63}));
@@ -152,6 +160,7 @@ export function createScene(container) {
 
   scene.add(createWildflowers());
   scene.add(createFieldFences());
+  scene.add(createObstacles(110,1.7));
 
   function resize() {
     renderer.setSize(innerWidth, innerHeight);
@@ -357,13 +366,15 @@ export function createScene(container) {
       scene.add(gltf.scene);
     },
     update(state) {
+      splash.visible=state.slowTime>0 && state.feedback?.includes('水花');
+      splash.position.y=state.slowTime>0?Math.sin(state.slowTime*4)*.04:0;
       handlebars.visible=state.vehicle==='bicycle';
       bikePickup.visible=state.vehicle==='walk' && !state.waitingForBike && state.distance<=17.6;
       handlebars.rotation.z=(state.lane*1.7-state.x)*-.035;
       const waterDelta=Math.min(waterClock.getDelta(),.05);
       if(state.running)waterTime.value+=waterDelta;
       if(state.distance===0 && !state.running)waterTime.value=0;
-      camera.position.set(state.x, 1.91, 14 - state.distance);
+      camera.position.set(state.x, 1.91+(state.slowTime>0?Math.sin(state.slowTime*34)*.018:0), 14 - state.distance);
       camera.lookAt(state.x, 1.8685, 4 - state.distance);
       sky.position.copy(camera.position);
     },
