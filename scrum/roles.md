@@ -8,12 +8,12 @@
 
 ## Documented contributions
 
-| Team member | Work |
-| --- | --- |
-| Yichen Huang (Vivien) | Project coordination, initial Canvas runner, development documentation, Open Wild publication and the Chapter 04 Blender handoff. |
-| Xie Yilin (Shally) | Narrative, level design and Chapter 02 Blender scene handoff. |
-| Yan Yan (Amy) | Visual concept development, modular Vite runner and MediaPipe hand tracking. |
-| Duan Xiaoying (Ember) | Visual concept development and Chapter 01 Blender scene and renders. |
+| Team member | Role | Contributions |
+| --- | --- | --- |
+| Yichen Huang (Vivien) | Project Lead, Game Designer & Developer | Project planning, team coordination, narrative design, level planning, core gameplay design, technical guidance, motion-based interaction development, initial playable prototype, Chapter 04 visual design and game development, final game integration, testing, deployment, repository management and documentation. |
+| Xie Yilin (Shally) | Narrative & Level Designer | Main storyline development, narrative structure, chapter writing, level planning, Chapter 02 environmental design and 3D asset development, chapter music and audio integration. |
+| Yan Yan (Amy) | Narrative, Game & Interaction Developer | Narrative design, prologue and epilogue storytelling, design and development, visual concept development, core gameplay development, modular Vite runner, MediaPipe hand tracking, motion-based interaction and Chapter 03 design and development. |
+| Duan Xiaoying (Ember) | Visual Designer & Game Developer | Visual concept development, Chapter 01 environmental design, 3D modelling, visual assets, Chapter 01 gameplay development, project merging, game integration and final release peer review. |
 
 Sources include the [team credits](../docs/CREDITS.md), [runner PR #6](https://github.com/sd5913/Popping-Minions/pull/6), [hand-tracking PR #7](https://github.com/sd5913/Popping-Minions/pull/7), and [art handoffs](../art-assets/).
 

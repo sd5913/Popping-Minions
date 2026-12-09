@@ -13,8 +13,8 @@ SD5913 · Creative Programming · Group Project 2026
 **Team Popping Minions**
 
 [![Play Game](https://img.shields.io/badge/PLAY-GAME-527D62?style=for-the-badge)](https://sd5913.github.io/Popping-Minions/)
-[![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#run-locally)
-[![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#gameplay-and-interaction)
+[![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#07-run-locally)
+[![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#04-gameplay-and-interaction)
 
 *Failure is not the end.*
 
@@ -38,7 +38,7 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 
 This is the designated deployment URL for the final integrated browser build.
 
-The updated version will become available after the final release pull request is merged and GitHub Pages deployment succeeds.
+The final integrated browser build is now deployed on GitHub Pages.
 
 For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
 
@@ -164,6 +164,7 @@ Development evidence and project management records are available below.
 | --- | --- |
 | Game concept | [GAME_CONCEPT.md](docs/GAME_CONCEPT.md) |
 | Level design | [LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md) |
+| GitHub Project Board | [Popping Minions — Project Board](https://github.com/orgs/sd5913/projects/34) |
 | Development progress | [PROGRESS.md](docs/PROGRESS.md) |
 | Product backlog | [Product Backlog](scrum/product-backlog.md) |
 | Team roles | [Roles and Contributions](scrum/roles.md) |
@@ -174,16 +175,14 @@ Development evidence and project management records are available below.
 
 ## 10. Team Contributions
 
-The following contributions are documented in the existing repository records.
+| Team member | Role | Contributions |
+| --- | --- | --- |
+| Yichen Huang (Vivien) | Project Lead, Game Designer & Developer | Project planning, team coordination, narrative design, level planning, core gameplay design, technical guidance, motion-based interaction development, initial playable prototype, Chapter 04 visual design and game development, final game integration, testing, deployment, repository management and documentation. |
+| Xie Yilin (Shally) | Narrative & Level Designer | Main storyline development, narrative structure, chapter writing, level planning, Chapter 02 environmental design and 3D asset development, chapter music and audio integration. |
+| Yan Yan (Amy) | Narrative, Game & Interaction Developer | Narrative design, prologue and epilogue storytelling, design and development, visual concept development, core gameplay development, modular Vite runner, MediaPipe hand tracking, motion-based interaction and Chapter 03 design and development. |
+| Duan Xiaoying (Ember) | Visual Designer & Game Developer | Visual concept development, Chapter 01 environmental design, 3D modelling, visual assets, Chapter 01 gameplay development, project merging, game integration and final release peer review. |
 
-| Team Member | Documented Contributions |
-| --- | --- |
-| Yichen Huang (Vivien) | Project coordination, initial Canvas prototype, programming, development documentation, repository management, Chapter 04 visual development and final build integration. |
-| Xie Yilin (Shally) | Narrative development, level design, chapter writing and Chapter 02 Blender scene development. |
-| Yan Yan (Amy) | Visual concept development, modular Vite runner and MediaPipe hand-tracking development. |
-| Duan Xiaoying (Ember) | Visual concept development and Chapter 01 environment art and Blender scene development. |
-
-See [Team Contributions and Credits](docs/CREDITS.md) and [Scrum Roles](scrum/roles.md) for additional details.
+For detailed contributions and credits, see [Team Contributions and Credits](docs/CREDITS.md) and [Scrum Roles](scrum/roles.md).
 
 ## 11. Credits and AI Disclosure
 
@@ -210,7 +209,7 @@ Earlier development versions are preserved as part of the project's iterative de
 - Camera-based interaction depends on browser compatibility, permissions and tracking conditions.
 - Cross-browser testing and external user validation remain areas for further evaluation.
 - The integrated release contains browser-ready chapter builds. Editable development sources and art assets are maintained separately.
-- The final online deployment must be verified after merging the release branch.
+- The final integrated release was merged through PR #22 and successfully deployed to GitHub Pages on 7 December 2026. Initial online playback was verified; broader browser compatibility and performance testing remain pending.
 - Complete asset attribution and formal Scrum role confirmation remain subject to team review.
 
 ---
