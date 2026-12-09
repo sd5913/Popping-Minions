@@ -47,7 +47,7 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 | 1 illustrated chapter transition | CH02 in the final integrated release |
 | 4 team members | Collaborative design and development |
 | 3 formative playtest rounds | 23 cumulative participant-sessions across development versions |
-| 25 visual evidence images | Art direction, technical exploration, motion testing and AI-assisted audio production |
+| 26 visual evidence images | Art direction, technical exploration, motion testing and AI-assisted audio production |
 
 The participant-session total is cumulative and does not
 represent 23 verified unique participants.
@@ -136,7 +136,7 @@ Recurring visual elements include the protagonist's orange-red backpack, pathway
 
 <img src="games/open-wild-final/art/backgrounds/CH03_to_CH04.png" width="100%" alt="Illustrated chapter transition">
 
-### Chapter Art Direction — Week 10
+### Chapter Art Direction
 
 The following images document the visual directions established
 during development. They are concept and development references,
@@ -155,7 +155,7 @@ not screenshots of the final integrated runtime.
 </tr>
 <tr>
 <td width="50%">
-<img src="docs/evidence/week10-art-direction/18-ch03-art-direction.webp" width="100%" alt="CH03 art direction">
+<img src="docs/evidence/ch03-concept/26-ch03-art-direction.webp" width="100%" alt="CH03 art direction">
 <strong>CH03 — After the Fall</strong>
 </td>
 <td width="50%">
@@ -166,7 +166,7 @@ not screenshots of the final integrated runtime.
 </table>
 
 See [Visual Development Evidence](docs/VISUAL_EVIDENCE.md)
-for the complete archive of 25 development images.
+for the complete archive of 26 development images.
 
 ## 06. Technical Implementation
 
@@ -271,7 +271,7 @@ These percentages are assessment weights, not awarded grades.
 | [Development Progress](docs/PROGRESS.md) | Weekly development outcomes, blockers and adaptations |
 | [Decision Log](docs/DECISION_LOG.md) | Tutor feedback, technical exploration and design decisions |
 | [Playtesting](docs/PLAYTESTING.md) | Three formative playtest rounds and resulting iterations |
-| [Visual Evidence](docs/VISUAL_EVIDENCE.md) | 25 images documenting the development process |
+| [Visual Evidence](docs/VISUAL_EVIDENCE.md) | 26 images documenting the development process |
 | [Source Code](docs/SOURCE_CODE.md) | Editable source locations, architecture and build instructions |
 | [Art Asset Index](art-assets/README.md) | Editable Blender scene handoff locations |
 | [Deployment](docs/DEPLOYMENT.md) | Browser delivery and deployment records |

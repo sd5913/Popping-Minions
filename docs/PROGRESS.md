@@ -1236,3 +1236,39 @@ chapter prototypes from the final integrated release.
 
 The actual submission, deployment, and documentation
 dates have been preserved.
+
+---
+
+## Supplementary CH03 Visual Development Evidence
+
+### Visual Concept and 3D Environment Development
+
+The following image preserves the earlier CH03
+Blender environment development evidence.
+
+![CH03 Blender environment development](evidence/week10-art-direction/18-ch03-art-direction.webp)
+
+*CH03 — After the Fall: Blender scene development.*
+
+The scene explores architectural ruins, monumental
+stairs, a large suspended clock and a central portal.
+These elements establish the chapter's atmosphere
+and spatial composition.
+
+The supplementary concept illustration presents
+the intended visual direction more clearly.
+
+![CH03 visual concept](evidence/ch03-concept/26-ch03-art-direction.webp)
+
+Together, these images illustrate the relationship
+between visual direction and 3D environment
+development. They do not establish an exact
+source-to-build correspondence or a verified
+chronological sequence.
+
+See [Visual Evidence](VISUAL_EVIDENCE.md) for the
+complete archive.
+
+This supplementary record was added retrospectively
+on 9 December 2026. The exact creation date of the
+newly supplied concept illustration is unverified.

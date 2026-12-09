@@ -516,7 +516,7 @@ The project includes a retrospective visual evidence archive:
 
 [Visual Development Evidence](VISUAL_EVIDENCE.md)
 
-The archive contains 25 images covering:
+The archive contains 26 images covering:
 
 - Week 10 chapter art direction.
 - Week 11 development and scene integration.
@@ -566,3 +566,17 @@ It does not replace an asset-by-asset rights review.
 
 Further updates should distinguish verified information
 from retrospective team reports and unresolved questions.
+
+### Supplementary CH03 Concept Illustration
+
+The visual evidence archive includes an additional
+CH03 concept illustration supplied for the README
+art direction gallery on 9 December 2026.
+
+The original Blender development screenshot is
+retained separately as historical development
+evidence.
+
+The concept illustration's original creation date,
+production method and asset-specific provenance
+require confirmation.

@@ -14,7 +14,7 @@ See [development progress](PROGRESS.md), [decision log](DECISION_LOG.md), [playt
 
 Surreal academic objects, a warm sunrise and a repeated answer-sheet path establish the visual direction.
 
-### Figure 18 — Week 10 CH03 art direction
+### Figure 18 — CH03 Blender Environment Development
 
 ![Week 10 CH03 art direction](evidence/week10-art-direction/18-ch03-art-direction.webp)
 
@@ -240,3 +240,33 @@ See also:
 - [Design Decisions and Tutor Feedback](DECISION_LOG.md)
 - [Source Code and Technical Delivery](SOURCE_CODE.md)
 - [Playtesting and Design Iteration](PLAYTESTING.md)
+
+---
+
+## CH03 — Supplementary Visual Concept
+
+### Figure 26 — After the Fall: Concept Illustration
+
+![CH03 visual concept](evidence/ch03-concept/26-ch03-art-direction.webp)
+
+The illustration communicates the visual direction
+of Chapter 03 through ruined architecture,
+floating papers, a monumental clock, warm
+cinematic lighting and a luminous portal.
+
+It is used in the README chapter art direction
+gallery to provide a more consistent presentation
+of the four chapter concepts.
+
+The earlier Blender development image remains
+preserved as Figure 18 and is also referenced in
+[PROGRESS.md](PROGRESS.md).
+
+**Evidence classification:** Supplementary visual
+concept illustration, not a screenshot of the
+final integrated gameplay.
+
+**Archive date:** 9 December 2026.
+
+The original creation date, production method and
+asset-specific provenance require confirmation.
