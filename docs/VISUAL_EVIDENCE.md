@@ -139,3 +139,104 @@ The sound-effects interface documents a tool used in audio exploration. Final fi
 ## Evidence limitations
 
 Images are retained as supplied, including camera previews. Confirm permission from any identifiable people before public publication. No image alone establishes a complete playthrough, a formal user study result, asset licensing, or a reproducible final build. The archive was compiled after the submission deadline and does not change the historical delivery date.
+---
+
+## CH04 — From Blender Modelling to Hybrid 2D/3D Gameplay
+
+This supplementary visual record documents the evolution of
+Chapter 04 across Weeks 11–13.
+
+The screenshots were consolidated retrospectively on
+9 December 2026. They illustrate the development approaches
+and visible outcomes rather than controlled performance tests.
+
+### Figure 21 — Week 11: Original Blender Scene Modelling
+
+![Original Blender scene](evidence/ch04-iteration/21-week11-ch04-blender-modelling.webp)
+
+The original environment was developed in Blender using
+an ink-inspired landscape, layered mountains, traditional
+architecture, hanging scrolls, vegetation and a wooden boat.
+
+The initial approach prioritised a spatially immersive
+environment with detailed artistic composition.
+
+### Figure 22 — Week 12: Scene Import and Rendering Issues
+
+![Scene import issues](evidence/ch04-iteration/22-week12-ch04-import-issues.webp)
+
+During browser integration, the imported environment did
+not consistently reproduce the intended Blender appearance.
+
+The screenshot illustrates visible rendering discrepancies
+while gameplay elements, obstacle warnings and river
+navigation were being developed.
+
+The team explored material conversion, lighting,
+transparency, texture baking and scene optimisation.
+
+The exact causes of every visible rendering issue were
+not independently isolated.
+
+### Figure 23 — Week 12: Experimental Three.js Reconstruction
+
+![Three.js reconstruction](evidence/ch04-iteration/23-week12-ch04-threejs-reconstruction.webp)
+
+An alternative implementation reconstructed the river
+environment using simplified Three.js geometry.
+
+This approach supported continued experimentation with
+boats, obstacles, navigation and NPC dialogue while
+reducing reliance on the original Blender scene.
+
+However, the simplified visual presentation did not
+fully satisfy the intended artistic direction.
+
+### Figure 24 — Week 13: Refined Environment and NPC Interaction
+
+![Refined NPC interaction](evidence/ch04-iteration/24-week13-ch04-npc-interaction.webp)
+
+The revised environment combined spatial scene construction
+with stylised visual assets.
+
+The screenshot shows the Fox Traveler encounter, illustrated
+vegetation, mountain scenery, a paper boat and bilingual
+narrative dialogue.
+
+The visual direction was refined to support the chapter's
+themes of uncertainty, discovery and acceptance.
+
+### Figure 25 — Week 13: Refined Gameplay Environment
+
+![Refined gameplay environment](evidence/ch04-iteration/25-week13-ch04-gameplay-environment.webp)
+
+The revised river environment incorporates navigable space,
+rocks, floating obstacles, flowers, crystals and layered
+landscape elements.
+
+The hybrid approach balanced visual presentation,
+implementation feasibility and interactive requirements.
+
+The screenshot documents the refined Week 13 development
+version. Exact equivalence to the final deployed bundle
+has not been independently established.
+
+### Technical Reflection
+
+| Development stage | Approach | Outcome |
+| --- | --- | --- |
+| Week 11 | Detailed Blender scene modelling | Established the original artistic direction |
+| Week 12 | Blender-to-browser integration | Encountered rendering and material discrepancies |
+| Week 12 | Simplified Three.js reconstruction | Enabled continued gameplay experimentation |
+| Week 13 | Hybrid 2D/3D environment | Refined the visual and interactive experience |
+
+This sequence illustrates how technical constraints
+informed design decisions rather than being treated
+solely as implementation failures.
+
+See also:
+
+- [Development Progress](PROGRESS.md)
+- [Design Decisions and Tutor Feedback](DECISION_LOG.md)
+- [Source Code and Technical Delivery](SOURCE_CODE.md)
+- [Playtesting and Design Iteration](PLAYTESTING.md)

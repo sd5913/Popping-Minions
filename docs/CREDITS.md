@@ -516,7 +516,7 @@ The project includes a retrospective visual evidence archive:
 
 [Visual Development Evidence](VISUAL_EVIDENCE.md)
 
-The archive contains 20 images covering:
+The archive contains 25 images covering:
 
 - Week 10 chapter art direction.
 - Week 11 development and scene integration.
