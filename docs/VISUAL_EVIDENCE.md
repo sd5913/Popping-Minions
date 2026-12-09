@@ -14,7 +14,7 @@ See [development progress](PROGRESS.md), [decision log](DECISION_LOG.md), [playt
 
 Surreal academic objects, a warm sunrise and a repeated answer-sheet path establish the visual direction.
 
-### Figure 18 — Week 10 CH03 art direction
+### Figure 18 — CH03 Blender Environment Development
 
 ![Week 10 CH03 art direction](evidence/week10-art-direction/18-ch03-art-direction.webp)
 
@@ -40,11 +40,21 @@ A dreamlike river, soft light and a boat establish a calm visual direction; this
 
 An earlier browser scene shows academic-themed obstacles, narrative text, route progress and a camera framing prompt.
 
-### Figure 14 — Week 11 CH02 scene import
+### Figure 14 — CH02 Countryside Gameplay Prototype
 
-![Week 11 CH02 scene import](evidence/week11-development/14-ch02-scene-import.webp)
+![CH02 countryside gameplay prototype](evidence/week11-development/14-ch02-scene-import.webp)
 
-A local scene inspection page requests checks of entrance camera angle, house scale and ground height after model loading.
+This development screenshot documents the CH02 countryside gameplay prototype within the development environment.
+
+The scene combines a watercolor-inspired landscape with a spatial road environment, wooden pathways, bicycle assets and interactive gameplay controls.
+
+The interface shows the bicycle pickup option, movement instructions, pause and resume controls, and the option to return to the starting point.
+
+The image provides evidence of scene construction, interface implementation and ongoing interaction development. It does not independently verify that all displayed interactions were fully functional.
+
+**Evidence classification:** Development-stage gameplay prototype.
+
+**Archive update:** 9 December 2026. The original screenshot capture date remains unverified.
 
 ### Figure 15 — Week 11 CH01 visual development
 
@@ -240,3 +250,33 @@ See also:
 - [Design Decisions and Tutor Feedback](DECISION_LOG.md)
 - [Source Code and Technical Delivery](SOURCE_CODE.md)
 - [Playtesting and Design Iteration](PLAYTESTING.md)
+
+---
+
+## CH03 — Supplementary Visual Concept
+
+### Figure 26 — After the Fall: Concept Illustration
+
+![CH03 visual concept](evidence/ch03-concept/26-ch03-art-direction.webp)
+
+The illustration communicates the visual direction
+of Chapter 03 through ruined architecture,
+floating papers, a monumental clock, warm
+cinematic lighting and a luminous portal.
+
+It is used in the README chapter art direction
+gallery to provide a more consistent presentation
+of the four chapter concepts.
+
+The earlier Blender development image remains
+preserved as Figure 18 and is also referenced in
+[PROGRESS.md](PROGRESS.md).
+
+**Evidence classification:** Supplementary visual
+concept illustration, not a screenshot of the
+final integrated gameplay.
+
+**Archive date:** 9 December 2026.
+
+The original creation date, production method and
+asset-specific provenance require confirmation.
