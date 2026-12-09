@@ -580,3 +580,18 @@ evidence.
 The concept illustration's original creation date,
 production method and asset-specific provenance
 require confirmation.
+
+### CH02 Development Screenshot Refinement
+
+Figure 14 was updated on 9 December 2026 to present
+a more informative CH02 gameplay prototype screenshot.
+
+The replacement illustrates the countryside environment,
+bicycle pickup interface and gameplay controls within
+the development environment.
+
+The previous scene-import screenshot remains available
+in the repository's Git history.
+
+The replacement screenshot's original capture date
+remains unverified.

@@ -40,11 +40,21 @@ A dreamlike river, soft light and a boat establish a calm visual direction; this
 
 An earlier browser scene shows academic-themed obstacles, narrative text, route progress and a camera framing prompt.
 
-### Figure 14 — Week 11 CH02 scene import
+### Figure 14 — CH02 Countryside Gameplay Prototype
 
-![Week 11 CH02 scene import](evidence/week11-development/14-ch02-scene-import.webp)
+![CH02 countryside gameplay prototype](evidence/week11-development/14-ch02-scene-import.webp)
 
-A local scene inspection page requests checks of entrance camera angle, house scale and ground height after model loading.
+This development screenshot documents the CH02 countryside gameplay prototype within the development environment.
+
+The scene combines a watercolor-inspired landscape with a spatial road environment, wooden pathways, bicycle assets and interactive gameplay controls.
+
+The interface shows the bicycle pickup option, movement instructions, pause and resume controls, and the option to return to the starting point.
+
+The image provides evidence of scene construction, interface implementation and ongoing interaction development. It does not independently verify that all displayed interactions were fully functional.
+
+**Evidence classification:** Development-stage gameplay prototype.
+
+**Archive update:** 9 December 2026. The original screenshot capture date remains unverified.
 
 ### Figure 15 — Week 11 CH01 visual development
 
