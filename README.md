@@ -18,6 +18,12 @@ SD5913 · Creative Programming · Group Project 2026
 
 *Failure is not the end.*
 
+[Source Code](docs/SOURCE_CODE.md) ·
+[Project Board](https://github.com/orgs/sd5913/projects/34) ·
+[Playtesting](docs/PLAYTESTING.md) ·
+[Visual Evidence](docs/VISUAL_EVIDENCE.md) ·
+[Credits](docs/CREDITS.md)
+
 </div>
 
 ---
@@ -32,13 +38,33 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 
 > Important opportunities deserve our effort, but they do not define our entire lives.
 
+### Project at a Glance
+
+| Project scope | Development and evaluation |
+| --- | --- |
+| 6 narrative scenes | Prologue, four chapters and epilogue |
+| 3 playable chapters | CH01, CH03 and CH04 in the final integrated release |
+| 1 illustrated chapter transition | CH02 in the final integrated release |
+| 4 team members | Collaborative design and development |
+| 3 formative playtest rounds | 23 cumulative participant-sessions across development versions |
+| 25 visual evidence images | Art direction, technical exploration, motion testing and AI-assisted audio production |
+
+The participant-session total is cumulative and does not
+represent 23 verified unique participants.
+
 ## 02. Play the Game
 
 ### [Play on GitHub Pages](https://sd5913.github.io/Popping-Minions/)
 
-This is the designated deployment URL for the final integrated browser build.
+This is the designated deployment URL for the final integrated
+browser build, deployed on 7 December 2026 through
+[PR #22](https://github.com/sd5913/Popping-Minions/pull/22).
 
-The final integrated browser build is now deployed on GitHub Pages.
+The release includes three playable chapters, illustrated
+narrative transitions, a prologue and an epilogue.
+
+Chapter 02 has a separately developed interactive prototype
+but is presented as an illustrated transition in this release.
 
 For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
 
@@ -110,6 +136,38 @@ Recurring visual elements include the protagonist's orange-red backpack, pathway
 
 <img src="games/open-wild-final/art/backgrounds/CH03_to_CH04.png" width="100%" alt="Illustrated chapter transition">
 
+### Chapter Art Direction — Week 10
+
+The following images document the visual directions established
+during development. They are concept and development references,
+not screenshots of the final integrated runtime.
+
+<table>
+<tr>
+<td width="50%">
+<img src="docs/evidence/week10-art-direction/17-ch01-art-direction.webp" width="100%" alt="CH01 art direction">
+<strong>CH01 — Avenue of Right Answers</strong>
+</td>
+<td width="50%">
+<img src="docs/evidence/week10-art-direction/19-ch02-art-direction.webp" width="100%" alt="CH02 art direction">
+<strong>CH02 — Beyond the City</strong>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/evidence/week10-art-direction/18-ch03-art-direction.webp" width="100%" alt="CH03 art direction">
+<strong>CH03 — After the Fall</strong>
+</td>
+<td width="50%">
+<img src="docs/evidence/week10-art-direction/20-ch04-art-direction.webp" width="100%" alt="CH04 art direction">
+<strong>CH04 — The River Without a Course</strong>
+</td>
+</tr>
+</table>
+
+See [Visual Development Evidence](docs/VISUAL_EVIDENCE.md)
+for the complete archive of 25 development images.
+
 ## 06. Technical Implementation
 
 | Technology | Application |
@@ -124,6 +182,34 @@ Recurring visual elements include the protagonist's orange-red backpack, pathway
 | GitHub Pages | Public HTTPS game hosting |
 
 The final integrated build combines a shared narrative interface with independently built chapter modules.
+
+### Technical Development and Iteration
+
+The team explored several implementation approaches:
+
+- Early Canvas-based interaction prototypes.
+- Modular browser gameplay using Vite and MediaPipe.
+- Blender scene export and Three.js integration.
+- Material analysis, texture baking and scene optimisation.
+- Hybrid 2D and 3D environment construction.
+- Independently developed chapter modules connected through
+  a shared narrative interface.
+
+Technical choices were revised in response to scene conversion
+problems, motion tracking limitations, tutor feedback and
+formative playtesting.
+
+Detailed evidence:
+
+- [Source code and technical delivery](docs/SOURCE_CODE.md)
+- [Technical decisions and tutor feedback](docs/DECISION_LOG.md)
+- [Visual development and motion testing](docs/VISUAL_EVIDENCE.md)
+- [Editable art asset index](art-assets/README.md)
+- [Deployment documentation](docs/DEPLOYMENT.md)
+
+The source code index distinguishes editable development
+projects from the browser-ready integrated release and records
+remaining source-to-build verification limitations.
 
 ## 07. Run Locally
 
@@ -156,22 +242,101 @@ For Windows, the included Play.cmd launcher can also be used with Python 3 insta
 
 ## 09. Development Process and Project Management
 
-The project developed from an initial Canvas interaction prototype into a multi-chapter narrative experience.
+The project developed from an initial Canvas interaction
+prototype into a multi-chapter narrative experience.
 
-Development evidence and project management records are available below.
+Development involved iterative prototyping, technical
+exploration, tutor feedback, formative playtesting,
+scope adaptation and collaborative integration.
 
-| Document | Link |
+### Assessment Evidence Guide
+
+The following guide maps project documentation to the
+course assessment dimensions.
+
+| Assessment dimension | Weight | Supporting evidence |
+| --- | --- | --- |
+| Creative Idea | 25% | [Game concept](docs/GAME_CONCEPT.md), [Level design](docs/LEVEL_DESIGN.md), [Visual evidence](docs/VISUAL_EVIDENCE.md), [Design decisions](docs/DECISION_LOG.md) |
+| Code | 50% | [Source code index](docs/SOURCE_CODE.md), [Playtesting](docs/PLAYTESTING.md), [Technical decisions](docs/DECISION_LOG.md), [Deployment](docs/DEPLOYMENT.md), [Automated checks](https://github.com/sd5913/Popping-Minions/actions) |
+| Execution | 25% | [Project Board](https://github.com/orgs/sd5913/projects/34), [Development progress](docs/PROGRESS.md), [Sprint records](scrum/README.md), [Weekly sync](scrum/weekly-sync.md), [Product backlog](scrum/product-backlog.md), [Credits](docs/CREDITS.md) |
+
+These percentages are assessment weights, not awarded grades.
+
+### Development and Evaluation Records
+
+| Document | Contents |
 | --- | --- |
-| Game concept | [GAME_CONCEPT.md](docs/GAME_CONCEPT.md) |
-| Level design | [LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md) |
-| GitHub Project Board | [Popping Minions — Project Board](https://github.com/orgs/sd5913/projects/34) |
-| Development progress | [PROGRESS.md](docs/PROGRESS.md) |
-| Product backlog | [Product Backlog](scrum/product-backlog.md) |
-| Team roles | [Roles and Contributions](scrum/roles.md) |
-| Sprint records | [Scrum Documentation](scrum/) |
-| Weekly sync | [Weekly Sync](scrum/weekly-sync.md) |
-| Deployment | [DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| [Game Concept](docs/GAME_CONCEPT.md) | Original concept, audience and narrative direction |
+| [Level Design](docs/LEVEL_DESIGN.md) | Chapter planning and gameplay design |
+| [Development Progress](docs/PROGRESS.md) | Weekly development outcomes, blockers and adaptations |
+| [Decision Log](docs/DECISION_LOG.md) | Tutor feedback, technical exploration and design decisions |
+| [Playtesting](docs/PLAYTESTING.md) | Three formative playtest rounds and resulting iterations |
+| [Visual Evidence](docs/VISUAL_EVIDENCE.md) | 25 images documenting the development process |
+| [Source Code](docs/SOURCE_CODE.md) | Editable source locations, architecture and build instructions |
+| [Art Asset Index](art-assets/README.md) | Editable Blender scene handoff locations |
+| [Deployment](docs/DEPLOYMENT.md) | Browser delivery and deployment records |
+| [Credits and AI Disclosure](docs/CREDITS.md) | Team contributions, AI tools, dependencies and attribution limitations |
+
+### Project Management Records
+
+| Record | Contents |
+| --- | --- |
+| [GitHub Project Board](https://github.com/orgs/sd5913/projects/34) | Shared tasks, delivery dates, assignees and review status |
+| [Scrum Documentation](scrum/README.md) | Project management documentation index |
+| [Product Backlog](scrum/product-backlog.md) | Requirements, priorities and final acceptance reconciliation |
+| [Weekly Sync](scrum/weekly-sync.md) | Weekly goals, outcomes, blockers and action records |
+| [Sprint 1](scrum/sprint1.md) | Concept development and initial interaction prototype |
+| [Sprint 2](scrum/sprint2.md) | Technical exploration and formative evaluation |
+| [Sprint 3](scrum/sprint3.md) | Final refinement, integration and delivery retrospective |
+| [Team Roles](scrum/roles.md) | Individual contributions and team responsibilities |
+| [Contribution Workflow](CONTRIBUTING.md) | Repository collaboration practices |
+
+### Formative Playtesting and Iteration
+
+The team reports three rounds of formative playtesting
+during development.
+
+| Development period | Participant-sessions | Main evaluation focus |
+| --- | --- | --- |
+| Week 11 | 8 | Early interaction clarity, scene presentation and motion sensitivity |
+| Week 12 | 6 | Gameplay refinement, technical performance and gesture consistency |
+| Week 13 | 9 | Revised interaction mechanisms, narrative presentation and integrated experience |
+
+The reported findings informed changes to obstacle timing,
+interaction guidance, gesture tutorials, motion controls,
+chapter mechanics and narrative presentation.
+
+The results are retrospective formative observations,
+not controlled experimental measurements.
+
+Participants may have taken part in more than one round.
+The exact final deployed build has not been independently
+validated with an equivalent external playtest.
+
+See [Playtesting and Design Iteration](docs/PLAYTESTING.md)
+for detailed findings, design responses and limitations.
+
+### Delivery and Documentation Timeline
+
+| Date | Milestone |
+| --- | --- |
+| 29 October 2026 | Initial project direction and scope exploration |
+| 5 November 2026 | First working interaction prototype |
+| 12 November 2026 | Core gameplay and chapter development |
+| 19 November 2026 | Formative evaluation and technical exploration |
+| 26 November 2026 | Delivery candidate and continued refinement |
+| 3 December 2026 | Final teaching-week review and technical adaptation |
+| 6 December 2026 | Canvas repository URL submission and assignment deadline |
+| 7 December 2026 | Final integrated release merged and deployed |
+| 9 December 2026 | Retrospective documentation and evidence consolidation |
+
+The repository URL was submitted before the assignment deadline.
+The final integrated release was deployed after that deadline.
+
+The supplementary documentation consolidates earlier
+development activity, repository evidence, team recollections
+and available screenshots. It is not presented as
+contemporaneous documentation created during the original weeks.
 
 ## 10. Team Contributions
 
@@ -186,13 +351,37 @@ For detailed contributions and credits, see [Team Contributions and Credits](doc
 
 ## 11. Credits and AI Disclosure
 
-AI tools supported concept exploration, visual development, programming, debugging and documentation.
+The project combines team-directed creative work,
+AI-assisted production and third-party technical resources.
 
-Documented tools include ChatGPT, Codex, Jimeng AI and Doubao.
+| Production area | Reported tools and resources |
+| --- | --- |
+| Creative exploration and visual production | ChatGPT, Jimeng, Doubao and DeepSeek Harness |
+| Programming and technical implementation | ChatGPT, OpenAI Codex and TRAE |
+| Gameplay mechanism refinement | Claude |
+| Background music | Easel Studio and DeepSeek Harness |
+| Environmental and interaction audio | ElevenLabs and DeepSeek Harness |
+| Character voices | AI voice generation tools; exact providers require confirmation |
+| Editable 3D scenes | Blender |
+| Creative references | Behance and Pinterest |
 
-The team remains responsible for reviewing, adapting, integrating and testing the resulting materials.
+TRAE supported early game platform development during
+Weeks 11 and 12.
 
-See [Credits and AI Disclosure](docs/CREDITS.md) for the existing attribution records.
+The team directed the creative requirements, evaluated
+generated outputs, adapted materials, reviewed code,
+integrated chapter content and tested the resulting game.
+
+See [Credits and AI Assistance Disclosure](docs/CREDITS.md)
+for the detailed production record, software dependencies,
+individual contributions and outstanding attribution checks.
+
+See [Visual Development Evidence](docs/VISUAL_EVIDENCE.md)
+for documented examples of AI-assisted audio production
+and technical development.
+
+Individual third-party asset permissions, AI output usage
+terms and voice asset provenance remain subject to verification.
 
 ## 12. Earlier Versions
 
@@ -205,12 +394,49 @@ Earlier development versions are preserved as part of the project's iterative de
 
 ## 13. Known Limitations
 
-- Chapter 02 is presented as an illustrated transition rather than an independently playable chapter in the final integrated build.
-- Camera-based interaction depends on browser compatibility, permissions and tracking conditions.
-- Cross-browser testing and external user validation remain areas for further evaluation.
-- The integrated release contains browser-ready chapter builds. Editable development sources and art assets are maintained separately.
-- The final integrated release was merged through PR #22 and successfully deployed to GitHub Pages on 7 December 2026. Initial online playback was verified; broader browser compatibility and performance testing remain pending.
-- Complete asset attribution and formal Scrum role confirmation remain subject to team review.
+### Delivered Scope
+
+- CH01, CH03 and CH04 are playable chapters in the final
+  integrated browser release.
+- CH02 is presented as an illustrated narrative transition.
+  Its independently developed prototype is preserved in
+  historical source records.
+- The final integrated release was merged and deployed
+  on 7 December 2026, after the assignment deadline.
+
+### Technical and Evaluation Limitations
+
+- Camera-based interaction depends on browser compatibility,
+  permissions, lighting and tracking conditions.
+- Three rounds of formative playtesting were conducted
+  across development versions, according to team reports.
+- Broader cross-browser testing and independent external
+  validation of the exact final deployed build remain pending.
+- Initial online playback was verified, but opening background
+  loading was reported to be relatively slow.
+- Quantitative frame-rate, latency and gesture accuracy
+  benchmarks have not been established.
+- The integrated release contains browser-ready chapter builds.
+  Editable source projects and art assets are maintained separately.
+- Exact source-to-build traceability remains incomplete for
+  some final chapter bundles.
+
+### Documentation and Attribution Limitations
+
+- Weekly and sprint records include retrospective
+  consolidation completed on 9 December 2026.
+- Exact historical meeting attendance and formal Scrum role
+  confirmation remain subject to team verification.
+- Complete asset-level attribution and redistribution
+  permissions remain subject to further review.
+- Visual evidence supports the development process but does
+  not establish every test outcome or licensing permission.
+
+See the detailed [Playtesting](docs/PLAYTESTING.md),
+[Source Code](docs/SOURCE_CODE.md),
+[Decision Log](docs/DECISION_LOG.md) and
+[Credits](docs/CREDITS.md) records for the corresponding
+evidence and verification limitations.
 
 ---
 
