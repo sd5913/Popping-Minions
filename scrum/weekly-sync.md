@@ -1,5 +1,26 @@
 # Weekly sync and project evidence
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 These dated notes are drawn from project activity. Actual sync dates, participants and team decisions should be recorded when confirmed.
 
 | Date | Progress or blocker | Next check | Source |
@@ -658,3 +679,24 @@ public release are treated as different build scopes.
 The detailed feedback and design responses are
 available in the linked progress, decision, and
 playtesting documents.
+
+---
+
+## Supplementary Delivery Record — 10–11 December 2026
+
+The team supplied the updated public game link and
+four-chapter browser build.
+
+The project lead integrated the latest build and reported
+successful local acceptance testing.
+
+Next actions:
+
+- Complete repository documentation reconciliation.
+- Review automated checks.
+- Obtain peer review.
+- Verify the updated GitHub Pages deployment.
+- Preserve a downloadable browser build.
+
+This entry records a post-deadline delivery update.
+It does not establish that a formal meeting took place.

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="games/open-wild-final/art/backgrounds/Opening_Background.png" width="100%" alt="The Next Stop — The Open Wild">
+<img src="docs/evidence/release-cover/Opening_Background.png" width="100%" alt="The Next Stop — The Open Wild">
 
 # THE NEXT STOP — THE OPEN WILD
 
@@ -43,11 +43,11 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 | Project scope | Development and evaluation |
 | --- | --- |
 | 6 narrative scenes | Prologue, four chapters and epilogue |
-| 3 playable chapters | CH01, CH03 and CH04 in the final integrated release |
-| 1 illustrated chapter transition | CH02 in the final integrated release |
+| 4 playable chapters | CH01, CH02, CH03 and CH04 in the latest integrated build |
 | 4 team members | Collaborative design and development |
 | 3 formative playtest rounds | 23 cumulative participant-sessions across development versions |
 | 26 visual evidence images | Art direction, technical exploration, motion testing and AI-assisted audio production |
+| 12/12 manual acceptance checks | Latest four-chapter build, tested locally by the project lead |
 
 The participant-session total is cumulative and does not
 represent 23 verified unique participants.
@@ -56,15 +56,22 @@ represent 23 verified unique participants.
 
 ### [Play the Game — The Open Wild](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
 
-This is the designated deployment URL for the final integrated
-browser build, deployed on 7 December 2026 through
+The link above points to the updated public game published
+by the team on 10 December 2026.
+
+The latest integrated build includes four playable chapters,
+a prologue, an epilogue and illustrated narrative transitions.
+
+Chapter 02 — Someone Else's Pace is now integrated as a
+playable cycling chapter, completing the four-chapter journey.
+
+The earlier three-chapter release was merged and deployed
+on 7 December 2026 through
 [PR #22](https://github.com/sd5913/Popping-Minions/pull/22).
 
-The release includes three playable chapters, illustrated
-narrative transitions, a prologue and an epilogue.
-
-Chapter 02 has a separately developed interactive prototype
-but is presented as an illustrated transition in this release.
+The four-chapter build was supplied on 10 December and
+passed 12 manual acceptance checks locally on 11 December
+2026 (Hong Kong time). This is a post-deadline update.
 
 For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
 
@@ -86,8 +93,8 @@ Explore a world shaped by expectations, examinations and the pursuit of correct 
 <tr>
 <td width="50%">
 <img src="games/open-wild-final/art/transitions/ch02.png" width="100%" alt="Chapter 02">
-<h3>CH02 — Beyond the City</h3>
-Discover the idea that everyone moves at their own pace. Presented as an illustrated narrative transition in this release.
+<h3>CH02 — Someone Else's Pace</h3>
+Cycle through a watercolour-inspired countryside, encounter other travellers and discover that everyone moves at their own pace.
 </td>
 <td width="50%">
 <img src="games/open-wild-final/art/transitions/ch03.png" width="100%" alt="Chapter 03">
@@ -150,7 +157,7 @@ not screenshots of the final integrated runtime.
 </td>
 <td width="50%">
 <img src="docs/evidence/week10-art-direction/19-ch02-art-direction.webp" width="100%" alt="CH02 art direction">
-<strong>CH02 — Beyond the City</strong>
+<strong>CH02 — Someone Else's Pace</strong>
 </td>
 </tr>
 <tr>
@@ -270,7 +277,7 @@ These percentages are assessment weights, not awarded grades.
 | [Level Design](docs/LEVEL_DESIGN.md) | Chapter planning and gameplay design |
 | [Development Progress](docs/PROGRESS.md) | Weekly development outcomes, blockers and adaptations |
 | [Decision Log](docs/DECISION_LOG.md) | Tutor feedback, technical exploration and design decisions |
-| [Playtesting](docs/PLAYTESTING.md) | Three formative playtest rounds and resulting iterations |
+| [Playtesting](docs/PLAYTESTING.md) | Three formative playtest rounds, design iterations and latest build acceptance testing |
 | [Visual Evidence](docs/VISUAL_EVIDENCE.md) | 26 images documenting the development process |
 | [Source Code](docs/SOURCE_CODE.md) | Editable source locations, architecture and build instructions |
 | [Art Asset Index](art-assets/README.md) | Editable Blender scene handoff locations |
@@ -327,8 +334,10 @@ for detailed findings, design responses and limitations.
 | 26 November 2026 | Delivery candidate and continued refinement |
 | 3 December 2026 | Final teaching-week review and technical adaptation |
 | 6 December 2026 | Canvas repository URL submission and assignment deadline |
-| 7 December 2026 | Final integrated release merged and deployed |
+| 7 December 2026 | Earlier three-chapter integrated release merged and deployed |
 | 9 December 2026 | Retrospective documentation and evidence consolidation |
+| 10 December 2026 | Updated public game link and four-chapter build supplied by the team |
+| 11 December 2026 | Four-chapter build imported locally and 12 manual acceptance checks passed |
 
 The repository URL was submitted before the assignment deadline.
 The final integrated release was deployed after that deadline.
@@ -396,13 +405,15 @@ Earlier development versions are preserved as part of the project's iterative de
 
 ### Delivered Scope
 
-- CH01, CH03 and CH04 are playable chapters in the final
-  integrated browser release.
-- CH02 is presented as an illustrated narrative transition.
-  Its independently developed prototype is preserved in
-  historical source records.
-- The final integrated release was merged and deployed
-  on 7 December 2026, after the assignment deadline.
+- All four chapters are playable in the latest integrated
+  browser build.
+- Chapter 02 — Someone Else's Pace is integrated into the
+  complete narrative journey.
+- The earlier three-chapter release was merged and deployed
+  on 7 December 2026.
+- The four-chapter build was supplied on 10 December and
+  tested locally on 11 December 2026.
+- Both updates occurred after the assignment deadline.
 
 ### Technical and Evaluation Limitations
 
@@ -412,8 +423,12 @@ Earlier development versions are preserved as part of the project's iterative de
   across development versions, according to team reports.
 - Broader cross-browser testing and independent external
   validation of the exact final deployed build remain pending.
-- Initial online playback was verified, but opening background
-  loading was reported to be relatively slow.
+- Opening background loading was reported to be relatively
+  slow in the earlier release.
+- The latest four-chapter build passed 12 local manual
+  acceptance checks, with positive overall feedback from
+  the project lead. This is not a quantitative performance
+  benchmark or an independent external playtest.
 - Quantitative frame-rate, latency and gesture accuracy
   benchmarks have not been established.
 - The integrated release contains browser-ready chapter builds.

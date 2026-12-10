@@ -1,5 +1,26 @@
 # Visual Development Evidence
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 The Next Stop — The Open Wild
 
 Compiled retrospectively on 9 December 2026 from team-supplied development images. Week 10 and Week 11 labels follow the team account; exact capture dates and build identifiers are not established for all images. These are historical development records, not proof of final-build acceptance, participant counts, or measured performance.
@@ -118,7 +139,7 @@ A development preview displays active body and fist tracking, calibration thresh
 
 ![CH02 cycling prototype](evidence/motion-testing/08-ch02-cycling-prototype.webp)
 
-A standalone development scene shows cycling, NPC dialogue and route progress. Camera recognition is not visible in this screenshot; CH02 is a narrative transition in the final integrated release.
+A standalone development scene shows cycling, NPC dialogue and route progress. Camera recognition is not visible in this screenshot; CH02 was a narrative transition in the 7 December release and is playable in the latest four-chapter build.
 
 ### Figure 09 — CH04 motion tutorial
 
@@ -280,3 +301,17 @@ final integrated gameplay.
 
 The original creation date, production method and
 asset-specific provenance require confirmation.
+
+---
+
+## Latest Delivery Context
+
+CH02 is playable in the latest four-chapter build.
+
+The existing 26 development evidence images remain
+historical records of visual design and technical exploration.
+
+They are not newly captured screenshots of the latest build.
+
+The separately preserved README cover is a presentation
+asset and is not included in the 26-image evidence count.

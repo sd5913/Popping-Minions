@@ -1,5 +1,26 @@
 # Game Concept — The Next Stop
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Course:** SD5913 — Group Project 2026  
 **Team:** Popping Minions  
 **Status:** Concept Development
@@ -39,7 +60,7 @@ Instead of repeatedly restarting after mistakes, players may discover alternativ
 
 **Chapter 1 — The Standard Answer Avenue:** An endless examination-themed road introduces running mechanics and alternative paths after failure.
 
-**Chapter 2 — Everyone's Own Pace:** A bicycle journey explores the idea that people have different destinations and priorities.
+**Chapter 2 — Someone Else's Pace:** A bicycle journey explores the idea that people have different destinations and priorities.
 
 **Chapter 3 — After the Fall:** A failed jump leads to an unexpected route, where the protagonist helps another character repair a bridge.
 
@@ -72,3 +93,19 @@ Additional narrative scenes, visual assets, audio, and gesture controls will be 
 The team has established the initial narrative concept, gameplay direction, and visual guidelines.
 
 Level concept artwork is currently being explored. The playable interaction and technical implementation are planned development tasks and have not yet been verified.
+
+---
+
+## Current Chapter 02 Concept
+
+**CH02 — Someone Else's Pace**
+
+A cycling journey through a watercolour-inspired countryside
+explores different destinations, personal priorities and
+individual rhythms of life.
+
+The chapter supports the game's central message that
+there is more than one way forward.
+
+Earlier chapter titles were used during development.
+Someone Else's Pace is the title of the latest integrated build.

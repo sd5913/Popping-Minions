@@ -1,5 +1,26 @@
 # Tutor Feedback and Project Decision Log
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Project:** The Next Stop — The Open Wild<br>
 **Course:** SD5913 Group Project<br>
 **Development period:** Teaching Weeks 08–13, October–December 2026<br>
@@ -1054,3 +1075,25 @@ health-related outcome measures are claimed.
 The record preserves the distinction between
 development activity, retrospective documentation,
 and actual submission and deployment dates.
+
+---
+
+## D11 — Complete Four-Chapter Integration
+
+**Date:** 10–11 December 2026
+
+The team supplied an updated browser-ready game containing
+all four playable chapters.
+
+The latest build replaces the earlier CH02 narrative
+transition with the playable cycling chapter,
+Someone Else's Pace.
+
+The project lead imported the build and reported that all
+12 local acceptance checks passed.
+
+The earlier three-chapter delivery decision is retained
+as part of the historical release record.
+
+The exact historical reasons for the earlier CH02
+integration limitation remain unverified.
