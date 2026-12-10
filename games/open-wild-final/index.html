@@ -6,15 +6,16 @@
 <link rel="stylesheet" href="style.css">
 <main id="stage" aria-label="The Next Stop — The Open Wild">
 <div id="art"></div><div id="shade"></div>
-<header><button id="title" aria-label="Journey navigation">THE NEXT STOP</button><span id="chapter"></span><button id="help">Controls</button></header>
-<div id="stickers" aria-hidden="true"></div><section id="panel" aria-live="polite"></section>
-<iframe id="slot" title="Chapter game" allow="camera; fullscreen" allowfullscreen hidden></iframe>
-<dialog id="manual"><h2>Controls</h2><p>Click a button or press <kbd>Space</kbd> to turn the page. Press <kbd>E</kbd> to touch the window or step onto the platform.</p><div class="actions"><button id="sound" aria-pressed="true">Sound on</button><button id="fullscreen">Toggle fullscreen</button></div><form method="dialog"><button>Back to the story</button></form></dialog>
-<dialog id="ticket"><h2>Exam admission ticket</h2><img src="art/props/01.png" alt="Illustrated exam admission ticket"><p>Doors close once the exam begins.</p><form method="dialog"><button>Put it away</button></form></dialog><dialog id="camera"><h2>Ready to enter the Wild?</h2><p>Allow camera access for chapters that support gesture controls, or continue with their built-in controls.</p><p id="camera-status" role="status"></p><div class="actions"><button id="enable">Enable camera</button><button id="skip-camera" class="secondary">Continue without camera</button></div></dialog>
+<header><button id="route" aria-haspopup="dialog">Chapters</button><button id="title" aria-label="Journey navigation">THE NEXT STOP</button><span id="chapter"></span><button id="help" aria-haspopup="dialog">Controls</button></header>
+<button id="audio-unlock" hidden>♪ Enable sound</button><div id="stickers" aria-hidden="true"></div><section id="panel" aria-live="polite"></section>
+<iframe id="slot" title="Chapter game" allow="autoplay; camera; fullscreen" allowfullscreen hidden></iframe>
+<dialog id="manual" aria-labelledby="manual-title">
+  <h2 id="manual-title">Controls</h2>
+  <dl class="key-guide"><div><dt><kbd>Space</kbd></dt><dd>Turn the page</dd></div><div><dt><kbd>E</kbd></dt><dd>Touch the window or step onto the platform</dd></div></dl>
+  <div class="preferences"><button id="sound" aria-pressed="true">Sound on</button><button id="fullscreen">Toggle fullscreen</button></div>
+  <form method="dialog"><button class="return">Back to the story</button></form>
+</dialog>
+<dialog id="routes" aria-labelledby="routes-title"><h2 id="routes-title">Choose a chapter</h2><nav id="route-list" aria-label="Chapter selection"></nav><form method="dialog"><button class="return">Back to cover</button></form></dialog><dialog id="ticket" aria-labelledby="ticket-heading"><h2 id="ticket-heading">Exam admission ticket</h2><p>Drag the ticket to the passenger, or select each in turn.</p><div class="handoff"><button id="slip" aria-label="Pick up ticket"><img draggable="false" src="art/props/01.png" alt=""></button><button id="passenger" aria-label="Give ticket to passenger"><img draggable="false" src="art/cast/01.png" alt=""></button></div></dialog><dialog id="camera" aria-labelledby="boarding-title"><h2 id="boarding-title">Ready to enter the Wild?</h2><p>Allow camera access for chapters that support gesture controls, or continue with their built-in controls.</p><p id="camera-status" role="status"></p><div class="actions"><button id="enable">Enable camera</button><button id="skip-camera" class="secondary">Continue without camera</button></div></dialog>
 </main>
 <script src="chapters.js"></script><script src="game.js"></script>
 </html>
-
-
-
-

@@ -1,5 +1,26 @@
 # Product Backlog
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 Priority runs from P0 (submission-critical) through P2 (follow-up). “Done” means the stated criterion has repository evidence. “Verify” means an implementation exists and its stated check remains open. Assign an owner at Sprint Planning.
 
 | ID | Priority | Task | Status | Definition of Done | Evidence |
@@ -676,3 +697,23 @@ from the selected final integrated release.
 
 Outstanding verification requirements
 remain explicitly recorded.
+
+---
+
+## Latest Acceptance Reconciliation — 11 December 2026
+
+| Delivery requirement | Latest status |
+| --- | --- |
+| Four playable chapters | Locally verified |
+| CH02 integration | Locally verified |
+| Complete narrative progression | Locally verified |
+| Camera interaction | Locally verified |
+| Keyboard alternatives | Locally verified |
+| Manual acceptance testing | 12/12 reported passed |
+| Repository deployment | Pending |
+| Exact editable source mapping | Pending |
+
+PB-06 is resolved with respect to local CH02 integration.
+
+The earlier acceptance records remain applicable to
+their respective historical delivery versions.

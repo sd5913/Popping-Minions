@@ -1,5 +1,26 @@
 # The Next Stop — Level Design Document
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Project:** The Next Stop  
 **Team:** Popping Minions  
 **Course:** SD5913 Group Project 2026  
@@ -60,7 +81,7 @@ The game contains a prologue, four main chapters, and an epilogue.
 |---|---|---|---|
 | Prologue | Reality / Train Station | Basic controls | Fear of being late |
 | Chapter 1 | The Standard Answer Avenue | Obstacles, jumping, paper bridge | Mistakes are not the end |
-| Chapter 2 | Everyone's Own Pace | Cycling, route selection, NPC interaction | Everyone moves differently |
+| Chapter 2 | Someone Else's Pace | Cycling, route selection, NPC interaction | Everyone moves differently |
 | Chapter 3 | After the Fall | Falling, repairing bridges, alternative paths | Recovering from failure |
 | Chapter 4 | A River Without a Route | Boat navigation, item reuse | Choosing a new direction |
 | Epilogue | Reality / Train Station | Final player choice | Moving forward |
@@ -117,7 +138,7 @@ The game contains a prologue, four main chapters, and an epilogue.
 
 **Level Goal:** Teach movement, jumping, NPC interaction, item collection, and item usage.
 
-### Chapter 2 — Everyone's Own Pace
+### Chapter 2 — Someone Else's Pace
 
 **Environment:** A colorful hand-drawn countryside with bicycle paths, fields, windmills, and small houses.
 
@@ -366,3 +387,22 @@ The player's journey gradually changes from following a fixed destination to dis
 ---
 
 *This document describes the proposed level design and planned interactions. Implementation progress should be recorded separately in `docs/PROGRESS.md`.*
+
+---
+
+## CH02 — Someone Else's Pace: Delivered Chapter
+
+The latest integrated version includes the countryside
+cycling experience as a playable chapter.
+
+The player explores the environment, interacts with the
+chapter through its supported controls and progresses
+towards the next narrative scene.
+
+The project lead confirmed successful local playback,
+motion interaction, keyboard alternatives and progression
+from CH01 into CH02 and from CH02 into CH03.
+
+Earlier level design descriptions represent development
+intent and are not independent verification of every
+individual mechanic in the latest build.

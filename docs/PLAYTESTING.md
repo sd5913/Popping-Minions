@@ -1,5 +1,26 @@
 # Playtesting and Design Iteration Report
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Project:** The Next Stop — The Open Wild<br>
 **Course:** SD5913 Group Project<br>
 **Testing period:** Teaching Weeks 11–13, November–December 2026<br>
@@ -614,3 +635,41 @@ informed the development of the game.
 The Next Stop — The Open Wild aims to offer a meaningful,
 motion-based interactive journey in which mistakes do not
 end the experience and alternative paths remain possible.
+
+---
+
+## Latest Build — Manual Acceptance Testing
+
+**Date:** 11 December 2026 (Hong Kong time)
+
+**Tester:** Yichen Huang, project lead
+
+**Environment:** Local HTTP server on port 18762.
+
+**Build:** Four-chapter browser build supplied on 10 December.
+
+| Test item | Reported result |
+| --- | --- |
+| Prologue | Pass |
+| CH01 — Avenue of Right Answers | Pass |
+| CH01 to CH02 transition | Pass |
+| CH02 — Someone Else's Pace | Pass |
+| CH02 to CH03 transition | Pass |
+| CH03 — After the Fall | Pass |
+| CH03 to CH04 transition | Pass |
+| CH04 — The River Without a Course | Pass |
+| Epilogue | Pass |
+| Camera permissions and motion interaction | Pass |
+| Keyboard alternative controls | Pass |
+| Overall runtime experience | Pass |
+
+**Result: 12/12 manual acceptance checks passed.**
+
+The project lead reported positive overall feedback.
+
+This acceptance test is separate from the three formative
+playtest rounds and does not change the previously reported
+23 cumulative participant-sessions.
+
+It is not an independent external evaluation, quantitative
+performance benchmark or comprehensive cross-browser test.

@@ -1,5 +1,26 @@
 # Builds, previews and deployment
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 | Build | Source | Automation | URL |
 | --- | --- | --- | --- |
 | Missed This Stop | `missed-this-stop/` | Cloudflare Pages Git integration builds from `main` with `npm run build` and publishes `dist`. It also posts per-branch preview URLs on GitHub. | [Cloudflare production](https://popping-minions.pages.dev/) |
@@ -60,3 +81,34 @@ Chapter 02 remains an illustrated narrative transition.
 
 Production deployment and public browser verification
 remain pending until the release pull request is merged.
+
+---
+
+## Four-Chapter Delivery Update
+
+- 7 December: earlier three-chapter GitHub Pages release.
+- 10 December: updated public game link and four-chapter
+  browser build supplied by the team.
+- 11 December: local integration and manual acceptance testing.
+
+[Updated public game](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
+
+[GitHub Pages](https://sd5913.github.io/Popping-Minions/)
+
+The GitHub Pages URL continues to represent the earlier
+repository deployment until the latest release is merged
+and its deployment is verified.
+
+### Local execution
+
+From the repository root:
+
+~~~bash
+cd games/open-wild-final
+python3 -m http.server 18761 --bind 127.0.0.1
+~~~
+
+Open http://127.0.0.1:18761/ in a modern browser.
+
+Camera interaction requires browser permission and
+localhost or HTTPS.

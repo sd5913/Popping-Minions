@@ -81,9 +81,15 @@ jobs:
           test -f games/open-wild-final/chapters.js
           test -f games/open-wild-final/chapter-camera.js
           test -f games/open-wild-final/chapters/ch01/index.html
+          test -f games/open-wild-final/chapters/ch02/index.html
           test -f games/open-wild-final/chapters/ch03/index.html
           test -f games/open-wild-final/chapters/ch04/index.html
           node --check games/open-wild-final/game.js
           node --check games/open-wild-final/chapters.js
           node --check games/open-wild-final/chapter-camera.js
+          grep -Fq "./chapters/ch01/index.html" games/open-wild-final/chapters.js
+          grep -Fq "./chapters/ch02/index.html" games/open-wild-final/chapters.js
+          grep -Fq "./chapters/ch03/index.html" games/open-wild-final/chapters.js
+          grep -Fq "./chapters/ch04/index.html" games/open-wild-final/chapters.js
+          node --check games/open-wild-final/chapters/ch02/handoff.js
           echo "Final integrated game checks passed."

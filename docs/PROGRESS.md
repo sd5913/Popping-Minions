@@ -1,5 +1,26 @@
 # Development Progress Log
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Project:** The Next Stop  
 **Team:** Popping Minions  
 **Course:** SD5913 — Group Project 2026
@@ -1272,3 +1293,34 @@ complete archive.
 This supplementary record was added retrospectively
 on 9 December 2026. The exact creation date of the
 newly supplied concept illustration is unverified.
+
+---
+
+## 10–11 December 2026 — Four-Chapter Integration
+
+### Delivered increment
+
+- Received the updated four-chapter browser build.
+- Integrated CH02 into the shared narrative experience.
+- Verified all four chapter entry files and URL configurations.
+- Preserved the previous release and repository history.
+- Preserved the team-updated README cover separately.
+- Checked the syntax of the parent JavaScript files.
+- Completed 12 local manual acceptance checks.
+
+### Evaluation
+
+The project lead reported that all four chapters,
+the narrative sequences, chapter transitions, camera
+interaction and keyboard alternatives worked successfully.
+
+Overall feedback was positive.
+
+### Remaining verification
+
+- GitHub peer review and deployment.
+- Online verification of the updated repository build.
+- Exact editable source-to-build correspondence.
+- Broader browser compatibility and asset attribution.
+
+This work occurred after the 6 December assignment deadline.

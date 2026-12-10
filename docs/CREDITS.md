@@ -1,5 +1,26 @@
 # Team Contributions and Credits
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 **Project:** The Next Stop — The Open Wild<br>
 **Team:** Popping Minions  
 **Course:** SD5913 — Group Project 2026
@@ -595,3 +616,20 @@ in the repository's Git history.
 
 The replacement screenshot's original capture date
 remains unverified.
+
+---
+
+## Four-Chapter Delivery Update
+
+The December 10 browser build adds the integrated CH02
+cycling chapter and additional voice resources.
+
+The existing team contribution records and AI assistance
+disclosures remain applicable as historical records.
+
+CH02 development contributions are documented in the
+team records and independent development branch.
+
+Exact attribution and redistribution permissions for
+newly supplied assets and voice resources remain
+subject to verification.

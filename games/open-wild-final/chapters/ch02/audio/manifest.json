@@ -1,0 +1,44 @@
+{
+  "voices": [
+    {
+      "file": "audio/voice/cyclist-01.mp3",
+      "dialogueKind": "rider",
+      "dialogueIndex": 0,
+      "duration": 2.50775,
+      "source": "ElevenLabs_2026-12-09T16_35_25_Yammin - Enthusiastic_pvc_s50_sim75_v4.mp3"
+    },
+    {
+      "file": "audio/voice/cyclist-02.mp3",
+      "dialogueKind": "rider",
+      "dialogueIndex": 2,
+      "duration": 2.690562,
+      "source": "ElevenLabs_2026-12-09T16_35_52_Yammin - Enthusiastic_pvc_s50_sim75_v4.mp3"
+    },
+    {
+      "file": "audio/voice/cyclist-03.mp3",
+      "dialogueKind": "rider",
+      "dialogueIndex": 4,
+      "duration": 2.351,
+      "source": "ElevenLabs_2026-12-09T16_36_15_Yammin - Enthusiastic_pvc_s50_sim75_v4.mp3"
+    },
+    {
+      "file": "audio/voice/cyclist-04.mp3",
+      "dialogueKind": "delivery",
+      "dialogueIndex": 0,
+      "duration": 2.768937,
+      "source": "ElevenLabs_2026-12-09T16_36_32_Yammin - Enthusiastic_pvc_s50_sim75_v4.mp3"
+    },
+    {
+      "file": "audio/voice/cyclist-05.mp3",
+      "dialogueKind": "delivery",
+      "dialogueIndex": 2,
+      "duration": 3.552625,
+      "source": "ElevenLabs_2026-12-09T16_36_51_Yammin - Enthusiastic_pvc_s50_sim75_v4.mp3"
+    }
+  ],
+  "music": {
+    "file": "audio/music/carefree.mp3",
+    "source": "Carefree(1).mp3",
+    "loop": true
+  }
+}

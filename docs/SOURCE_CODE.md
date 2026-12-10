@@ -1,5 +1,26 @@
 # Source Code and Technical Delivery
 
+> **Latest delivery update — 11 December 2026**
+>
+> The latest integrated browser build contains four playable
+> chapters: CH01, CH02, CH03 and CH04, together with the
+> prologue and epilogue.
+>
+> CH02 is now titled **Someone Else's Pace** and is integrated
+> as a playable cycling chapter.
+>
+> The four-chapter build was supplied on 10 December 2026
+> and passed 12 local manual acceptance checks on
+> 11 December 2026, as reported by the project lead.
+>
+> Earlier records describing three playable chapters and a
+> CH02 narrative transition refer to the 7 December release.
+> They are retained as historical development evidence.
+>
+> This is a post-deadline update. GitHub Pages deployment
+> of the latest repository build remains pending.
+
+
 ## The Next Stop — The Open Wild
 
 SD5913 Group Project
@@ -27,7 +48,7 @@ identified development commits.
 | Repository homepage | [Popping Minions](https://github.com/sd5913/Popping-Minions) |
 
 The final integrated release contains an illustrated prologue,
-three playable chapters, an illustrated Chapter 02 transition
+four playable chapters
 and an epilogue.
 
 The repository URL was submitted through Canvas on 6 December 2026.
@@ -42,7 +63,7 @@ These are separate delivery milestones.
 | --- | --- |
 | Prologue | Illustrated interactive narrative |
 | CH01 — Avenue of Right Answers | Integrated playable chapter |
-| CH02 — Beyond the City | Illustrated transition |
+| CH02 — Someone Else's Pace | Playable cycling chapter |
 | CH03 — After the Fall | Integrated playable chapter |
 | CH04 — The River Without a Course | Integrated playable chapter |
 | Epilogue | Illustrated interactive narrative |
@@ -90,7 +111,7 @@ GitHub Pages
         |
         +-- Illustrated prologue
         +-- CH01 iframe application
-        +-- CH02 illustrated transition
+        +-- CH02 playable cycling chapter
         +-- CH03 iframe application
         +-- CH04 iframe application
         +-- Illustrated epilogue
@@ -264,7 +285,7 @@ The earlier editable modules and updated package are available.
 The exact editable project used to generate the final CH01
 runtime bundle remains to be confirmed.
 
-### CH02 — Beyond the City
+### CH02 — Someone Else's Pace
 
 Chapter development and environment design:
 Xie Yilin (Shally), with shared team contributions.
@@ -295,7 +316,7 @@ Subsequent development records include bicycle interaction,
 obstacles and countryside refinements.
 
 These development increments should be distinguished from the
-final integrated release, where CH02 is an illustrated transition.
+7 December release, where CH02 was an illustrated transition. CH02 is playable in the latest four-chapter build.
 
 The independent project has not been rebuilt during this
 documentation audit.
@@ -665,7 +686,7 @@ in the project credits audit.
 | Modular runner | Editable project and merged PRs | Earlier development architecture |
 | Modular Open Wild | Editable engine and chapter modules | Earlier development architecture |
 | CH01 | Earlier modules and updated package | Exact final editable project pending |
-| CH02 | Independent source at eb3af71 | Not integrated as a playable final chapter |
+| CH02 | Independent source at eb3af71 | Integrated in the latest four-chapter build; exact source-to-build mapping remains unverified |
 | CH03 | Independent source at 2c1e4ff | Related development source; exact build mapping pending |
 | CH04 | Independent source at 74400b2 | Related development source; exact build mapping pending |
 
@@ -692,7 +713,7 @@ and navigation, not complete reproducibility.
 ### Confirmed through repository inspection
 
 - Final parent framework source files are present.
-- Three playable chapter runtime directories are present.
+- Four playable chapter runtime directories are present in the latest build.
 - Earlier editable game projects are present.
 - Independent CH02, CH03 and CH04 source projects are accessible.
 - Relevant package configurations and chapter documentation
@@ -756,3 +777,32 @@ It documents existing development resources and known limitations.
 It does not change the final game, reconstruct missing historical
 source code or imply that new technical work was completed before
 the original deadline.
+
+---
+
+## Latest Four-Chapter Runtime Delivery
+
+The latest browser-ready build is located in
+[games/open-wild-final](../games/open-wild-final/).
+
+| Chapter | Runtime entry | Current status |
+| --- | --- | --- |
+| CH01 — Avenue of Right Answers | [index.html](../games/open-wild-final/chapters/ch01/index.html) | Playable |
+| CH02 — Someone Else's Pace | [index.html](../games/open-wild-final/chapters/ch02/index.html) | Playable |
+| CH03 — After the Fall | [index.html](../games/open-wild-final/chapters/ch03/index.html) | Playable |
+| CH04 — The River Without a Course | [index.html](../games/open-wild-final/chapters/ch04/index.html) | Playable |
+
+All four chapter URLs are configured in
+[chapters.js](../games/open-wild-final/chapters.js).
+
+CH02 uses a completion handoff implemented in
+[handoff.js](../games/open-wild-final/chapters/ch02/handoff.js).
+The chapter communicates completion and memory identifiers
+to the parent narrative interface through postMessage.
+
+The earlier editable CH02 development project is preserved at
+[commit eb3af71](https://github.com/sd5913/Popping-Minions/tree/eb3af71/games/CH02-Countryside).
+
+The December 10 archive is a browser-ready game build.
+It is not represented as a complete editable source archive.
+Exact source-to-build correspondence remains to be verified.
