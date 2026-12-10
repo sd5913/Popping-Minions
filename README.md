@@ -12,7 +12,7 @@ SD5913 · Creative Programming · Group Project 2026
 
 **Team Popping Minions**
 
-[![Play Game](https://img.shields.io/badge/PLAY-GAME-527D62?style=for-the-badge)](https://sd5913.github.io/Popping-Minions/)
+[![Play Game](https://img.shields.io/badge/PLAY-GAME-527D62?style=for-the-badge)](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
 [![Platform](https://img.shields.io/badge/Platform-Web-526D82?style=for-the-badge)](#07-run-locally)
 [![Interaction](https://img.shields.io/badge/Interaction-Motion-D49A63?style=for-the-badge)](#04-gameplay-and-interaction)
 
@@ -54,7 +54,7 @@ represent 23 verified unique participants.
 
 ## 02. Play the Game
 
-### [Play on GitHub Pages](https://sd5913.github.io/Popping-Minions/)
+### [Play the Game — The Open Wild](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
 
 This is the designated deployment URL for the final integrated
 browser build, deployed on 7 December 2026 through
