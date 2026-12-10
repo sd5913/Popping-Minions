@@ -56,24 +56,24 @@ represent 23 verified unique participants.
 
 ### [Play the Game — The Open Wild](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
 
-The link above points to the updated public game published
-by the team on 10 December 2026.
+The current game includes a prologue, four playable chapters,
+an epilogue and illustrated narrative transitions.
 
-The latest integrated build includes four playable chapters,
-a prologue, an epilogue and illustrated narrative transitions.
+Chapter 02 — Someone Else's Pace features a cycling journey
+through a watercolour-inspired countryside.
 
-Chapter 02 — Someone Else's Pace is now integrated as a
-playable cycling chapter, completing the four-chapter journey.
+For the best experience, use a desktop or laptop browser
+with a webcam. Camera access is optional.
 
-The earlier three-chapter release was merged and deployed
-on 7 December 2026 through
-[PR #22](https://github.com/sd5913/Popping-Minions/pull/22).
+### Download the Game Package
 
-The four-chapter build was supplied on 10 December and
-passed 12 manual acceptance checks locally on 11 December
-2026 (Hong Kong time). This is a post-deadline update.
+[Download via Google Drive](https://drive.google.com/drive/folders/1TObtokvnT2H-BXjosbV7Y6Vimuc0qh5b?usp=sharing)
 
-For the best experience, use a desktop or laptop browser with a webcam. Camera access is optional.
+- **File size:** Approximately 254 MB
+- **Content:** Prologue, four playable chapters and epilogue.
+
+Extract the archive and follow the included instructions
+to launch the game locally.
 
 ## 03. The Journey
 

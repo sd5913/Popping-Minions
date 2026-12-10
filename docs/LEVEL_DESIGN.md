@@ -1,24 +1,10 @@
 # The Next Stop — Level Design Document
 
-> **Latest delivery update — 11 December 2026**
+> **Current Game Build**
 >
-> The latest integrated browser build contains four playable
-> chapters: CH01, CH02, CH03 and CH04, together with the
-> prologue and epilogue.
+> The current game includes a prologue, four playable chapters and an epilogue.
 >
-> CH02 is now titled **Someone Else's Pace** and is integrated
-> as a playable cycling chapter.
->
-> The four-chapter build was supplied on 10 December 2026
-> and passed 12 local manual acceptance checks on
-> 11 December 2026, as reported by the project lead.
->
-> Earlier records describing three playable chapters and a
-> CH02 narrative transition refer to the 7 December release.
-> They are retained as historical development evidence.
->
-> This is a post-deadline update. GitHub Pages deployment
-> of the latest repository build remains pending.
+> See [Development History](PROGRESS.md) for version and delivery records.
 
 
 **Project:** The Next Stop  

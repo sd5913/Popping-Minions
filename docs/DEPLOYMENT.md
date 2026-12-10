@@ -1,24 +1,10 @@
 # Builds, previews and deployment
 
-> **Latest delivery update — 11 December 2026**
+> **Current Game Build**
 >
-> The latest integrated browser build contains four playable
-> chapters: CH01, CH02, CH03 and CH04, together with the
-> prologue and epilogue.
+> The current game includes a prologue, four playable chapters and an epilogue.
 >
-> CH02 is now titled **Someone Else's Pace** and is integrated
-> as a playable cycling chapter.
->
-> The four-chapter build was supplied on 10 December 2026
-> and passed 12 local manual acceptance checks on
-> 11 December 2026, as reported by the project lead.
->
-> Earlier records describing three playable chapters and a
-> CH02 narrative transition refer to the 7 December release.
-> They are retained as historical development evidence.
->
-> This is a post-deadline update. GitHub Pages deployment
-> of the latest repository build remains pending.
+> See [Development History](PROGRESS.md) for version and delivery records.
 
 
 | Build | Source | Automation | URL |
@@ -28,7 +14,9 @@
 
 Cloudflare Pages is configured to use `missed-this-stop/` as its root directory. A future move of that folder must be coordinated with the Cloudflare project settings.
 
-The v6 release bundle includes the final Chapter 04 boarding UI and load-retry flow from the supplied browser build. The editable Open Wild source in `games/open-wild/` builds independently for local development and PR review. To publish a new release bundle, update the release URL and SHA-256 together in the Pages workflow.
+The v6 release bundle includes the final Chapter 04 boarding UI and load-retry flow from the supplied browser build. The editable Open Wild source in `games/open-wild/` builds independently for local development and PR review. This describes the historical v6 deployment configuration.
+The current Pages workflow deploys the static game directory
+`games/open-wild-final/` directly.
 
 For a PR preview of **Missed This Stop**, open the **Cloudflare Pages** check and follow its **Preview URL**. For **Open Wild**, use the PR's build artifact or run the PR branch locally. [Cloudflare Git integration reference](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
@@ -79,8 +67,8 @@ prologue through Chapters 01, 03 and 04 to the epilogue.
 
 Chapter 02 remains an illustrated narrative transition.
 
-Production deployment and public browser verification
-remain pending until the release pull request is merged.
+This earlier release was subsequently merged and deployed.
+See the current deployment status below.
 
 ---
 
@@ -95,9 +83,13 @@ remain pending until the release pull request is merged.
 
 [GitHub Pages](https://sd5913.github.io/Popping-Minions/)
 
-The GitHub Pages URL continues to represent the earlier
-repository deployment until the latest release is merged
-and its deployment is verified.
+The current four-chapter repository build is deployed through
+GitHub Pages using the static game directory.
+The deployment workflow completed successfully.
+Browser runtime verification remains separate from deployment
+verification. Runtime issues have been reported in the repository
+build, while the original team-supplied archive was reported
+to run correctly.
 
 ### Local execution
 
