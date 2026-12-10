@@ -56,11 +56,8 @@ represent 23 verified unique participants.
 
 ### [Play the Game — The Open Wild](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
 
-The current game includes a prologue, four playable chapters,
+The game includes a prologue, four playable chapters,
 an epilogue and illustrated narrative transitions.
-
-Chapter 02 — Someone Else's Pace features a cycling journey
-through a watercolour-inspired countryside.
 
 For the best experience, use a desktop or laptop browser
 with a webcam. Camera access is optional.
