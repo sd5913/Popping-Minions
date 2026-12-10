@@ -211,9 +211,9 @@ Detailed evidence:
 - [Editable art asset index](art-assets/README.md)
 - [Deployment documentation](docs/DEPLOYMENT.md)
 
-The source code index distinguishes editable development
-projects from the browser-ready integrated release and records
-remaining source-to-build verification limitations.
+The source code index provides access to editable
+development projects, browser-ready builds and technical
+verification records.
 
 ## 07. Run Locally
 
@@ -320,7 +320,7 @@ validated with an equivalent external playtest.
 See [Playtesting and Design Iteration](docs/PLAYTESTING.md)
 for detailed findings, design responses and limitations.
 
-### Delivery and Documentation Timeline
+### Course Development Milestones
 
 | Date | Milestone |
 | --- | --- |
@@ -331,18 +331,11 @@ for detailed findings, design responses and limitations.
 | 26 November 2026 | Delivery candidate and continued refinement |
 | 3 December 2026 | Final teaching-week review and technical adaptation |
 | 6 December 2026 | Canvas repository URL submission and assignment deadline |
-| 7 December 2026 | Earlier three-chapter integrated release merged and deployed |
-| 9 December 2026 | Retrospective documentation and evidence consolidation |
-| 10 December 2026 | Updated public game link and four-chapter build supplied by the team |
-| 11 December 2026 | Four-chapter build imported locally and 12 manual acceptance checks passed |
 
-The repository URL was submitted before the assignment deadline.
-The final integrated release was deployed after that deadline.
-
-The supplementary documentation consolidates earlier
-development activity, repository evidence, team recollections
-and available screenshots. It is not presented as
-contemporaneous documentation created during the original weeks.
+See [Deployment Documentation](docs/DEPLOYMENT.md)
+and [Development Progress](docs/PROGRESS.md) for the
+complete delivery history, subsequent integration dates
+and documentation records.
 
 ## 10. Team Contributions
 
@@ -386,8 +379,8 @@ See [Visual Development Evidence](docs/VISUAL_EVIDENCE.md)
 for documented examples of AI-assisted audio production
 and technical development.
 
-Individual third-party asset permissions, AI output usage
-terms and voice asset provenance remain subject to verification.
+Asset attribution, usage permissions and outstanding
+provenance checks are documented in the Credits record.
 
 ## 12. Earlier Versions
 
@@ -402,15 +395,10 @@ Earlier development versions are preserved as part of the project's iterative de
 
 ### Delivered Scope
 
-- All four chapters are playable in the latest integrated
-  browser build.
-- Chapter 02 — Someone Else's Pace is integrated into the
-  complete narrative journey.
-- The earlier three-chapter release was merged and deployed
-  on 7 December 2026.
-- The four-chapter build was supplied on 10 December and
-  tested locally on 11 December 2026.
-- Both updates occurred after the assignment deadline.
+- The integrated browser build includes a prologue,
+  four playable chapters and an epilogue.
+- See [Deployment Documentation](docs/DEPLOYMENT.md)
+  for the delivery timeline and version history.
 
 ### Technical and Evaluation Limitations
 
@@ -435,8 +423,9 @@ Earlier development versions are preserved as part of the project's iterative de
 
 ### Documentation and Attribution Limitations
 
-- Weekly and sprint records include retrospective
-  consolidation completed on 9 December 2026.
+- Weekly and sprint records combine development evidence
+  with retrospective documentation. See the
+  [Development Progress](docs/PROGRESS.md) record for details.
 - Exact historical meeting attendance and formal Scrum role
   confirmation remain subject to team verification.
 - Complete asset-level attribution and redistribution
