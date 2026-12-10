@@ -34,6 +34,7 @@ jobs:
           test -f games/open-wild-final/game.js
           test -f games/open-wild-final/chapters.js
           test -f games/open-wild-final/chapters/ch01/index.html
+          test -f games/open-wild-final/chapters/ch02/index.html
           test -f games/open-wild-final/chapters/ch03/index.html
           test -f games/open-wild-final/chapters/ch04/index.html
 
