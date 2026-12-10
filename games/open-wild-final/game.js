@@ -73,7 +73,7 @@ window.openWildCamera = () => cameraStream?.active ? cameraStream.clone() : null
 function title(){
  closeCamera();memories=[];
  frame("title","backgrounds/Opening_Background","");
- card("hero","The Next Stop","",[["Start game",()=>show("street")]]);
+ card("hero","The Next Stop","",[["Start game",()=>show("street")],["Skip to Chapter 1",()=>show("start")]]);
 }
 function show(id){
  if(id==="start") {chapter=0;return crossing(true);}
@@ -84,13 +84,65 @@ function show(id){
  frame(id,scene || image,label);
  if(id==="boarded") remember(1);
  if(kind) card(kind,heading,line,button?[[button,()=>show(next)]]:[],id==="friend"?"draft":id==="reply"?"before":"");
- if(["notice","exam"].includes(id)){
-   const inspect=document.createElement("button");
-   inspect.textContent="Inspect ticket";
-   inspect.onclick=()=>{$("ticket").showModal();if(soundOn)cues.ticket.play().catch(()=>{});};
-   $("panel").querySelector(".actions").append(inspect);
+ if(["notice","exam"].includes(id)) ticketScene(next);
+ if(id==="glass"){
+   const btn=$("panel").querySelector("button");
+   btn.textContent="Hold to touch the glass";
+   let hold;
+   primary=null;
+   const cancel=()=>{clearTimeout(hold);btn.classList.remove("holding");};
+   const begin=()=>{cancel();btn.classList.add("holding");hold=setTimeout(()=>{if(state===id)show(next);},650);};
+   btn.onclick=null;
+   btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);begin();};
+   btn.onpointerup=btn.onpointercancel=btn.onblur=cancel;
+   btn.onkeydown=e=>{if(["Enter"," ","e","E"].includes(e.key)){e.preventDefault();if(!e.repeat)begin();}};
+   btn.onkeyup=cancel;
+   btn.focus({preventScroll:true});
  }
- if(!button) timer=setTimeout(()=>show(next),id==="silence"?3000:1700);
+ if(id==="friend"){
+   const box=$("panel").querySelector("article"), draft=box.querySelector(".draft");
+   draft.textContent="Choose your reply.";
+   const send=box.querySelector("button");
+   send.disabled=true;primary=null;
+   const choices=document.createElement("div");choices.className="reply-options";
+   for(const phrase of ["I missed it.","Dinner sounds good."]){
+     const choice=document.createElement("button");choice.textContent=phrase;
+     choice.onclick=()=>{draft.textContent=phrase;send.disabled=false;send.onclick=()=>{show(next);$("panel").querySelector(".out").textContent=phrase;};primary=send.onclick;};
+     choices.append(choice);
+   }
+   draft.after(choices);
+ }
+ if(!button) timer=setTimeout(()=>show(next),id==="silence"?3000:id==="board"?2900:1700);
+}
+function ticketScene(next){
+ const row=$("panel").querySelector(".actions");
+ const pocket=row.firstElementChild;
+ pocket.disabled=true;
+ const inspect=document.createElement("button");
+ inspect.textContent="Inspect ticket";row.prepend(inspect);
+ const dialog=$("ticket"), slip=$("slip"), passenger=$("passenger");
+ primary=inspect.onclick=()=>{dialog.showModal();slip.focus();};
+ let start=null;
+ const reset=()=>{start=null;slip.style.transform="";passenger.disabled=true;};
+ const deliver=()=>{
+   reset();dialog.close();inspect.remove();pocket.disabled=false;
+   primary=()=>show(next);
+   const face=new Image();face.className="ticket-reaction";face.src=art("cast/02");face.alt="The passenger reacts to the ticket";
+   row.parentElement.prepend(face);pocket.focus();
+   if(soundOn)cues.ticket.play().catch(()=>{});
+ };
+ reset();
+ slip.onpointerdown=e=>{start=[e.clientX,e.clientY];slip.setPointerCapture(e.pointerId);passenger.disabled=false;};
+ slip.onpointermove=e=>{if(start)slip.style.transform="translate("+(e.clientX-start[0])+"px,"+(e.clientY-start[1])+"px)";};
+ slip.onpointerup=e=>{
+   if(!start)return;
+   const r=passenger.getBoundingClientRect();
+   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)deliver();
+   else {reset();}
+ };
+ slip.onpointercancel=reset;
+ slip.onclick=()=>{if(dialog.open)passenger.disabled=false;};
+ passenger.onclick=deliver;dialog.onclose=reset;
 }
 function remember(id){if(Number.isInteger(id)&&id>=1&&id<=8&&!memories.includes(id)) memories.push(id);}
 function crossing(first=false){
@@ -100,7 +152,7 @@ function crossing(first=false){
  }
  const current=chapters[chapter];
  frame("crossing",current.image,"Chapter "+String(chapter+1).padStart(2,"0"));
- card("intertitle",current.title,"");
+ card("intertitle",current.title,"",[["Skip chapter →",()=>{if(state==="crossing"&&!$("camera").open)advance();}]]);
  if(first){$("camera-status").textContent=chapters.some(item=>item.url)?"":"This build plays the illustrated chapter transitions.";$("camera").showModal();return;}
  queue();
 }
@@ -159,6 +211,26 @@ function journal(page){
  if(id) decorateMemory(id);
  card("journal","The Journey Continues",id?memoryNames[id-1]:"",buttons);
 }
+$("route").onclick=()=>$("routes").showModal();
+chapters.forEach((entry,index)=>{
+ const button=document.createElement("button");
+ const number=document.createElement("span");
+ number.textContent=String(index+1).padStart(2,"0");
+ const name=document.createElement("strong");
+ name.textContent=entry.title;
+ button.append(number,name);
+ if(!entry.url){
+   const note=document.createElement("small");
+   note.textContent="Illustrated transition";
+   button.append(note);
+ }
+ button.onclick=()=>{
+   $("routes").close();
+   chapter=index;
+   crossing(true);
+ };
+ $("route-list").append(button);
+});
 $("title").onclick=title;
 $("help").onclick=()=>$("manual").showModal();
 window.addEventListener("keydown",event=>{
@@ -167,20 +239,21 @@ window.addEventListener("keydown",event=>{
  if(event.key.toLowerCase()==="e"&&["glass","wait"].includes(state))primary?.();
  if(event.code==="Space"&&event.target.tagName!=="BUTTON"&&primary){event.preventDefault();primary();}
 });
+
 const soundtrack=new Audio();
 soundtrack.loop=true;
 const cues=Object.fromEntries(["paper","ticket","message","window","page"].map(name=>[name,new Audio("sound/"+name+".wav")]));
 let soundOn=true, unlocked=false, currentScore="", fade;
 function scoreScene(id,label){
- const score=label===pro?"prologue":label===end||["flash","journal"].includes(id)?"epilogue":"";
+ const score=id==="title"||label===pro?"prologue":label===end||["flash","journal"].includes(id)?"epilogue":"";
  if(score!==currentScore){
    currentScore=score;
    clearInterval(fade);
-   if(!score){soundtrack.pause();}
+   if(!score){soundtrack.pause();$("audio-unlock").hidden=true;}
    else {
      soundtrack.src="sound/"+score+".mp3";
      soundtrack.volume=0;
-     if(unlocked&&soundOn)soundtrack.play().catch(()=>{});
+     if(soundOn)startScore();
      fade=setInterval(()=>{
        soundtrack.volume=Math.min(.29,soundtrack.volume+.025);
        if(soundtrack.volume>=.29)clearInterval(fade);
@@ -196,13 +269,29 @@ function decorate(id){
  const item=({title:["props-b/01","props/08","props/01"],street:["props/01","cast/08"],notice:["props-b/03","props/02"],attendant:["props-b/02"],thanks:["props/04"],boarded:["props-b/01"],glass:["fx/02"],exam:["props/03"],friend:["cast/09"],reply:["cast/09","props-b/02"],wait:["ui-b/04"],journal:["props-b/01","props-b/02"]})[id]||[];
  item.forEach(key=>{const img=new Image();img.src=art(key);img.alt="";layer.append(img);});
 }
-document.addEventListener("pointerdown",()=>{unlocked=true;},{once:true,capture:true});
-document.addEventListener("keydown",()=>{unlocked=true;},{once:true,capture:true});
-$("sound").onclick=()=>{
+let openingCuePending=true;
+function startScore(){
+ if(!currentScore||!soundOn)return;
+ const score=currentScore;
+ soundtrack.play().then(()=>{
+   $("audio-unlock").hidden=true;
+   if(openingCuePending && score==="prologue"){
+     openingCuePending=false;
+     cues.page.play().catch(()=>{openingCuePending=true;});
+   }
+ }).catch(()=>{if(currentScore===score&&soundOn)$("audio-unlock").hidden=false;});
+}
+function resumeAudio(){
+ unlocked=true;
+ if(soundOn&&soundtrack.paused)startScore();
+}
+for(const type of ["click","keydown","pointerup"])document.addEventListener(type,resumeAudio,true);
+$("audio-unlock").onclick=resumeAudio;$("sound").onclick=()=>{
  soundOn=!soundOn;
  $("sound").textContent=soundOn?"Sound on":"Sound off";
  $("sound").setAttribute("aria-pressed",String(soundOn));
- if(!soundOn)soundtrack.pause();
+
+ if(!soundOn){soundtrack.pause();$("audio-unlock").hidden=true;Object.values(cues).forEach(cue=>cue.pause());}
  else if(currentScore)soundtrack.play().catch(()=>{});
 };
 $("fullscreen").onclick=()=>{
@@ -211,9 +300,3 @@ $("fullscreen").onclick=()=>{
 };
 const preloaded=[...chapters.map(item=>item.image),"backgrounds/CH04_to_Epilogue"].map(key=>{const img=new Image();img.src=art(key);return img;});
 title();
-
-
-
-
-
-
