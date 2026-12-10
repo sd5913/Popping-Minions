@@ -51,7 +51,7 @@ The game combines illustrated storytelling, motion-based interaction, environmen
 
 The participant-session total is cumulative and does not
 represent 23 verified unique participants.
-``
+
 ## 02. Play the Game
 
 ### [Play the Game — The Open Wild](https://the-next-stop-open-wild.stillbaron3.chatgpt.site)
