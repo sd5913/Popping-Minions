@@ -1,0 +1,88 @@
+{
+  "first_encounter.line1": [
+    "ch03_vo_fox_01_what_happened_take_a",
+    "ch03_vo_fox_01_what_happened_take_b"
+  ],
+  "first_encounter.line2": [
+    "ch03_vo_player_02_i_fell_take_a",
+    "ch03_vo_player_02_i_fell_take_b"
+  ],
+  "first_encounter.line3": [
+    "ch03_vo_fox_03_i_saw_take_a",
+    "ch03_vo_fox_03_i_saw_take_b"
+  ],
+  "first_encounter.line4": [
+    "ch03_vo_player_04_upper_road_take_a",
+    "ch03_vo_player_04_upper_road_take_b"
+  ],
+  "first_encounter.line5_repair": [
+    "ch03_vo_fox_05_help_me_hold_this_take_a",
+    "ch03_vo_fox_05_help_me_hold_this_take_b"
+  ],
+  "second_encounter.broken_bridge": [
+    "ch03_vo_fox_06_hold_this_plank_take_a",
+    "ch03_vo_fox_06_hold_this_plank_take_b"
+  ],
+  "repair.complete": [
+    "ch03_vo_fox_07_thats_it_ive_got_it_take_a",
+    "ch03_vo_fox_07_thats_it_ive_got_it_take_b"
+  ],
+  "repair.tape_used": [
+    "ch03_vo_fox_08_good_that_should_hold_take_a",
+    "ch03_vo_fox_08_good_that_should_hold_take_b"
+  ],
+  "repair.detour": [
+    "ch03_vo_fox_09_path_around_the_side_take_a",
+    "ch03_vo_fox_09_path_around_the_side_take_b"
+  ],
+  "chapter.start": [
+    "ch03_vo_narr_ch03_after_the_fall"
+  ],
+  "tutorial.show_open_palm": [
+    "ch03_vo_guide_show_open_palm"
+  ],
+  "tutorial.close_your_hand": [
+    "ch03_vo_guide_close_your_hand"
+  ],
+  "tutorial.swipe_left": [
+    "ch03_vo_guide_swipe_left"
+  ],
+  "tutorial.swipe_right": [
+    "ch03_vo_guide_swipe_right"
+  ],
+  "tutorial.swipe_up": [
+    "ch03_vo_guide_swipe_up"
+  ],
+  "tutorial.hold_a_fist": [
+    "ch03_vo_guide_hold_a_fist"
+  ],
+  "gate.off_center_blocked": [
+    "ch03_vo_guide_move_to_the_centre"
+  ],
+  "pitfall.keyboard": [
+    "ch03_vo_guide_hold_space_to_climb"
+  ],
+  "pitfall.motion": [
+    "ch03_vo_guide_close_fist_and_hold"
+  ],
+  "chapter.clear": [
+    "ch03_vo_narr_you_found_a_way"
+  ],
+  "chapter.next": [
+    "ch03_vo_narr_chapter_four_river_without_a_course"
+  ],
+  "fall.start": [
+    "ch03_vo_player_fall_inhale"
+  ],
+  "fall.land": [
+    "ch03_vo_player_land_exhale"
+  ],
+  "obstacle.hit_light": [
+    "ch03_vo_player_hit_light_01",
+    "ch03_vo_player_hit_light_02"
+  ],
+  "obstacle.hit_medium": [
+    "ch03_vo_player_hit_medium_01",
+    "ch03_vo_player_hit_medium_02"
+  ]
+}

@@ -65,6 +65,12 @@ jobs:
           npm ci
           npm run build -- --base ./
 
+      - name: Build After the Fall standalone chapter
+        working-directory: games/demos/chapter-03-after-the-fall
+        run: |
+          npm ci
+          npm run build
+
       - name: Upload Open Wild review build
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7.0.2
